@@ -44,7 +44,7 @@
     {
       "name": "[모바일 390×844] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 비 3월 1일 월요일 · 삼일절"
     },
     {
       "name": "[모바일 390×844] 탭 7개 · 운영 탭 활성",
@@ -81,7 +81,7 @@
       "name": "[모바일 390×844] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
       "ok": true,
       "detail": {
-        "rushUntil": 460.5,
+        "rushUntil": 459,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
     },
@@ -183,7 +183,7 @@
     {
       "name": "[데스크톱 1920×1080] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일"
     },
     {
       "name": "[데스크톱 1920×1080] 탭 7개 · 운영 탭 활성",
@@ -294,7 +294,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 비 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -366,33 +366,71 @@
         ],
         "candidates": [
           {
-            "id": "c1_572922",
-            "charId": "seo-jihye",
-            "name": "서지혜",
+            "id": "c1_866231",
+            "charId": "jung-woojin",
+            "name": "정우진",
+            "female": false,
+            "age": "30대 초반",
+            "exp": 3,
+            "speed": 74,
+            "kind": 97,
+            "diligence": 92,
+            "wage": 12200,
+            "pref": "open",
+            "shifts": {
+              "open": true,
+              "mid": false,
+              "close": false
+            },
+            "sched": [
+              {
+                "start": 420,
+                "end": 720
+              }
+            ],
+            "tags": [
+              "전직 호텔리어",
+              "격식 있는 응대"
+            ],
+            "quote": "호텔에서 6년 일했습니다. 손님 한 분 한 분, 격식 있게 모시는 게 몸에 배었어요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c2_336694",
+            "charId": "jung-mikyung",
+            "name": "정미경",
             "female": true,
             "age": "40대 초반",
             "exp": 2,
-            "speed": 56,
-            "kind": 71,
-            "diligence": 98,
-            "wage": 11370,
+            "speed": 59,
+            "kind": 70,
+            "diligence": 95,
+            "wage": 11270,
             "pref": "open",
             "shifts": {
               "open": true,
               "mid": false,
-              "close": false
+              "close": true
             },
             "sched": [
               {
                 "start": 420,
                 "end": 720
+              },
+              {
+                "start": 1020,
+                "end": 1320
               }
             ],
             "tags": [
-              "전직 교사",
-              "꼼꼼함"
+              "성실",
+              "책임감"
             ],
-            "quote": "교사 출신이라 재고랑 장부 정리는 자신 있어요. 아이들 가르치던 버릇이 남아서 잔소리가 좀 많을 수 있어요.",
+            "quote": "아이 키우면서 일해왔어요. 약속한 시간은 꼭 지킵니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -400,50 +438,16 @@
             ]
           },
           {
-            "id": "c2_957463",
-            "charId": "oh-youngja",
-            "name": "오영자",
+            "id": "c3_881626",
+            "charId": "choi-yuna",
+            "name": "최유나",
             "female": true,
-            "age": "50대 초반",
-            "exp": 3,
-            "speed": 55,
-            "kind": 88,
-            "diligence": 88,
-            "wage": 11740,
-            "pref": "open",
-            "shifts": {
-              "open": true,
-              "mid": false,
-              "close": false
-            },
-            "sched": [
-              {
-                "start": 420,
-                "end": 720
-              }
-            ],
-            "tags": [
-              "베테랑",
-              "푸근함"
-            ],
-            "quote": "동네 장사 오래 했어요. 단골 얼굴은 다 외웁니다.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "speed"
-            ]
-          },
-          {
-            "id": "c3_99510",
-            "charId": "choi-hyunwoo",
-            "name": "최현우",
-            "female": false,
-            "age": "20대 후반",
-            "exp": 3,
-            "speed": 78,
-            "kind": 73,
-            "diligence": 60,
-            "wage": 11910,
+            "age": "20대 중반",
+            "exp": 2,
+            "speed": 61,
+            "kind": 81,
+            "diligence": 79,
+            "wage": 11450,
             "pref": "mid",
             "shifts": {
               "open": true,
@@ -457,14 +461,14 @@
               }
             ],
             "tags": [
-              "경력 바리스타",
-              "자신감"
+              "라떼아트 장인",
+              "섬세"
             ],
-            "quote": "라떼아트 대회 입상 경력 있어요. 조건만 맞으면 오래 일하고 싶습니다.",
+            "quote": "라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           }
         ],
@@ -500,7 +504,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "hot",
+        "weather": "rain",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -581,7 +585,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797415288927,
+        "lastSeen": 1797415541067,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -740,7 +744,7 @@
       "overflow": 0
     },
     "rush": {
-      "rushUntil": 460.5,
+      "rushUntil": 459,
       "absMin": 435,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
@@ -767,7 +771,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -839,84 +843,16 @@
         ],
         "candidates": [
           {
-            "id": "c1_149636",
-            "charId": "yoon-dohyun",
-            "name": "윤도현",
-            "female": false,
-            "age": "20대 중반",
-            "exp": 0,
-            "speed": 43,
-            "kind": 56,
-            "diligence": 51,
-            "wage": 10320,
-            "pref": "close",
-            "shifts": {
-              "open": false,
-              "mid": false,
-              "close": true
-            },
-            "sched": [
-              {
-                "start": 1020,
-                "end": 1320
-              }
-            ],
-            "tags": [
-              "느긋함",
-              "여유"
-            ],
-            "quote": "급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "speed"
-            ]
-          },
-          {
-            "id": "c2_563109",
-            "charId": "han-sora",
-            "name": "한소라",
-            "female": true,
-            "age": "20대 중반",
-            "exp": 1,
-            "speed": 68,
-            "kind": 81,
-            "diligence": 41,
-            "wage": 10730,
-            "pref": "close",
-            "shifts": {
-              "open": false,
-              "mid": true,
-              "close": true
-            },
-            "sched": [
-              {
-                "start": 720,
-                "end": 1320
-              }
-            ],
-            "tags": [
-              "자유분방",
-              "분위기메이커"
-            ],
-            "quote": "손님들이랑 금방 친해져요! 스케줄은 좀 유동적으로 부탁드려요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "kind"
-            ]
-          },
-          {
-            "id": "c3_714315",
+            "id": "c1_279517",
             "charId": "choi-hyunwoo",
             "name": "최현우",
             "female": false,
             "age": "20대 후반",
             "exp": 3,
-            "speed": 85,
-            "kind": 83,
-            "diligence": 59,
-            "wage": 11980,
+            "speed": 84,
+            "kind": 79,
+            "diligence": 60,
+            "wage": 11960,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -934,6 +870,78 @@
               "자신감"
             ],
             "quote": "라떼아트 대회 입상 경력 있어요. 조건만 맞으면 오래 일하고 싶습니다.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
+            ]
+          },
+          {
+            "id": "c2_658932",
+            "charId": "jo-eunbi",
+            "name": "조은비",
+            "female": true,
+            "age": "30대 초반",
+            "exp": 2,
+            "speed": 80,
+            "kind": 65,
+            "diligence": 81,
+            "wage": 11370,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            "tags": [
+              "배달라이더 출신",
+              "빠른 손"
+            ],
+            "quote": "배달 라이더 출신이라 포장이랑 동선은 몸이 기억해요. 배달 몰릴 때 맡겨주세요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
+            ]
+          },
+          {
+            "id": "c3_618748",
+            "charId": "bae-sunghoon",
+            "name": "배성훈",
+            "female": false,
+            "age": "30대 초반",
+            "exp": 2,
+            "speed": 70,
+            "kind": 66,
+            "diligence": 78,
+            "wage": 11180,
+            "pref": "close",
+            "shifts": {
+              "open": true,
+              "mid": false,
+              "close": true
+            },
+            "sched": [
+              {
+                "start": 420,
+                "end": 720
+              },
+              {
+                "start": 1020,
+                "end": 1320
+              }
+            ],
+            "tags": [
+              "투잡",
+              "성실"
+            ],
+            "quote": "낮에는 다른 일을 하고 저녁에 옵니다. 맡은 시간은 성실히 해요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -973,7 +981,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "cold",
+        "weather": "sunny",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -1054,7 +1062,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797415297276,
+        "lastSeen": 1797415549316,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
