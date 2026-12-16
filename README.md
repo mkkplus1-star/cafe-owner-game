@@ -1,0 +1,56 @@
+# 카페 사장 키우기
+
+골목 카페 사장에서 브랜드 카페·프랜차이즈 본점까지 키우는 방치형 카페 경영 시뮬레이션 게임.
+알바 면접·근무표·인건비·재고·키오스크·리뷰 답글까지 직접 챙기며 매장을 굴린다.
+
+- 웹(라이브): https://mkkplus1-star.github.io/cafe-owner-game/
+- 원스토어 Web 상품 실행 페이지: https://mkkplus1-star.github.io/cafe-owner-game/onestore/
+- 개인정보처리방침: https://mkkplus1-star.github.io/cafe-owner-game/privacy.html
+
+## 구조
+
+| 경로 | 내용 |
+| --- | --- |
+| `src/game-raw.html` | 사용자가 제미나이로 만든 원본 HTML (가공 없이 보관) |
+| `build_web.py` | 원본 → `index.html` 웹판 생성 (GA4·광고 자리·PWA 배선 주입) |
+| `index.html` | GitHub Pages 배포본 (`build_web.py` 산출물, 커밋 대상) |
+| `manifest.webmanifest` · `sw.js` · `privacy.html` · `icons/` | PWA · 스토어 등록 자산 |
+| `make_icons.py` | 아이콘 재생성 (PIL, 코드로 그림) |
+| `check_live.py` | 라이브 URL 브라우저 검증(첫 방문·플레이·저장·광고 자리·GA4·콘솔 에러) |
+| `evidence/` | 라이브 검증 스크린샷 · 결과 JSON |
+| `onestore/` | 원스토어 Web 상품 실행 페이지 빌드 (`build.py` 산출물 · `one-bridge.js` · `check_build.py`) |
+| `onestore-assets/` | 원스토어 판매 자산(대표 아이콘) |
+
+## 광고 자리 (애드센스 배너 + 보상형)
+
+- `AD_CONFIG` — `index.html` 의 `광고 자리` 블록
+  - `adsenseClient: ''` → 애드센스 승인 후 `'ca-pub-1789929172356675'` 입력
+  - `adsenseSlots: { top: '', bottom: '' }` → 광고 단위(슬롯) ID 입력
+  - `h5Rewarded: true` → AdSense H5 보상형(`adBreak`) 훅 사용
+  - `onestore.placements` → 원스토어 지면 ID (아직 미발급 · `one-bridge.js` 의 `PLACEMENTS` 우선)
+- **배너**: `#ad-top`(HUD 위)·`#ad-bottom`(운영 탭 아래) 56px 자리. 값이 비어 있으면 `웹 · 광고 자리(승인 전)` 플레이스홀더, 채우면 `adsbygoogle.js` + `<ins class="adsbygoogle">` 동적 로드.
+- **보상형**: 게임 본문은 `window.AdBridge.showRewarded(placement)` 를 호출한다.
+  - `offline_double`(자리를 비운 사이 2배 정산) · `hire_refresh`(면접 후보 새로고침) · `rush_boost`(러시 아워 부스트 30분)
+  - 일일 제한(`AD_LIMITS`: 1/5/3회)은 게임 본문이 그대로 관리한다.
+  - 승인 전(웹)에는 광고를 부르지 않고 즉시 지급(true) → 플레이가 막히지 않는다.
+  - 승인 후에는 `adBreak({type:'reward'})` → 없으면 8초 데모 시청 뒤 지급.
+  - 원스토어 빌드에서는 H5 SDK `showRewardedAsync` 결과 `status === 'rewarded'` 일 때만 지급한다(SSV 폴링 없음).
+- **전면(원스토어 전용)**: 후반부 등급 승급일(브랜드 카페 3 · 프랜차이즈 본점 4) 정산 팝업이 닫힌 뒤 등급당 1회, 180초 쿨다운·하루 3회 상한.
+- **GA4 이벤트**: `page_view`(config 자동), `game_start`, `ad_reward_click`(`ad_status: pending|live`), `ad_impression`, `ad_reward_granted`.
+- 게임 로직·문항·밸런스는 광고 코드와 분리되어 있다(광고를 모두 꺼도 게임은 그대로 동작).
+
+## 빌드·검증
+
+```bash
+python3 build_web.py           # src/game-raw.html → index.html
+python3 make_icons.py          # icons/ · onestore-assets/ 아이콘
+python3 check_live.py          # 라이브 URL 검증 + evidence/ 스크린샷
+cd onestore && python3 build.py   # index.html(웹판) → onestore/index.html
+python3 onestore/check_build.py   # 원스토어 빌드 라이브 검증
+```
+
+## 배포
+
+- GitHub Pages: `main` 브랜치 루트(`/`) 배포. `/onestore/` 는 같은 저장소 하위 경로.
+- GA4 `G-NTSP6HP2P4` 로 방문·이벤트 집계.
+- 원스토어 Web 상품 실제 콘솔 등록·지면 ID 발급은 다음 단계(미발급 상태에서는 광고 없이 플레이).

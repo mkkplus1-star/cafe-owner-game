@@ -1,0 +1,4 @@
+__pycache__/
+onestore/__pycache__/
+onestore/evidence/tmp/
+*.pyc
