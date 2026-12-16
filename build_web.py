@@ -27,9 +27,9 @@ OUT = HERE / "index.html"
 HEAD_OLD = '<link rel="icon" href="data:,">\n<title>카페 사장 키우기</title>\n'
 
 HEAD_EXTRA = """<title>카페 사장 키우기</title>
-    <meta name="description" content="동네 카페 사장에서 프랜차이즈 본점까지 키우는 방치형 카페 경영 시뮬레이션. 알바 면접·근무표·재고·키오스크·리뷰까지 챙기며 매장을 굴리세요. 무료 웹게임.">
+    <meta name="description" content="동네 카페 사장에서 프랜차이즈 본점까지 키우는 방치형 카페 경영 시뮬레이션. 월~일 요일별 알바·사장 시간표, 평일/주말 영업시간, 시간대별 매출 그래프, 2배속, 주휴수당·5인 이상 가산수당까지 챙기세요. 무료 웹게임.">
     <meta property="og:title" content="카페 사장 키우기">
-    <meta property="og:description" content="골목 카페 사장에서 브랜드 카페·프랜차이즈 본점까지 — 면접·스케줄·인건비·재고·리뷰를 직접 챙기는 방치형 카페 경영 시뮬레이션.">
+    <meta property="og:description" content="골목 카페 사장에서 브랜드 카페·프랜차이즈 본점까지 — 월~일 요일별 알바·사장 시간표, 평일/주말 영업시간, 시간대별 매출 그래프, 2배속으로 굴리는 방치형 카페 경영 시뮬레이션.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mkkplus1-star.github.io/cafe-owner-game/">
     <meta property="og:locale" content="ko_KR">
