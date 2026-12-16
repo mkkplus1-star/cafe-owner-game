@@ -20,7 +20,7 @@
 | `check_links.py` | 루트 허브·기존 웹도구 7곳의 《카페 사장 키우기》 카드/푸터 링크 라이브 검증 |
 | `evidence/` | 라이브 검증 스크린샷 · 결과 JSON |
 | `onestore/` | 원스토어 Web 상품 실행 페이지 빌드 (`build.py` 산출물 · `one-bridge.js` · `check_build.py`) |
-| `onestore-assets/` | 원스토어 판매 자산(대표 아이콘) |
+| `onestore-assets/` | 원스토어 판매 자산(아이콘·그래픽·스크린샷 5장·판매 문구) |
 
 ## 광고 자리 (애드센스 배너 + 보상형)
 
@@ -55,4 +55,4 @@ python3 onestore/check_build.py   # 원스토어 빌드 라이브 검증
 
 - GitHub Pages: `main` 브랜치 루트(`/`) 배포. `/onestore/` 는 같은 저장소 하위 경로.
 - GA4 `G-NTSP6HP2P4` 로 방문·이벤트 집계.
-- 원스토어 Web 상품 실제 콘솔 등록·지면 ID 발급은 다음 단계(미발급 상태에서는 광고 없이 플레이).
+- 원스토어 Web 상품 등록 완료 — PID `0001015153` · Web AID `OH01015153` · **판매중**(2026-12-16). 인앱 광고 지면(전면·리워드)은 발급 처리중이며, 발급 전에는 광고 없이 플레이한다. 자세한 기록은 `onestore/REGISTRATION.md`.
