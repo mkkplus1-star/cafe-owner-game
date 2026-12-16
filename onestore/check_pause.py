@@ -222,12 +222,11 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
     }""")
     pg.wait_for_timeout(500)
     # 알바 시간표는 [시간표 편집]을 눌러야 요일별 편집 폼이 펼쳐진다
-    pg.evaluate("() => { const b=document.querySelector('#tab-staff .schedhead button'); if(b) b.click(); }")
+    pg.evaluate("() => { const b=document.querySelector('#tab-staff .person .schedhead button'); if(b) b.click(); }")
     pg.wait_for_timeout(400)
     sched2 = pg.evaluate("""() => {
       const snap = () => JSON.stringify({ staff: S.staff.map(s => ({ id: s.id, d: s.schedD })), owner: S.ownerSched });
-      const boxes = Array.from(document.querySelectorAll('#tab-staff .schedbox'));
-      const staffBox = boxes[1] || boxes[0];   // 0=사장 상주, 1=첫 알바
+      const staffBox = document.querySelector('#tab-staff .person .schedbox') || document.querySelector('#tab-staff .schedbox');
       const btn = Array.from(staffBox.querySelectorAll('button')).find(b => (b.getAttribute('aria-label') || '') === '출근 30분 늦추기');
       if (!btn) return { ok: false, why: '출근 스테퍼 없음', staffHtml: (document.getElementById('tab-staff').innerText || '').slice(0, 80) };
       const before = snap();

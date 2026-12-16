@@ -153,14 +153,14 @@ with sync_playwright() as p:
     rec("[2배속] 같은 시간 동안 진행량 ≈ 2배", ratio > 1.6, {"1x": d1, "2x": d2, "ratio": round(ratio, 2)})
     pg.screenshot(path=str(EVID / "v9-01-mobile-speed2-390x844.png"))
 
+    pg.evaluate("() => document.getElementById('pauseBtn').click()")
+    pg.wait_for_timeout(350)
     pc = pg.evaluate("() => S.clockMin")
-    pg.click("#pauseBtn")
-    pg.wait_for_timeout(300)
     pg.wait_for_timeout(1200)
-    pp = pg.evaluate("() => ({c:S.clockMin, paused:window.paused})")
+    pp = pg.evaluate("() => ({c:S.clockMin, paused:window.paused, speed:window.speed})")
     rec("[2배속] 2배속 중 일시정지 → 시간 정지", pp["paused"] and abs(pp["c"] - pc) <= 0.001, {"before": pc, "after": pp["c"]})
-    pg.click("#pauseBtn")
-    pg.wait_for_timeout(250)
+    pg.evaluate("() => document.getElementById('pauseBtn').click()")
+    pg.wait_for_timeout(300)
     rp = pg.evaluate("() => ({paused:window.paused, speed:window.speed, on:document.getElementById('speedBtn2').classList.contains('on')})")
     rec("[2배속] 재개 후에도 2배속 유지", (not rp["paused"]) and rp["speed"] == 2 and rp["on"], rp)
     c1 = pg.evaluate("() => S.clockMin")
@@ -175,7 +175,7 @@ with sync_playwright() as p:
     pg.evaluate("""() => {
       const si = schedDayIndex(dateOfDay(S).dow);
       S.staff.forEach(st => { st.schedD[si] = [{start:300,end:1440}]; ensureSched(S, st); st.attendance = {status:'ok',lateMin:0}; });
-      S.ownerSched = [{start:300,end:1440}]; S.ownerStamina = 100; ensureOwnerSched(S);
+      S.ownerSchedD = [[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}]]; S.ownerStamina = 100; ensureOwnerSched(S);
       S.clockMin = S.openHour*60 + 30; S.today = emptyToday(); S.queue = []; S.serveBudget = 0; S.arrivalAcc = 0;
     }""")
     rev = measure(8.0)
@@ -215,29 +215,29 @@ with sync_playwright() as p:
 
     # ---- C. 요일별 알바 시간표 ----
     open_tab(pg, "알바")
-    line = pg.evaluate("() => { const h=document.querySelector('#tab-staff .schedhead'); return h ? h.innerText.replace(/\\n/g,' | ') : 'NONE'; }")
+    line = pg.evaluate("() => { const h=document.querySelector('#tab-staff .person .schedhead'); return h ? h.innerText.replace(/\\n/g,' | ') : 'NONE'; }")
     rec("[시간표] 알바 카드에 한 줄 요약 + 편집 버튼", "시간표 편집" in line and "월" in line, line)
     rec("[시간표] 편집 전에는 요일 칩이 접혀 있음", pg.evaluate("() => !document.querySelector('#tab-staff .dayseg')"), True)
     pg.screenshot(path=str(EVID / "v9-03-mobile-sched-summary-390x844.png"))
-    pg.evaluate("() => { document.querySelector('#tab-staff .schedhead button').click(); }")
+    pg.evaluate("() => { document.querySelector('#tab-staff .person .schedhead button').click(); }")
     pg.wait_for_timeout(400)
     chips = pg.evaluate("() => { const d=document.querySelector('#tab-staff .dayseg'); return d ? Array.from(d.querySelectorAll('button')).map(b=>b.innerText.trim()) : []; }")
     rec("[시간표] 월~일 7개 요일 칩 표시", chips == ["월", "화", "수", "목", "금", "토", "일"], chips)
-    pg.evaluate("""() => { document.querySelectorAll('#tab-staff .dayseg button')[6].click(); }""")
+    pg.evaluate("""() => { document.querySelectorAll('#tab-staff .person .dayseg button')[6].click(); }""")
     pg.wait_for_timeout(300)
-    pg.evaluate("""() => { const rows=document.querySelectorAll('#tab-staff .schedbox .presetrow'); const last=rows[rows.length-1];
+    pg.evaluate("""() => { const rows=document.querySelectorAll('#tab-staff .person .schedbox .presetrow'); const last=rows[rows.length-1];
       Array.from(last.querySelectorAll('button')).find(b=>b.innerText.includes('휴무')).click(); }""")
     pg.wait_for_timeout(500)
     sun = pg.evaluate("""() => ({sun:S.staff[0].schedD[6].length, mon:S.staff[0].schedD[0].length,
-      line:document.querySelector('#tab-staff .schedhead .small').innerText})""")
+      line:document.querySelector('#tab-staff .person .schedhead .small').innerText})""")
     rec("[시간표] 일요일 휴무 → 토·일/평일 구분 반영", sun["sun"] == 0 and sun["mon"] > 0 and "일 휴무" in sun["line"], sun)
     pg.screenshot(path=str(EVID / "v9-04-mobile-sched-days-390x844.png"))
-    pg.evaluate("() => { document.querySelectorAll('#tab-staff .dayseg button')[1].click(); }")
+    pg.evaluate("() => { document.querySelectorAll('#tab-staff .person .dayseg button')[1].click(); }")
     pg.wait_for_timeout(300)
-    pg.evaluate("""() => { const rows=document.querySelectorAll('#tab-staff .schedbox .presetrow'); const last=rows[rows.length-1];
+    pg.evaluate("""() => { const rows=document.querySelectorAll('#tab-staff .person .schedbox .presetrow'); const last=rows[rows.length-1];
       Array.from(last.querySelectorAll('button')).find(b=>b.innerText.includes('마감조')).click(); }""")
     pg.wait_for_timeout(400)
-    pg.evaluate("""() => { Array.from(document.querySelectorAll('#tab-staff .schedbox .row button')).find(b=>b.innerText.includes('평일 일괄')).click(); }""")
+    pg.evaluate("""() => { Array.from(document.querySelectorAll('#tab-staff .person .schedbox .row button')).find(b=>b.innerText.includes('평일 일괄')).click(); }""")
     pg.wait_for_timeout(400)
     bulk = pg.evaluate("""() => ({same:[1,2,3,4].every(i=>JSON.stringify(S.staff[0].schedD[i])===JSON.stringify(S.staff[0].schedD[1])),
       sun:S.staff[0].schedD[6].length, hours:expectedWeeklyHours(S,S.staff[0])})""")
@@ -282,7 +282,7 @@ with sync_playwright() as p:
     # ---- E. 시간대별 매출 카드 ----
     pg.evaluate("""() => {
       S.staff.forEach(st => { const si=schedDayIndex(dateOfDay(S).dow); st.schedD[si]=[{start:300,end:1440}]; ensureSched(S,st); st.attendance={status:'ok',lateMin:0}; });
-      S.ownerSched=[{start:300,end:1440}]; S.ownerStamina=100; ensureOwnerSched(S);
+      S.ownerSchedD=[[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}]]; S.ownerStamina=100; ensureOwnerSched(S);
       S.today = emptyToday(); S.queue = []; S.clockMin = S.openHour*60 + 30; }""")
     pg.evaluate("() => { const b=document.getElementById('speedBtn2'); b.click(); }")
     pg.wait_for_timeout(7000)
@@ -342,7 +342,7 @@ with sync_playwright() as p:
     rec("[구세이브] 이름 등 기존 세이브 유지", bool(mig["name"]), mig["name"])
     rec("[구세이브] 로드 콘솔 에러 0 · 예외 0", len(errs) == 0 and len(perrs) == 0, {"errs": errs[:2], "perrs": perrs[:2]})
     open_tab(pg, "알바")
-    loaded = pg.evaluate("() => (document.querySelector('#tab-staff .schedhead .small')||{}).innerText || ''")
+    loaded = pg.evaluate("() => (document.querySelector('#tab-staff .person .schedhead .small')||{}).innerText || ''")
     rec("[구세이브] 알바 카드 요약에 평일/주말 구분 표시", "월~금" in loaded and "토~일" in loaded, loaded)
     pg.screenshot(path=str(EVID / "v9-07-mobile-legacy-migration-390x844.png"))
     ctx.close()
@@ -362,7 +362,7 @@ with sync_playwright() as p:
     pg2.wait_for_timeout(1500)
     rec("[데스크톱] 2× 동작", pg2.evaluate("() => window.speed") == 2)
     open_tab(pg2, "알바")
-    desk_line = pg2.evaluate("() => (document.querySelector('#tab-staff .schedhead')||{}).innerText || ''")
+    desk_line = pg2.evaluate("() => (document.querySelector('#tab-staff .person .schedhead')||{}).innerText || ''")
     rec("[데스크톱] 알바 시간표 요약 표시", "시간표 편집" in desk_line, desk_line[:60])
     pg2.screenshot(path=str(EVID / "v9-08-desktop-staff-1920x1080.png"))
     rec("[데스크톱] 콘솔 에러 0 · 예외 0", len(errs2) == 0 and len(perrs2) == 0, {"errs": errs2[:2], "perrs": perrs2[:2]})

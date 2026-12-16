@@ -172,8 +172,9 @@ with sync_playwright() as p:
       out.satClip = JSON.parse(JSON.stringify(schedIntervalsForDay(S, st, sat)));
       st.schedD[5] = [{start: 300, end: 1440}];
       out.satClip2 = JSON.parse(JSON.stringify(schedIntervalsForDay(S, st, sat)));
-      S.ownerSched = []; ensureOwnerSched(S);
+      S.ownerSchedD = [[],[],[],[],[],[],[]]; ensureOwnerSched(S);
       S.staff.forEach(s2 => { s2.schedD[5] = []; s2.attendance = {}; });
+      S.ownerSchedD = [[],[],[],[],[],[],[]]; ensureOwnerSched(S);
       const tlSat = coverageTimeline(S);
       out.satTimeline = {rows: tlSat.length, first: tlSat[0].start, last: tlSat.at(-1).end};
       out.satVac = JSON.parse(JSON.stringify(vacancyIntervals(S)));

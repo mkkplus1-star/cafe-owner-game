@@ -946,19 +946,39 @@ function ensureSched(S,st){
   syncShiftsFromSched(st,o,c);
   return st;
 }
+/* 사장 상주 시간 — 알바와 같이 요일별(월~일) 구조. S.ownerSchedD[0..6] 이 원본이고,
+   구 세이브의 단일 S.ownerSched 는 7일 모두로 복사해 이어받는다(S.ownerSched 는 오늘 값의 호환용 사본). */
 function ensureOwnerSched(S){
-  if(!Array.isArray(S.ownerSched))
-    S.ownerSched=shiftsToIntervals(S.ownerShifts||{open:false,mid:false,close:true},
-      S.openHour||7,S.closeHour||22);
-  else S.ownerSched=normIntervals(S.ownerSched,Math.max(SCHED_MAX_MIN,intervalsMinutes(S.ownerSched)));
+  if(!Array.isArray(S.ownerSchedD)||S.ownerSchedD.length!==7){
+    var base=Array.isArray(S.ownerSched)
+      ?normIntervals(S.ownerSched,Math.max(SCHED_MAX_MIN,intervalsMinutes(S.ownerSched)))
+      :shiftsToIntervals(S.ownerShifts||{open:false,mid:false,close:true},S.openHour||7,S.closeHour||22);
+    S.ownerSchedD=[0,1,2,3,4,5,6].map(function(){return cloneIvs(base);});
+  }
+  for(var i=0;i<7;i++){
+    var ivs=Array.isArray(S.ownerSchedD[i])?S.ownerSchedD[i]:[];
+    S.ownerSchedD[i]=normIntervals(ivs,Math.max(SCHED_MAX_MIN,intervalsMinutes(ivs)));
+  }
+  S.ownerSched=cloneIvs(S.ownerSchedD[schedDayIndex(dateOfDay(S).dow)]); /* 호환용(오늘 요일) */
   S.ownerShifts={open:false,mid:false,close:false};
-  S.ownerSched.forEach(function(iv){
-    SHIFTS.forEach(function(sh){
-      var w=shiftWindow(sh.id,S.openHour||7,S.closeHour||22);
-      if(iv.start<w[1]&&iv.end>w[0])S.ownerShifts[sh.id]=true;
+  S.ownerSchedD.forEach(function(list){
+    list.forEach(function(iv){
+      SHIFTS.forEach(function(sh){
+        var w=shiftWindow(sh.id,S.openHour||7,S.closeHour||22);
+        if(iv.start<w[1]&&iv.end>w[0])S.ownerShifts[sh.id]=true;
+      });
     });
   });
   return S.ownerSched;
+}
+/* 그날(기본 오늘) 사장 상주 구간 — 그날 영업시간으로 잘라 쓴다 */
+function ownerIntervalsForDay(S,day){
+  day=day||S.day;
+  ensureOwnerSched(S);
+  var h=hoursForDay(S,day), dt=dateOfDay(S,day), o=h.open*60, c=h.close*60;
+  return (S.ownerSchedD[schedDayIndex(dt.dow)]||[]).map(function(iv){
+    return {start:Math.max(iv.start,o),end:Math.min(iv.end,c)};
+  }).filter(function(iv){return iv.end>iv.start;});
 }
 function attendanceOf(st){
   var att=st.attendance;
@@ -1024,10 +1044,9 @@ function staffEligibleAt(S,staff,min){
 function isWorking(S,staff){return staffEligibleAt(S,staff,S.clockMin);}
 function workingStaff(S){return S.staff.filter(function(st){return isWorking(S,st);});}
 function ownerDutyOn(S,min){
-  ensureOwnerSched(S);
   var m=(min===undefined?S.clockMin:min);
   if(m<S.openHour*60||m>=S.closeHour*60)return false;
-  return S.ownerSched.some(function(iv){return m>=iv.start&&m<iv.end;});
+  return ownerIntervalsForDay(S,S.day).some(function(iv){return m>=iv.start&&m<iv.end;});
 }
 function ownerDutyRate(S){
   if(!ownerDutyOn(S))return 0;
@@ -1056,7 +1075,7 @@ function vacancyIntervals(S){
       if(i===0&&att&&att.status==="late")addPt(iv.start+att.lateMin);
     });
   });
-  S.ownerSched.forEach(function(iv){addPt(iv.start);addPt(iv.end);});
+  ownerIntervalsForDay(S,S.day).forEach(function(iv){addPt(iv.start);addPt(iv.end);});
   pts=pts.filter(function(v,i){return pts.indexOf(v)===i;}).sort(function(a,b){return a-b;});
   var out=[];
   for(var i=0;i<pts.length-1;i++){
@@ -1081,7 +1100,7 @@ function shiftCoverage(S){
     });
     var late=staff.filter(function(st){
       var att=attendanceOf(st);return att&&att.status==="late";}).length;
-    var owner=ensureOwnerSched(S).some(function(iv){return iv.start<b&&iv.end>a;});
+    var owner=ownerIntervalsForDay(S,S.day).some(function(iv){return iv.start<b&&iv.end>a;});
     return {id:sh.id,name:sh.name,start:a,end:b,count:staff.length,late:late,
       owner:owner,vacant:b>a&&staff.length===0&&!owner};
   }).filter(function(c){return c.end>c.start;});
@@ -3920,20 +3939,50 @@ function schedShort(ivs){
   return ivs.map(function(iv){return fmtClock(iv.start)+"~"+fmtClock(iv.end);}).join(",");
 }
 /* 요일별 시간표를 '월~금 08:00~14:00 · 토 10:00~16:00 · 일 휴무' 한 줄로 압축 */
-function schedWeekLine(st){
+function schedWeekLineOf(days){
   var groups=[],cur=null;
   for(var i=0;i<7;i++){
-    var key=JSON.stringify((st.schedD&&st.schedD[i])||[]);
+    var key=JSON.stringify((days&&days[i])||[]);
     if(cur&&cur.key===key)cur.to=i;
     else{cur={key:key,from:i,to:i};groups.push(cur);}
   }
   return groups.map(function(g){
     return DAY_NAMES[g.from]+(g.to>g.from?"~"+DAY_NAMES[g.to]:"")+" "+
-      schedShort((st.schedD&&st.schedD[g.from])||[]);
+      schedShort((days&&days[g.from])||[]);
   }).join(" · ");
 }
-function schedWeekHours(st){
-  var m=0;for(var i=0;i<7;i++)m+=intervalsMinutes(st.schedD[i]);return m/60;
+function schedWeekLine(st){return schedWeekLineOf(st.schedD);}
+function schedWeekHoursOf(days){
+  var m=0;for(var i=0;i<7;i++)m+=intervalsMinutes((days&&days[i])||[]);return m/60;
+}
+function schedWeekHours(st){return schedWeekHoursOf(st.schedD);}
+/* 요일 칩 + 그 요일 편집 폼 (알바·사장 공용) */
+function dayEditorHtml(scopeBase,editorId,days,sel,copyArgs,label){
+  var h=hoursOfType(S,dayTypeOf((sel+1)%7));
+  var chips='<div class="dayseg">'+DAY_NAMES.map(function(n,i){
+    var has=(days[i]&&days[i].length)?1:0;
+    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+'" onclick="act(\'schedDay\',\''+scopeBase+':'+i+'\')" '+
+      'aria-pressed="'+(i===sel?"true":"false")+'">'+n+'</button>';
+  }).join("")+'</div>';
+  var body=intervalEditorHtml("d",editorId,days[sel]||[],label||DAY_NAMES[sel],h.open,h.close);
+  var copy='<div class="row" style="margin-top:8px;flex-wrap:wrap">'+
+    '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':wd\')">평일 일괄</button>'+
+    '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':we\')">주말 일괄</button>'+
+    '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':all\')">전체 일괄</button></div>';
+  return chips+body+copy;
+}
+/* 사장 상주 카드 — 알바와 같은 톤(한 줄 요약 + [상주 시간 편집]) */
+function ownerSchedBlockHtml(){
+  ensureOwnerSched(S);
+  var open=schedOpenIds["owner"]===true;
+  var sel=clamp(schedDaySel["owner"]||0,0,6);
+  var wk=schedWeekHoursOf(S.ownerSchedD);
+  var head='<div class="schedhead"><div class="grow"><div class="small">'+schedWeekLineOf(S.ownerSchedD)+'</div>'+
+    '<div class="tiny mut">주 '+wk.toFixed(1).replace(/\.0$/,"")+'시간 상주 · 오늘 '+schedShort(ownerIntervalsForDay(S,S.day))+'</div></div>'+
+    '<button class="btn sm" onclick="act(\'schedOpen\',\'owner\')">'+(open?"접기":"상주 시간 편집")+'</button></div>';
+  if(!open)return '<div class="schedbox" id="ownerSchedBox">'+head+'</div>';
+  return '<div class="schedbox" id="ownerSchedBox">'+head+
+    dayEditorHtml("owner","owner:"+sel,S.ownerSchedD,sel,["ownerCopy","owner:"+sel])+'</div>';
 }
 /* 알바 카드 시간표 — 기본은 한 줄 요약, [시간표 편집]을 누르면 요일 칩 + 그 요일 폼만 펼친다 */
 function schedBlockHtml(st){
@@ -4034,8 +4083,7 @@ function renderStaff(){
      '<p class="tiny mut" style="margin:6px 0 0">오늘은 공석 구간이 없습니다.</p>')+'</div>';
   html+='<div class="card"><h3>사장 상주 근무</h3>'+
    '<p class="desc">사장이 직접 서는 시간 — 가장 빠르지만 체력이 닳아요. 현재 체력 '+Math.round(S.ownerStamina)+'</p>'+
-   '<div class="schedbox">'+intervalEditorHtml("owner","owner",ensureOwnerSched(S),"상주")+
-   '<div class="schedrow"><span class="slab"></span><span class="small sub">현재: '+schedSummary(ensureOwnerSched(S))+'</span></div></div></div>';
+   ownerSchedBlockHtml()+'</div>';
   if(!S.staff.length)
     html+='<div class="card empty">함께 일할 알바가 없습니다.<br>면접 탭에서 새 알바를 채용해 보세요.</div>';
   html+=S.staff.map(function(st){
@@ -4740,36 +4788,47 @@ function act(name,a,b){
     }
   }
   if(name==="schedOpen"||name==="schedDay"){
-    var ux=S.staff.filter(function(x){return x.id===(String(a).split(":")[0]);})[0];if(!ux)return;
+    var ua=String(a).split(":"), uid=ua[0], isOwner=(uid==="owner");
+    var ux=isOwner?null:S.staff.filter(function(x){return x.id===uid;})[0];
+    if(!isOwner&&!ux)return;
+    var ukey=isOwner?"owner":ux.id;
     if(name==="schedDay"){
-      schedDaySel[ux.id]=clamp(+String(a).split(":")[1]||0,0,6);
-      schedOpenIds[ux.id]=true;
-    }else schedOpenIds[ux.id]=!schedOpenIds[ux.id];
+      schedDaySel[ukey]=clamp(+ua[1]||0,0,6);
+      schedOpenIds[ukey]=true;
+    }else schedOpenIds[ukey]=!schedOpenIds[ukey];
     renderStaff();return;
   }
-  if(name==="schedCopy"){
-    var cp=String(a).split(":"), cst=S.staff.filter(function(x){return x.id===cp[0];})[0];if(!cst)return;
-    ensureSched(S,cst);
-    var src=clamp(+cp[1]||0,0,6), where=cp[2];
+  if(name==="schedCopy"||name==="ownerCopy"){
+    var cp=String(a).split(":"), where=cp[cp.length-1], src=clamp(+cp[cp.length-2]||0,0,6);
+    var isOwnerCopy=(name==="ownerCopy");
+    var cst=isOwnerCopy?null:S.staff.filter(function(x){return x.id===cp[0];})[0];
+    if(!isOwnerCopy&&!cst)return;
+    var days;
+    if(isOwnerCopy){ensureOwnerSched(S);days=S.ownerSchedD;}
+    else{ensureSched(S,cst);days=cst.schedD;}
     var targets=where==="wd"?[0,1,2,3,4]:(where==="we"?[5,6]:[0,1,2,3,4,5,6]);
-    targets.forEach(function(i){cst.schedD[i]=cloneIvs(cst.schedD[src]);});
-    ensureSched(S,cst);
-    if(targets.indexOf(schedDayIndex(dateOfDay(S).dow))>=0&&!attendanceOf(cst)&&
+    targets.forEach(function(i){days[i]=cloneIvs(days[src]);});
+    if(isOwnerCopy)ensureOwnerSched(S);else ensureSched(S,cst);
+    if(!isOwnerCopy&&targets.indexOf(schedDayIndex(dateOfDay(S).dow))>=0&&!attendanceOf(cst)&&
        schedIntervalsForDay(S,cst,S.day).length)
       cst.attendance=attendanceRoll(cst.diligence,Math.random,
         {person:cst,hours:intervalsMinutes(schedIntervalsForDay(S,cst,S.day))/60});
-    toast(cst.name+" 님 "+(where==="wd"?"평일":where==="we"?"주말":"월~일")+" 시간표를 "+
-      DAY_NAMES[src]+"요일과 같게 맞췄어요 · "+schedShort(cst.schedD[src]));
+    toast((isOwnerCopy?"사장 상주":cst.name+" 님")+" "+(where==="wd"?"평일":where==="we"?"주말":"월~일")+
+      " 시간을 "+DAY_NAMES[src]+"요일과 같게 맞췄어요 · "+schedShort(days[src]));
   }
   if(name==="schedPreset"||name==="schedStep"||name==="schedAdd"||name==="schedDel"){
     var parts=String(a).split(":"), scope=parts[0], rest=parts.slice(1).join(":");
-    var target=null, getIvs=null, setIvs=null, who="", dayIdx=0, hWin={open:S.openHour||7,close:S.closeHour||22}, hName="";
-    if(scope==="owner"){
-      getIvs=function(){return ensureOwnerSched(S);};
-      setIvs=function(ivs){S.ownerSched=normIntervals(ivs);ensureOwnerSched(S);};
-      who="사장 상주"; hWin={open:S.openHour||7,close:S.closeHour||22};
+    var target=null, getIvs=null, setIvs=null, who="", dayIdx=0, isOwnerDay=false;
+    var hWin={open:S.openHour||7,close:S.closeHour||22};
+    var ip=rest.split(":"), tid=ip[0];
+    if(tid==="owner"){
+      ensureOwnerSched(S);
+      dayIdx=clamp(+ip[1]||0,0,6);
+      hWin=hoursOfType(S,dayTypeOf((dayIdx+1)%7));
+      getIvs=function(){return S.ownerSchedD[dayIdx];};
+      setIvs=function(ivs){S.ownerSchedD[dayIdx]=normIntervals(ivs);ensureOwnerSched(S);};
+      who="사장 상주 "+DAY_NAMES[dayIdx]+"요일"; isOwnerDay=true;
     }else{
-      var ip=rest.split(":"), tid=ip[0];
       target=S.staff.filter(function(x){return x.id===tid;})[0];
       if(!target)return;
       ensureSched(S,target);
@@ -4777,7 +4836,7 @@ function act(name,a,b){
       hWin=hoursOfType(S,dayTypeOf((dayIdx+1)%7));
       getIvs=function(){return target.schedD[dayIdx];};
       setIvs=function(ivs){target.schedD[dayIdx]=normIntervals(ivs);ensureSched(S,target);};
-      who=target.name+" 님 "+DAY_NAMES[dayIdx]+"요일"; hName=DAY_NAMES[dayIdx];
+      who=target.name+" 님 "+DAY_NAMES[dayIdx]+"요일";
     }
     var oMin=hWin.open*60, cMin=hWin.close*60;
     var ivs=JSON.parse(JSON.stringify(getIvs()||[]));
@@ -4809,8 +4868,8 @@ function act(name,a,b){
     }
     setIvs(ivs);
     var nowIvs=getIvs();
-    toast(who+": "+schedSummary(nowIvs)+(target&&!nowIvs.length?" (휴무)":""));
-    if(target&&nowIvs.length&&!attendanceOf(target)&&
+    toast(who+": "+schedSummary(nowIvs)+((!isOwnerDay&&target&&!nowIvs.length)?" (휴무)":""));
+    if(!isOwnerDay&&target&&nowIvs.length&&!attendanceOf(target)&&
        schedIntervalsForDay(S,target,S.day).length)
       target.attendance=attendanceRoll(target.diligence,Math.random,
         {person:target,hours:intervalsMinutes(schedIntervalsForDay(S,target,S.day))/60});
@@ -5125,9 +5184,11 @@ function vacancyWarnModal(ev){
    choiceBtns(["알바 스케줄 조정하러 가기","사장 상주 켜기","사장 도와주기 투입","키오스크에 맡기기"],0),
    [function(){uiTab="staff";renderAll();},
     function(){
-      var ivs=ensureOwnerSched(S).slice();
-      ivs.push({start:ev.start,end:ev.end});
-      S.ownerSched=normIntervals(ivs);ensureOwnerSched(S);
+      ensureOwnerSched(S);
+      S.ownerSchedD=S.ownerSchedD.map(function(list){
+        return normIntervals(list.concat([{start:ev.start,end:ev.end}]));
+      });
+      ensureOwnerSched(S);
       pushLog(S,null,"공석 시간대("+fmtClock(ev.start)+"~"+fmtClock(ev.end)+")에 사장 상주를 켰습니다.","imp");
       saveNow();renderAll();
     },
