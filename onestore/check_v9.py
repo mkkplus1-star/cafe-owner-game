@@ -236,18 +236,22 @@ with sync_playwright() as p:
       const b = document.getElementById('speedBtn2'); if (b) b.click();
     }""")
     vac_seen, vac_queued = [], []
-    for _ in range(10):
+    for _ in range(8):
         pg.wait_for_timeout(600)
         vac_queued.append(pg.evaluate("() => (window.modalQueue || []).map(m => m.html).join(' ')"))
         if pg.evaluate("document.getElementById('modalWrap').classList.contains('on')"):
             txt = pg.evaluate("() => (document.getElementById('modalBox').innerText || '')")
             vac_seen.append(txt.replace("\n", " | ")[:120])
-            if "고정비" in txt:
+            if "임시 휴업" in txt and "고정비" in txt:
                 break
             dismiss(pg, 1)
     vac_join = " || ".join(vac_seen + vac_queued)
-    rec("[공석] 근무 인원 0 → 공석/임시 휴업 팝업", "공석" in vac_join, vac_seen[:3])
-    rec("[공석] 팝업에 원인·영향 안내(무단 결근·고정비)", "무단 결근" in vac_join and "고정비" in vac_join, vac_join[:200])
+    rec("[공석] 근무 인원 0 → 공석/임시 휴업 팝업", "공석" in vac_join, vac_seen[:2])
+
+    # 2배속 + 팝업 열린 상태에서 완전 정지 확인(팝업이 닫혀 있으면 큐에서 하나 띄운다)
+    if not pg.evaluate("document.getElementById('modalWrap').classList.contains('on')"):
+        pg.evaluate("() => { if (!modalOpen && modalQueue.length) nextModal(); }")
+        pg.wait_for_timeout(400)
     snap0 = pg.evaluate("""() => ({clock:S.clockMin, served:S.today.served, left:S.today.left, fatigue:S.staff.map(s=>+(s.fatigue||0).toFixed(4)), revenue:Math.round(S.today.revenue||0), speed:window.speed, modal:document.getElementById('modalWrap').classList.contains('on')})""")
     pg.wait_for_timeout(2200)
     snap1 = pg.evaluate("""() => ({clock:S.clockMin, served:S.today.served, left:S.today.left, fatigue:S.staff.map(s=>+(s.fatigue||0).toFixed(4)), revenue:Math.round(S.today.revenue||0), speed:window.speed, modal:document.getElementById('modalWrap').classList.contains('on')})""")
@@ -255,6 +259,33 @@ with sync_playwright() as p:
         snap1["modal"] and abs(snap1["clock"] - snap0["clock"]) < 0.001 and snap1["served"] == snap0["served"]
         and snap1["left"] == snap0["left"] and snap1["fatigue"] == snap0["fatigue"] and snap1["revenue"] == snap0["revenue"],
         {"before": snap0, "after": snap1})
+    dismiss(pg, 8)
+
+    # 공석 팝업 단독 확인 — 같은 날 두 번째 휴업은 예고 없이 '카운터 공석' 팝업만 뜬다
+    pg.evaluate("""() => {
+      S._incidentSeen = {}; S.tempClosed = true;
+      const si = schedDayIndex(dateOfDay(S).dow);
+      S.staff.forEach(st => { st.schedD[si] = [{start:300,end:1440}]; ensureSched(S, st); st.attendance = {status:'ok',lateMin:0}; });
+      S.ownerSchedD = [[],[],[],[],[],[],[]]; ensureOwnerSched(S);
+    }""")
+    pg.wait_for_timeout(900)
+    dismiss(pg, 6)
+    pg.evaluate("""() => {
+      const si = schedDayIndex(dateOfDay(S).dow);
+      S.staff.forEach(st => { st.schedD[si] = []; ensureSched(S, st); st.attendance = {status:'ok',lateMin:0}; });
+      S.queue = [];
+    }""")
+    vac2 = ""
+    for _ in range(6):
+        pg.wait_for_timeout(600)
+        if pg.evaluate("document.getElementById('modalWrap').classList.contains('on')"):
+            vac2 = pg.evaluate("() => (document.getElementById('modalBox').innerText || '')")
+            if "임시 휴업" in vac2:
+                break
+            dismiss(pg, 1)
+    rec("[공석] '카운터 공석 — 임시 휴업' 팝업 표시", "임시 휴업" in vac2, vac2.replace("\n", " | ")[:110])
+    rec("[공석] 팝업에 원인·영향 안내(무단 결근·고정비·신뢰도)",
+        "무단 결근" in vac2 and "고정비" in vac2 and "신뢰도" in vac2, vac2.replace("\n", " | ")[:180])
     pg.screenshot(path=str(EVID / "v9-09-mobile-vacancy-popup-390x844.png"))
     dismiss(pg, 8)
     pg.evaluate("() => { const b=document.getElementById('speedBtn1'); if(b) b.click(); }")

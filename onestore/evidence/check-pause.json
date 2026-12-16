@@ -13,7 +13,7 @@
         "left": 0,
         "revenue": 0,
         "queue": 0,
-        "arrivals": 0.32515311284672055,
+        "arrivals": 0.4039824230261302,
         "fatigue": [
           0.54
         ],
@@ -41,7 +41,7 @@
       "ok": true,
       "detail": {
         "flag": "일시정지 중",
-        "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 재개 일시정지 중 07:06 아침 출근 피크 · 유입 ×1"
+        "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 재개 1× 2× 일시정지 중 07:06 아침 출근 피크 ·"
       }
     },
     {
@@ -106,18 +106,18 @@
       "detail": {
         "overflowX": 0,
         "rect": {
-          "left": 15,
-          "top": 124.8,
-          "right": 79,
-          "bottom": 152.8,
-          "w": 64,
-          "h": 28
+          "left": 18,
+          "top": 127.8,
+          "right": 76,
+          "bottom": 153.8,
+          "w": 58,
+          "h": 26
         },
         "hud": {
           "left": 1,
           "top": 64,
           "right": 389,
-          "bottom": 272.8
+          "bottom": 276.8
         },
         "overlaps": [],
         "textClipped": false,
@@ -145,10 +145,10 @@
       "name": "[웹 · 모바일 390×844] ② 알바 스케줄(출근 +30분) 조작 동작",
       "ok": true,
       "detail": {
-        "before": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":420,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
-        "after": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":450,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "before": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "after": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":450,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
         "why": null,
-        "target": "act('schedStep','wd:s_first','0:start:30')",
+        "target": "act('schedStep','d:s_first:0','0:start:30')",
         "row": "근무출근−07:00+"
       }
     },
@@ -218,18 +218,18 @@
       "detail": {
         "overflowX": 0,
         "rect": {
-          "left": 15,
-          "top": 124.8,
-          "right": 101,
-          "bottom": 152.8,
-          "w": 86,
-          "h": 28
+          "left": 18,
+          "top": 127.8,
+          "right": 98,
+          "bottom": 153.8,
+          "w": 80,
+          "h": 26
         },
         "hud": {
           "left": 1,
           "top": 64,
           "right": 389,
-          "bottom": 272.8
+          "bottom": 308.8
         },
         "overlaps": [],
         "textClipped": false,
@@ -277,7 +277,7 @@
         "left": 0,
         "revenue": 0,
         "queue": 0,
-        "arrivals": 0.40195685887134125,
+        "arrivals": 0.3515737732225814,
         "fatigue": [
           0.54
         ],
@@ -305,7 +305,7 @@
       "ok": true,
       "detail": {
         "flag": "일시정지 중",
-        "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 재개 일시정지 중 07:06 아침 출근 피크 · 유입 ×1"
+        "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 재개 1× 2× 일시정지 중 07:06 아침 출근 피크 ·"
       }
     },
     {
@@ -370,18 +370,18 @@
       "detail": {
         "overflowX": 0,
         "rect": {
-          "left": 751,
-          "top": 124.8,
-          "right": 815,
-          "bottom": 152.8,
-          "w": 64,
-          "h": 28
+          "left": 754,
+          "top": 127.8,
+          "right": 812,
+          "bottom": 153.8,
+          "w": 58,
+          "h": 26
         },
         "hud": {
           "left": 737,
           "top": 64,
           "right": 1183,
-          "bottom": 240.8
+          "bottom": 276.8
         },
         "overlaps": [],
         "textClipped": false,
@@ -409,10 +409,10 @@
       "name": "[웹 · 데스크톱 1920×1080] ② 알바 스케줄(출근 +30분) 조작 동작",
       "ok": true,
       "detail": {
-        "before": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":420,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
-        "after": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":450,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "before": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "after": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":450,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
         "why": null,
-        "target": "act('schedStep','wd:s_first','0:start:30')",
+        "target": "act('schedStep','d:s_first:0','0:start:30')",
         "row": "근무출근−07:00+"
       }
     },
@@ -446,8 +446,8 @@
       "ok": true,
       "detail": {
         "from": 426,
-        "to": 438,
-        "delta": 12
+        "to": 436.5,
+        "delta": 10.5
       }
     },
     {
@@ -482,18 +482,18 @@
       "detail": {
         "overflowX": 0,
         "rect": {
-          "left": 751,
-          "top": 124.8,
-          "right": 837,
-          "bottom": 152.8,
-          "w": 86,
-          "h": 28
+          "left": 754,
+          "top": 127.8,
+          "right": 834,
+          "bottom": 153.8,
+          "w": 80,
+          "h": 26
         },
         "hud": {
           "left": 737,
           "top": 64,
           "right": 1183,
-          "bottom": 240.8
+          "bottom": 276.8
         },
         "overlaps": [],
         "textClipped": false,
@@ -522,7 +522,7 @@
         "left": 0,
         "revenue": 0,
         "queue": 0,
-        "arrivals": 0.34441629617804526,
+        "arrivals": 0.31488152261799296,
         "fatigue": [
           0.54
         ],
@@ -550,7 +550,7 @@
       "ok": true,
       "detail": {
         "flag": "일시정지 중",
-        "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 재개 일시정지 중 07:06 아침 출근 피크 · 유입 ×1"
+        "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 재개 1× 2× 일시정지 중 07:06 아침 출근 피크 ·"
       }
     },
     {
@@ -615,18 +615,18 @@
       "detail": {
         "overflowX": 0,
         "rect": {
-          "left": 15,
-          "top": 60.8,
-          "right": 79,
-          "bottom": 88.8,
-          "w": 64,
-          "h": 28
+          "left": 18,
+          "top": 63.8,
+          "right": 76,
+          "bottom": 89.8,
+          "w": 58,
+          "h": 26
         },
         "hud": {
           "left": 1,
           "top": 0,
           "right": 389,
-          "bottom": 208.8
+          "bottom": 212.8
         },
         "overlaps": [],
         "textClipped": false,
@@ -654,10 +654,10 @@
       "name": "[원스토어 · 모바일 390×844] ② 알바 스케줄(출근 +30분) 조작 동작",
       "ok": true,
       "detail": {
-        "before": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":420,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
-        "after": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":450,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "before": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "after": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":450,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
         "why": null,
-        "target": "act('schedStep','wd:s_first','0:start:30')",
+        "target": "act('schedStep','d:s_first:0','0:start:30')",
         "row": "근무출근−07:00+"
       }
     },
@@ -691,8 +691,8 @@
       "ok": true,
       "detail": {
         "from": 426,
-        "to": 438,
-        "delta": 12
+        "to": 436.5,
+        "delta": 10.5
       }
     },
     {
@@ -727,18 +727,18 @@
       "detail": {
         "overflowX": 0,
         "rect": {
-          "left": 15,
-          "top": 60.8,
-          "right": 101,
-          "bottom": 88.8,
-          "w": 86,
-          "h": 28
+          "left": 18,
+          "top": 63.8,
+          "right": 98,
+          "bottom": 89.8,
+          "w": 80,
+          "h": 26
         },
         "hud": {
           "left": 1,
           "top": 0,
           "right": 389,
-          "bottom": 208.8
+          "bottom": 244.8
         },
         "overlaps": [],
         "textClipped": false,
@@ -767,20 +767,20 @@
           "layout": {
             "missing": false,
             "overflowX": 0,
-            "overflowY": 1957,
+            "overflowY": 2046,
             "rect": {
-              "left": 15,
-              "top": 124.8,
-              "right": 79,
-              "bottom": 152.8,
-              "w": 64,
-              "h": 28
+              "left": 18,
+              "top": 127.8,
+              "right": 76,
+              "bottom": 153.8,
+              "w": 58,
+              "h": 26
             },
             "hud": {
               "left": 1,
               "top": 64,
               "right": 389,
-              "bottom": 272.8
+              "bottom": 276.8
             },
             "insideHud": true,
             "insideViewport": true,
@@ -789,10 +789,10 @@
             "hitTag": "BUTTON#pauseBtn",
             "overlaps": [],
             "chips": [
-              "재개",
+              "재개\n1×\n2×",
               "일시정지 중",
               "07:06\n아침 출근 피크",
-              "비",
+              "폭염",
               "3월 1일 월요일 ·\n삼일",
               "평판\n32",
               "영업 신뢰도\n100",
@@ -806,20 +806,20 @@
           "layout": {
             "missing": false,
             "overflowX": 0,
-            "overflowY": 1659,
+            "overflowY": 1393,
             "rect": {
-              "left": 15,
-              "top": 124.8,
-              "right": 101,
-              "bottom": 152.8,
-              "w": 86,
-              "h": 28
+              "left": 18,
+              "top": 127.8,
+              "right": 98,
+              "bottom": 153.8,
+              "w": 80,
+              "h": 26
             },
             "hud": {
               "left": 1,
               "top": 64,
               "right": 389,
-              "bottom": 272.8
+              "bottom": 308.8
             },
             "insideHud": true,
             "insideViewport": true,
@@ -828,9 +828,9 @@
             "hitTag": "BUTTON#pauseBtn",
             "overlaps": [],
             "chips": [
-              "일시정지",
+              "일시정지\n1×\n2×",
               "07:16\n아침 출근 피크",
-              "비",
+              "폭염",
               "3월 1일 월요일 ·\n삼일",
               "평판\n32",
               "영업 신뢰도\n100",
@@ -848,6 +848,10 @@
         "after": 7.5,
         "label": [
           "07:00",
+          "22:00",
+          "07:00",
+          "22:00",
+          "07:00",
           "05:00",
           "10:00",
           "22:00",
@@ -859,10 +863,10 @@
       },
       "sched": {
         "ok": true,
-        "before": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":420,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
-        "after": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":450,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "before": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "after": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":450,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
         "changed": true,
-        "target": "act('schedStep','wd:s_first','0:start:30')",
+        "target": "act('schedStep','d:s_first:0','0:start:30')",
         "text": "근무출근−07:00+"
       },
       "errs": [],
@@ -876,7 +880,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.32515311284672055,
+          "arrivals": 0.4039824230261302,
           "fatigue": [
             0.54
           ],
@@ -893,7 +897,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.32515311284672055,
+          "arrivals": 0.4039824230261302,
           "fatigue": [
             0.54
           ],
@@ -910,7 +914,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.32515311284672055,
+          "arrivals": 0.4039824230261302,
           "fatigue": [
             0.54
           ],
@@ -938,7 +942,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.32515311284672055,
+          "arrivals": 0.4039824230261302,
           "fatigue": [
             0
           ],
@@ -958,20 +962,20 @@
           "layout": {
             "missing": false,
             "overflowX": 0,
-            "overflowY": 1612,
+            "overflowY": 1732,
             "rect": {
-              "left": 751,
-              "top": 124.8,
-              "right": 815,
-              "bottom": 152.8,
-              "w": 64,
-              "h": 28
+              "left": 754,
+              "top": 127.8,
+              "right": 812,
+              "bottom": 153.8,
+              "w": 58,
+              "h": 26
             },
             "hud": {
               "left": 737,
               "top": 64,
               "right": 1183,
-              "bottom": 240.8
+              "bottom": 276.8
             },
             "insideHud": true,
             "insideViewport": true,
@@ -980,10 +984,10 @@
             "hitTag": "BUTTON#pauseBtn",
             "overlaps": [],
             "chips": [
-              "재개",
+              "재개\n1×\n2×",
               "일시정지 중",
               "07:06\n아침 출근 피크",
-              "폭염",
+              "맑음",
               "3월 1일 월요일 ·\n삼일",
               "평판\n32",
               "영업 신뢰도\n100",
@@ -997,20 +1001,20 @@
           "layout": {
             "missing": false,
             "overflowX": 0,
-            "overflowY": 1288,
+            "overflowY": 1043,
             "rect": {
-              "left": 751,
-              "top": 124.8,
-              "right": 837,
-              "bottom": 152.8,
-              "w": 86,
-              "h": 28
+              "left": 754,
+              "top": 127.8,
+              "right": 834,
+              "bottom": 153.8,
+              "w": 80,
+              "h": 26
             },
             "hud": {
               "left": 737,
               "top": 64,
               "right": 1183,
-              "bottom": 240.8
+              "bottom": 276.8
             },
             "insideHud": true,
             "insideViewport": true,
@@ -1019,9 +1023,9 @@
             "hitTag": "BUTTON#pauseBtn",
             "overlaps": [],
             "chips": [
-              "일시정지",
-              "07:18\n아침 출근 피크",
-              "폭염",
+              "일시정지\n1×\n2×",
+              "07:16\n아침 출근 피크",
+              "맑음",
               "3월 1일 월요일 ·\n삼일",
               "평판\n32",
               "영업 신뢰도\n100",
@@ -1039,6 +1043,10 @@
         "after": 7.5,
         "label": [
           "07:00",
+          "22:00",
+          "07:00",
+          "22:00",
+          "07:00",
           "05:00",
           "10:00",
           "22:00",
@@ -1050,10 +1058,10 @@
       },
       "sched": {
         "ok": true,
-        "before": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":420,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
-        "after": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":450,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "before": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "after": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":450,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
         "changed": true,
-        "target": "act('schedStep','wd:s_first','0:start:30')",
+        "target": "act('schedStep','d:s_first:0','0:start:30')",
         "text": "근무출근−07:00+"
       },
       "errs": [],
@@ -1067,7 +1075,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.40195685887134125,
+          "arrivals": 0.3515737732225814,
           "fatigue": [
             0.54
           ],
@@ -1084,7 +1092,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.40195685887134125,
+          "arrivals": 0.3515737732225814,
           "fatigue": [
             0.54
           ],
@@ -1101,7 +1109,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.40195685887134125,
+          "arrivals": 0.3515737732225814,
           "fatigue": [
             0.54
           ],
@@ -1124,12 +1132,12 @@
         "afterResume3s": {
           "paused": false,
           "day": 1,
-          "clockMin": 438,
+          "clockMin": 436.5,
           "served": 0,
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.40195685887134125,
+          "arrivals": 0.3515737732225814,
           "fatigue": [
             0
           ],
@@ -1149,20 +1157,20 @@
           "layout": {
             "missing": false,
             "overflowX": 0,
-            "overflowY": 1831,
+            "overflowY": 1899,
             "rect": {
-              "left": 15,
-              "top": 60.8,
-              "right": 79,
-              "bottom": 88.8,
-              "w": 64,
-              "h": 28
+              "left": 18,
+              "top": 63.8,
+              "right": 76,
+              "bottom": 89.8,
+              "w": 58,
+              "h": 26
             },
             "hud": {
               "left": 1,
               "top": 0,
               "right": 389,
-              "bottom": 208.8
+              "bottom": 212.8
             },
             "insideHud": true,
             "insideViewport": true,
@@ -1171,10 +1179,10 @@
             "hitTag": "BUTTON#pauseBtn",
             "overlaps": [],
             "chips": [
-              "재개",
+              "재개\n1×\n2×",
               "일시정지 중",
               "07:06\n아침 출근 피크",
-              "한파",
+              "맑음",
               "3월 1일 월요일 ·\n삼일",
               "평판\n32",
               "영업 신뢰도\n100",
@@ -1188,20 +1196,20 @@
           "layout": {
             "missing": false,
             "overflowX": 0,
-            "overflowY": 1533,
+            "overflowY": 1267,
             "rect": {
-              "left": 15,
-              "top": 60.8,
-              "right": 101,
-              "bottom": 88.8,
-              "w": 86,
-              "h": 28
+              "left": 18,
+              "top": 63.8,
+              "right": 98,
+              "bottom": 89.8,
+              "w": 80,
+              "h": 26
             },
             "hud": {
               "left": 1,
               "top": 0,
               "right": 389,
-              "bottom": 208.8
+              "bottom": 244.8
             },
             "insideHud": true,
             "insideViewport": true,
@@ -1210,9 +1218,9 @@
             "hitTag": "BUTTON#pauseBtn",
             "overlaps": [],
             "chips": [
-              "일시정지",
-              "07:18\n아침 출근 피크",
-              "한파",
+              "일시정지\n1×\n2×",
+              "07:16\n아침 출근 피크",
+              "맑음",
               "3월 1일 월요일 ·\n삼일",
               "평판\n32",
               "영업 신뢰도\n100",
@@ -1230,6 +1238,10 @@
         "after": 7.5,
         "label": [
           "07:00",
+          "22:00",
+          "07:00",
+          "22:00",
+          "07:00",
           "05:00",
           "10:00",
           "22:00",
@@ -1241,10 +1253,10 @@
       },
       "sched": {
         "ok": true,
-        "before": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":420,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
-        "after": "{\"staff\":[{\"id\":\"s_first\",\"sched\":[{\"start\":450,\"end\":1020}],\"schedWk\":null}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "before": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
+        "after": "{\"staff\":[{\"id\":\"s_first\",\"d\":[[{\"start\":450,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}],[{\"start\":420,\"end\":1020}]]}],\"owner\":[{\"start\":1020,\"end\":1320}]}",
         "changed": true,
-        "target": "act('schedStep','wd:s_first','0:start:30')",
+        "target": "act('schedStep','d:s_first:0','0:start:30')",
         "text": "근무출근−07:00+"
       },
       "errs": [],
@@ -1258,7 +1270,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.34441629617804526,
+          "arrivals": 0.31488152261799296,
           "fatigue": [
             0.54
           ],
@@ -1275,7 +1287,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.34441629617804526,
+          "arrivals": 0.31488152261799296,
           "fatigue": [
             0.54
           ],
@@ -1292,7 +1304,7 @@
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.34441629617804526,
+          "arrivals": 0.31488152261799296,
           "fatigue": [
             0.54
           ],
@@ -1315,12 +1327,12 @@
         "afterResume3s": {
           "paused": false,
           "day": 1,
-          "clockMin": 438,
+          "clockMin": 436.5,
           "served": 0,
           "left": 0,
           "revenue": 0,
           "queue": 0,
-          "arrivals": 0.34441629617804526,
+          "arrivals": 0.31488152261799296,
           "fatigue": [
             0
           ],

@@ -44,7 +44,7 @@
     {
       "name": "[모바일 390×844] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 "
     },
     {
       "name": "[모바일 390×844] 탭 7개 · 운영 탭 활성",
@@ -183,7 +183,7 @@
     {
       "name": "[데스크톱 1920×1080] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:04 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 "
     },
     {
       "name": "[데스크톱 1920×1080] 탭 7개 · 운영 탭 활성",
@@ -220,7 +220,7 @@
       "name": "[데스크톱 1920×1080] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
       "ok": true,
       "detail": {
-        "rushUntil": 462,
+        "rushUntil": 459,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
     },
@@ -294,7 +294,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -305,8 +305,14 @@
         "clockMin": 420,
         "openHour": 7,
         "closeHour": 22,
-        "pendingOpen": 7,
-        "pendingClose": 22,
+        "hoursWd": {
+          "open": 7,
+          "close": 22
+        },
+        "hoursWe": {
+          "open": 7,
+          "close": 22
+        },
         "price": 2614,
         "bean": "normal",
         "rep": 32,
@@ -342,7 +348,12 @@
                 "end": 1020
               }
             ],
-            "schedWk": null,
+            "schedWk": [
+              {
+                "start": 420,
+                "end": 1020
+              }
+            ],
             "stress": 3,
             "fatigue": 0,
             "loyalty": 58,
@@ -361,55 +372,65 @@
             },
             "weekendWork": true,
             "weekWorkMin": 0,
+            "schedD": [
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ]
+            ],
             "forcedToday": false
           }
         ],
         "candidates": [
           {
-            "id": "c1_70684",
-            "charId": "park-junho",
-            "name": "박준호",
-            "female": false,
-            "age": "20대 초반",
-            "exp": 1,
-            "speed": 52,
-            "kind": 62,
-            "diligence": 88,
-            "wage": 10780,
-            "pref": "open",
-            "shifts": {
-              "open": true,
-              "mid": false,
-              "close": false
-            },
-            "sched": [
-              {
-                "start": 420,
-                "end": 720
-              }
-            ],
-            "tags": [
-              "조용함",
-              "성실"
-            ],
-            "quote": "말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "speed"
-            ]
-          },
-          {
-            "id": "c2_8535",
+            "id": "c1_54345",
             "charId": "jo-eunbi",
             "name": "조은비",
             "female": true,
             "age": "30대 초반",
             "exp": 2,
-            "speed": 86,
-            "kind": 65,
-            "diligence": 88,
-            "wage": 11430,
+            "speed": 87,
+            "kind": 64,
+            "diligence": 83,
+            "wage": 11410,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -430,20 +451,20 @@
             "interviewed": false,
             "hidden": [
               "diligence",
-              "kind"
+              "speed"
             ]
           },
           {
-            "id": "c3_853297",
-            "charId": "choi-yuna",
-            "name": "최유나",
+            "id": "c2_139426",
+            "charId": "shin-chaewon",
+            "name": "신채원",
             "female": true,
             "age": "20대 중반",
-            "exp": 2,
-            "speed": 69,
+            "exp": 1,
+            "speed": 64,
             "kind": 85,
-            "diligence": 73,
-            "wage": 11480,
+            "diligence": 72,
+            "wage": 10850,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -457,14 +478,48 @@
               }
             ],
             "tags": [
-              "라떼아트 장인",
+              "예민",
               "섬세"
             ],
-            "quote": "라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
+            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "kind"
+              "speed"
+            ]
+          },
+          {
+            "id": "c3_921888",
+            "charId": "yoon-dohyun",
+            "name": "윤도현",
+            "female": false,
+            "age": "20대 중반",
+            "exp": 0,
+            "speed": 45,
+            "kind": 52,
+            "diligence": 42,
+            "wage": 10320,
+            "pref": "close",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": true
+            },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1320
+              }
+            ],
+            "tags": [
+              "느긋함",
+              "여유"
+            ],
+            "quote": "급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
             ]
           }
         ],
@@ -548,7 +603,10 @@
           "closedPeakMin": 0,
           "closedLeft": 0,
           "trustDelta": 0,
-          "menuSales": {}
+          "menuSales": {},
+          "hourRev": {},
+          "hourServed": {},
+          "hourLeft": {}
         },
         "queue": [],
         "serveBudget": 0,
@@ -581,7 +639,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797420827323,
+        "lastSeen": 1797459711158,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -734,7 +792,54 @@
         },
         "seasonDevUntilDay": 0,
         "seasonDevCooldownUntilDay": 0,
+        "yesterdayHourlyRev": {},
+        "yesterdayHourlyServed": {},
         "orderStopped": false,
+        "_incidentSeen": {},
+        "ownerSchedD": [
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ]
+        ],
         "_staffEvents": []
       },
       "overflow": 0
@@ -767,7 +872,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:04 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -778,8 +883,14 @@
         "clockMin": 420,
         "openHour": 7,
         "closeHour": 22,
-        "pendingOpen": 7,
-        "pendingClose": 22,
+        "hoursWd": {
+          "open": 7,
+          "close": 22
+        },
+        "hoursWe": {
+          "open": 7,
+          "close": 22
+        },
         "price": 2614,
         "bean": "normal",
         "rep": 32,
@@ -815,7 +926,12 @@
                 "end": 1020
               }
             ],
-            "schedWk": null,
+            "schedWk": [
+              {
+                "start": 420,
+                "end": 1020
+              }
+            ],
             "stress": 3,
             "fatigue": 0,
             "loyalty": 58,
@@ -834,38 +950,82 @@
             },
             "weekendWork": true,
             "weekWorkMin": 0,
+            "schedD": [
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ],
+              [
+                {
+                  "start": 420,
+                  "end": 1020
+                }
+              ]
+            ],
             "forcedToday": false
           }
         ],
         "candidates": [
           {
-            "id": "c1_68747",
-            "charId": "lim-jaehyun",
-            "name": "임재현",
+            "id": "c1_752883",
+            "charId": "kang-taemin",
+            "name": "강태민",
             "female": false,
-            "age": "20대 중반",
-            "exp": 0,
-            "speed": 46,
-            "kind": 83,
-            "diligence": 55,
-            "wage": 10460,
-            "pref": "close",
+            "age": "30대 중반",
+            "exp": 3,
+            "speed": 79,
+            "kind": 79,
+            "diligence": 92,
+            "wage": 12170,
+            "pref": "mid",
             "shifts": {
-              "open": false,
-              "mid": false,
-              "close": true
+              "open": true,
+              "mid": true,
+              "close": false
             },
             "sched": [
               {
-                "start": 1020,
-                "end": 1320
+                "start": 420,
+                "end": 1020
               }
             ],
             "tags": [
-              "음악 전공",
-              "감성"
+              "전직 매니저",
+              "책임감"
             ],
-            "quote": "음악 전공이에요. 매장 플레이리스트, 제가 짜면 분위기가 달라져요.",
+            "quote": "프랜차이즈 매니저 출신입니다. 피크 운영이랑 신입 교육 맡겨주세요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -873,16 +1033,16 @@
             ]
           },
           {
-            "id": "c2_702878",
+            "id": "c2_746130",
             "charId": "park-junho",
             "name": "박준호",
             "female": false,
             "age": "20대 초반",
             "exp": 1,
-            "speed": 58,
-            "kind": 63,
-            "diligence": 88,
-            "wage": 10810,
+            "speed": 50,
+            "kind": 59,
+            "diligence": 94,
+            "wage": 10780,
             "pref": "open",
             "shifts": {
               "open": true,
@@ -903,20 +1063,20 @@
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           },
           {
-            "id": "c3_490452",
-            "charId": "lee-harin",
-            "name": "이하린",
+            "id": "c3_685459",
+            "charId": "lee-jimin",
+            "name": "이지민",
             "female": true,
-            "age": "20대 중반",
-            "exp": 1,
-            "speed": 50,
-            "kind": 90,
-            "diligence": 63,
-            "wage": 10830,
+            "age": "30대 초반",
+            "exp": 2,
+            "speed": 59,
+            "kind": 64,
+            "diligence": 86,
+            "wage": 11210,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -930,10 +1090,10 @@
               }
             ],
             "tags": [
-              "SNS 감성",
-              "친절"
+              "꼼꼼함",
+              "예민"
             ],
-            "quote": "카페 인스타 운영, 제가 맡으면 팔로워 늘릴 수 있어요. 사진 각도 좀 보거든요.",
+            "quote": "주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -973,7 +1133,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "sunny",
+        "weather": "hot",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -1021,7 +1181,10 @@
           "closedPeakMin": 0,
           "closedLeft": 0,
           "trustDelta": 0,
-          "menuSales": {}
+          "menuSales": {},
+          "hourRev": {},
+          "hourServed": {},
+          "hourLeft": {}
         },
         "queue": [],
         "serveBudget": 0,
@@ -1054,7 +1217,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797420835969,
+        "lastSeen": 1797459719424,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -1207,14 +1370,61 @@
         },
         "seasonDevUntilDay": 0,
         "seasonDevCooldownUntilDay": 0,
+        "yesterdayHourlyRev": {},
+        "yesterdayHourlyServed": {},
         "orderStopped": false,
+        "_incidentSeen": {},
+        "ownerSchedD": [
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ],
+          [
+            {
+              "start": 1020,
+              "end": 1320
+            }
+          ]
+        ],
         "_staffEvents": []
       },
       "overflow": 0
     },
     "rush": {
-      "rushUntil": 462,
-      "absMin": 436.5,
+      "rushUntil": 459,
+      "absMin": 435,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
     },

@@ -1,855 +1,47 @@
 {
-  "webUrl": "https://mkkplus1-star.github.io/cafe-owner-game/",
-  "onestoreUrl": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
-  "fixture": "/workspace/work/cafe-owner-game/onestore/evidence/legacy-save-v1-sample.json",
-  "conversion": {
-    "expectedStaff": [
-      [
-        [
-          420,
-          1020
-        ]
-      ],
-      [
-        [
-          420,
-          720
-        ]
-      ],
-      [
-        [
-          720,
-          1320
-        ]
-      ],
-      [
-        [
-          420,
-          720
-        ],
-        [
-          1020,
-          1320
-        ]
-      ],
-      [
-        [
-          420,
-          1020
-        ]
-      ]
-    ],
-    "expectedOwner": [
-      [
-        1020,
-        1320
-      ]
-    ],
-    "got": {
-      "name": "레거시카페",
-      "day": 13,
-      "staff": [
-        {
-          "name": "김서연",
-          "wage": 11000,
-          "sched": [
-            {
-              "start": 420,
-              "end": 1020
-            }
-          ],
-          "schedWk": null,
-          "shifts": {
-            "open": true,
-            "mid": true,
-            "close": false
-          },
-          "att": {
-            "open": {
-              "status": "late",
-              "lateMin": 29
-            },
-            "mid": {
-              "status": "ok",
-              "lateMin": 0
-            }
-          }
-        },
-        {
-          "name": "정미경",
-          "wage": 12580,
-          "sched": [
-            {
-              "start": 420,
-              "end": 720
-            }
-          ],
-          "schedWk": null,
-          "shifts": {
-            "open": true,
-            "mid": false,
-            "close": false
-          },
-          "att": {
-            "open": {
-              "status": "ok",
-              "lateMin": 0
-            }
-          }
-        },
-        {
-          "name": "이지민",
-          "wage": 12330,
-          "sched": [
-            {
-              "start": 720,
-              "end": 1320
-            }
-          ],
-          "schedWk": null,
-          "shifts": {
-            "open": false,
-            "mid": true,
-            "close": true
-          },
-          "att": {
-            "mid": {
-              "status": "ok",
-              "lateMin": 0
-            },
-            "close": {
-              "status": "ok",
-              "lateMin": 0
-            }
-          }
-        },
-        {
-          "name": "오영자",
-          "wage": 13660,
-          "sched": [
-            {
-              "start": 420,
-              "end": 720
-            },
-            {
-              "start": 1020,
-              "end": 1320
-            }
-          ],
-          "schedWk": null,
-          "shifts": {
-            "open": true,
-            "mid": false,
-            "close": true
-          },
-          "att": {
-            "open": {
-              "status": "ok",
-              "lateMin": 0
-            },
-            "close": {
-              "status": "ok",
-              "lateMin": 0
-            }
-          }
-        },
-        {
-          "name": "김민재",
-          "wage": 11680,
-          "sched": [
-            {
-              "start": 420,
-              "end": 1020
-            }
-          ],
-          "schedWk": null,
-          "shifts": {
-            "open": true,
-            "mid": true,
-            "close": false
-          },
-          "att": {
-            "open": {
-              "status": "ok",
-              "lateMin": 0
-            },
-            "mid": {
-              "status": "ok",
-              "lateMin": 0
-            }
-          }
-        }
-      ],
-      "ownerSched": [
-        {
-          "start": 1020,
-          "end": 1320
-        }
-      ],
-      "ownerShifts": {
-        "open": false,
-        "mid": false,
-        "close": true
-      },
-      "hasSchedWkField": true
-    }
-  },
-  "layout": {
-    "mobile": {
-      "winW": 390,
-      "docOverflow": 0,
-      "boxes": [
-        {
-          "idx": 0,
-          "name": "상주 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 28,
-          "right": 362,
-          "width": 334,
-          "rows": 5,
-          "wrapped": []
-        },
-        {
-          "idx": 1,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 2,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 3,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 4,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 구간",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 5,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        }
-      ],
-      "overlaps": [],
-      "clipped": [],
-      "viewportOut": [],
-      "textClip": [],
-      "wrappedRows": [],
-      "smallBtns": [],
-      "schedBtns": [],
-      "presetLines": [
-        {
-          "box": 0,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "상주"
-        },
-        {
-          "box": 1,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 2,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 3,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 4,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 5,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        }
-      ],
-      "presetCount": [
-        5,
-        5,
-        5,
-        5,
-        5,
-        5
-      ],
-      "groupSplit": [],
-      "orphanLines": []
-    },
-    "mobileTwoIntervals": {
-      "winW": 390,
-      "docOverflow": 0,
-      "boxes": [
-        {
-          "idx": 0,
-          "name": "상주 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 28,
-          "right": 362,
-          "width": 334,
-          "rows": 5,
-          "wrapped": []
-        },
-        {
-          "idx": 1,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 구간",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 2,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 3,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 4,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 구간",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 5,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        }
-      ],
-      "overlaps": [],
-      "clipped": [],
-      "viewportOut": [],
-      "textClip": [],
-      "wrappedRows": [],
-      "smallBtns": [],
-      "schedBtns": [],
-      "presetLines": [
-        {
-          "box": 0,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "상주"
-        },
-        {
-          "box": 1,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 2,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 3,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 4,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 5,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        }
-      ],
-      "presetCount": [
-        5,
-        5,
-        5,
-        5,
-        5,
-        5
-      ],
-      "groupSplit": [],
-      "orphanLines": []
-    },
-    "mobileWeekend": {
-      "winW": 390,
-      "docOverflow": 0,
-      "boxes": [
-        {
-          "idx": 0,
-          "name": "상주 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 28,
-          "right": 362,
-          "width": 334,
-          "rows": 5,
-          "wrapped": []
-        },
-        {
-          "idx": 1,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 2,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 3,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 4,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 구간",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 5,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        }
-      ],
-      "overlaps": [],
-      "clipped": [],
-      "viewportOut": [],
-      "textClip": [],
-      "wrappedRows": [],
-      "smallBtns": [],
-      "schedBtns": [],
-      "presetLines": [
-        {
-          "box": 0,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "상주"
-        },
-        {
-          "box": 1,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 1,
-          "row": 1,
-          "buttons": 5,
-          "lines": 1,
-          "label": "주말"
-        },
-        {
-          "box": 2,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 3,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 4,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 5,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        }
-      ],
-      "presetCount": [
-        5,
-        5,
-        5,
-        5,
-        5,
-        5,
-        5
-      ],
-      "groupSplit": [],
-      "orphanLines": []
-    },
-    "mobileOwnerEdited": {
-      "winW": 390,
-      "docOverflow": 0,
-      "boxes": [
-        {
-          "idx": 0,
-          "name": "상주 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 28,
-          "right": 362,
-          "width": 334,
-          "rows": 5,
-          "wrapped": []
-        },
-        {
-          "idx": 1,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 2,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 3,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 4,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 구간",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 5,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 27,
-          "right": 363,
-          "width": 336,
-          "rows": 6,
-          "wrapped": []
-        }
-      ],
-      "overlaps": [],
-      "clipped": [],
-      "viewportOut": [],
-      "textClip": [],
-      "wrappedRows": [],
-      "smallBtns": [],
-      "schedBtns": [],
-      "presetLines": [
-        {
-          "box": 0,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "상주"
-        },
-        {
-          "box": 1,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 2,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 3,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 4,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 5,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        }
-      ],
-      "presetCount": [
-        5,
-        5,
-        5,
-        5,
-        5,
-        5
-      ],
-      "groupSplit": [],
-      "orphanLines": []
-    },
-    "desktop": {
-      "winW": 1920,
-      "docOverflow": 0,
-      "boxes": [
-        {
-          "idx": 0,
-          "name": "상주 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 764,
-          "right": 1156,
-          "width": 392,
-          "rows": 5,
-          "wrapped": []
-        },
-        {
-          "idx": 1,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 763,
-          "right": 1157,
-          "width": 394,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 2,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 763,
-          "right": 1157,
-          "width": 394,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 3,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 763,
-          "right": 1157,
-          "width": 394,
-          "rows": 6,
-          "wrapped": []
-        },
-        {
-          "idx": 4,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 구간",
-          "left": 763,
-          "right": 1157,
-          "width": 394,
-          "rows": 10,
-          "wrapped": []
-        },
-        {
-          "idx": 5,
-          "name": "평일 오픈조 미들조 마감조 풀타임 휴무 근무",
-          "left": 763,
-          "right": 1157,
-          "width": 394,
-          "rows": 6,
-          "wrapped": []
-        }
-      ],
-      "overlaps": [],
-      "clipped": [],
-      "viewportOut": [],
-      "textClip": [],
-      "wrappedRows": [],
-      "smallBtns": [],
-      "schedBtns": [],
-      "presetLines": [
-        {
-          "box": 0,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "상주"
-        },
-        {
-          "box": 1,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 2,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 3,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 4,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        },
-        {
-          "box": 5,
-          "row": 0,
-          "buttons": 5,
-          "lines": 1,
-          "label": "평일"
-        }
-      ],
-      "presetCount": [
-        5,
-        5,
-        5,
-        5,
-        5,
-        5
-      ],
-      "groupSplit": [],
-      "orphanLines": []
-    }
-  },
+  "web": "https://mkkplus1-star.github.io/cafe-owner-game/",
+  "onestore": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
   "results": [
     {
-      "name": "[변환] 구 세이브 로드 · 카페 이름 유지",
+      "name": "[변환] 카페 이름 유지",
       "ok": true,
       "detail": "레거시카페"
     },
     {
-      "name": "[변환] 알바 5명 sched[] 구간 자동 생성",
+      "name": "[변환] 알바 전원 schedD 7칸 생성",
       "ok": true,
       "detail": [
-        "김서연:[[420, 1020]]",
-        "정미경:[[420, 720]]",
-        "이지민:[[720, 1320]]",
-        "오영자:[[420, 720], [1020, 1320]]",
-        "김민재:[[420, 1020]]"
+        7,
+        7,
+        7,
+        7,
+        7
       ]
     },
     {
-      "name": "[변환] 알바별 옛 shifts → 시간 구간 일치 (총량 보존)",
+      "name": "[변환] shifts → 구간 변환 일치(총량 보존)",
       "ok": true,
       "detail": {
-        "got": [
-          [
+        "got": {
+          "김서연": [
             [
               420,
               1020
             ]
           ],
-          [
+          "정미경": [
             [
               420,
               720
             ]
           ],
-          [
+          "이지민": [
             [
               720,
               1320
             ]
           ],
-          [
+          "오영자": [
             [
               420,
               720
@@ -859,33 +51,33 @@
               1320
             ]
           ],
-          [
+          "김민재": [
             [
               420,
               1020
             ]
           ]
-        ],
-        "expect": [
-          [
+        },
+        "expect": {
+          "김서연": [
             [
               420,
               1020
             ]
           ],
-          [
+          "정미경": [
             [
               420,
               720
             ]
           ],
-          [
+          "이지민": [
             [
               720,
               1320
             ]
           ],
-          [
+          "오영자": [
             [
               420,
               720
@@ -895,24 +87,50 @@
               1320
             ]
           ],
-          [
+          "김민재": [
             [
               420,
               1020
             ]
           ]
-        ]
+        }
       }
     },
     {
-      "name": "[변환] 사장 ownerShifts → ownerSched 변환 일치",
+      "name": "[변환] 7일이 모두 같은 구간(구 세이브는 평일=주말)",
+      "ok": true,
+      "detail": [
+        [
+          [
+            "420-1020"
+          ],
+          [
+            "420-1020"
+          ],
+          [
+            "420-1020"
+          ],
+          [
+            "420-1020"
+          ],
+          [
+            "420-1020"
+          ],
+          [
+            "420-1020"
+          ],
+          [
+            "420-1020"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "[변환] 사장 상주 구간 변환",
       "ok": true,
       "detail": {
         "got": [
-          [
-            1020,
-            1320
-          ]
+          "1020-1320"
         ],
         "expect": [
           [
@@ -921,17 +139,6 @@
           ]
         ]
       }
-    },
-    {
-      "name": "[변환] schedWk 필드 초기화(평일과 동일)",
-      "ok": true,
-      "detail": [
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
     },
     {
       "name": "[변환] 로드 콘솔 에러 0 · 예외 0",
@@ -942,518 +149,297 @@
       }
     },
     {
-      "name": "[변환] 김서연 open+mid → 07:00~17:00(연속 구간 병합)",
-      "ok": true,
-      "detail": [
-        [
-          420,
-          1020
-        ]
-      ]
-    },
-    {
-      "name": "[변환] 오영자 open+close → 비연속 2구간 유지",
-      "ok": true,
-      "detail": [
-        [
-          420,
-          720
-        ],
-        [
-          1020,
-          1320
-        ]
-      ]
-    },
-    {
-      "name": "[변환] 다음 날 정산 진행 + 예외/에러 0",
+      "name": "[변환] 마감 정산이 정상 진행(예외 0)",
       "ok": true,
       "detail": {
         "before": 13,
         "after": 14,
-        "errs": [],
         "perrs": []
       }
     },
     {
-      "name": "[변환] 정산 뒤에도 sched 구간 유지",
+      "name": "[UI] 알바 카드에 시간표 한 줄 요약",
       "ok": true,
-      "detail": [
-        [
-          [
-            420,
-            1020
-          ]
-        ],
-        [
-          [
-            420,
-            720
-          ]
-        ]
-      ]
+      "detail": "월~일 07:00~17:00 | 주 70시간 · 주휴수당 대상 | 시간표 편집"
     },
     {
-      "name": "[UI] 스케줄 편집 박스 6개(사장 상주 + 알바 5)",
-      "ok": true,
-      "detail": 6
-    },
-    {
-      "name": "[UI] 프리셋 버튼(오픈조·미들조·마감조·풀타임·휴무) 존재",
-      "ok": true,
-      "detail": 43
-    },
-    {
-      "name": "[UI] 30분 스테퍼(−/+) 버튼 존재",
-      "ok": true,
-      "detail": 28
-    },
-    {
-      "name": "[UI] '+ 구간 추가' 버튼 존재",
-      "ok": true,
-      "detail": 6
-    },
-    {
-      "name": "[UI] '주말 따로 설정' 버튼 존재",
-      "ok": true,
-      "detail": 5
-    },
-    {
-      "name": "[UI] 상단 시간대별 근무 인원 타임라인 15행",
-      "ok": true,
-      "detail": 15
-    },
-    {
-      "name": "[UI] 사장 상주 근무 섹션 존재",
+      "name": "[UI] 처음에는 요일 칩 접힘(세부 편집 숨김)",
       "ok": true,
       "detail": true
     },
     {
-      "name": "[모바일 390×844] 스케줄 화면 가로 넘침 0",
+      "name": "[UI] 요일 칩 월~일 7개",
       "ok": true,
-      "detail": 0
+      "detail": [
+        "월",
+        "화",
+        "수",
+        "목",
+        "금",
+        "토",
+        "일"
+      ]
     },
     {
-      "name": "[모바일 390×844] .schedbox 6개(사장 상주 1 + 알바 5)",
-      "ok": true,
-      "detail": 6
-    },
-    {
-      "name": "[모바일 390×844] 버튼·요소 겹침 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844] 요소 잘림·화면 밖 이탈 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844] 텍스트 잘림 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844] 터치 버튼 최소 크기(≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844] 프리셋 5버튼 한 줄 유지",
-      "ok": true,
-      "detail": "6개 행"
-    },
-    {
-      "name": "[모바일 390×844] 출근/퇴근 스테퍼 그룹 쪼개짐 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[스테퍼] '퇴근 30분 늦추기' 클릭 → end +30분",
+      "name": "[UI] 요일 칩·요약·프리셋 겹침/넘침/작은 버튼 0",
       "ok": true,
       "detail": {
-        "before": [
+        "overflow": 0,
+        "clips": [],
+        "overlaps": [],
+        "small": []
+      }
+    },
+    {
+      "name": "[요일] 일요일 휴무 → schedD[6]만 비고 나머지 유지",
+      "ok": true,
+      "detail": {
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "line": "월~토 07:00~17:00 · 일 휴무"
+      }
+    },
+    {
+      "name": "[요일] 요약 줄에 '일 휴무' 표시",
+      "ok": true,
+      "detail": "월~토 07:00~17:00 · 일 휴무"
+    },
+    {
+      "name": "[요일] 토요일만 오픈조로 변경(일요일·금요일 그대로)",
+      "ok": true,
+      "detail": {
+        "sat": [
+          {
+            "start": 420,
+            "end": 720
+          }
+        ],
+        "sun": 0,
+        "fri": [
           {
             "start": 420,
             "end": 1020
-          }
-        ],
-        "after": [
-          {
-            "start": 420,
-            "end": 1050
           }
         ]
       }
     },
     {
-      "name": "[스테퍼] '출근 30분 늦추기' 클릭 → start +30분",
-      "ok": true,
-      "detail": [
-        {
-          "start": 450,
-          "end": 1050
-        }
-      ]
-    },
-    {
-      "name": "[프리셋] '마감조' → 17:00~22:00",
-      "ok": true,
-      "detail": [
-        {
-          "start": 1020,
-          "end": 1320
-        }
-      ]
-    },
-    {
-      "name": "[구간 추가] 마감조 → 2구간 생성",
-      "ok": true,
-      "detail": [
-        {
-          "start": 840,
-          "end": 960
-        },
-        {
-          "start": 1020,
-          "end": 1320
-        }
-      ]
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 스케줄 화면 가로 넘침 0",
-      "ok": true,
-      "detail": 0
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] .schedbox 6개(사장 상주 1 + 알바 5)",
-      "ok": true,
-      "detail": 6
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 버튼·요소 겹침 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 요소 잘림·화면 밖 이탈 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 텍스트 잘림 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 터치 버튼 최소 크기(≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 프리셋 5버튼 한 줄 유지",
-      "ok": true,
-      "detail": "6개 행"
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 출근/퇴근 스테퍼 그룹 쪼개짐 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 2구간] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[구간 삭제] 2구간 → 1구간 복원",
-      "ok": true,
-      "detail": [
-        {
-          "start": 1020,
-          "end": 1320
-        }
-      ]
-    },
-    {
-      "name": "[주말] '주말 따로 설정' → schedWk 배열 생성 + 동일하게 버튼",
+      "name": "[요일] '주말 일괄' → 토·일 같은 시간",
       "ok": true,
       "detail": {
-        "wk": [
+        "sat": [
+          {
+            "start": 420,
+            "end": 720
+          }
+        ],
+        "sun": [
+          {
+            "start": 420,
+            "end": 720
+          }
+        ]
+      }
+    },
+    {
+      "name": "[요일] '평일 일괄' → 월~금 동일 · 주말 유지",
+      "ok": true,
+      "detail": {
+        "wd": [
+          "[{\"start\":1020,\"end\":1320}]",
+          "[{\"start\":1020,\"end\":1320}]",
+          "[{\"start\":1020,\"end\":1320}]",
+          "[{\"start\":1020,\"end\":1320}]",
+          "[{\"start\":1020,\"end\":1320}]"
+        ],
+        "we": [
+          "[{\"start\":420,\"end\":720}]",
+          "[{\"start\":420,\"end\":720}]"
+        ]
+      }
+    },
+    {
+      "name": "[요일] 수요일 스테퍼(출근 +30분) → 그 요일만 변경",
+      "ok": true,
+      "detail": {
+        "before": [
           {
             "start": 1020,
             "end": 1320
           }
         ],
-        "hasSame": true,
-        "hasWkLabel": true
-      }
-    },
-    {
-      "name": "[주말] 주말 오픈조 클릭 → 주말 구간 변경",
-      "ok": true,
-      "detail": [
-        {
-          "start": 420,
-          "end": 720
-        }
-      ]
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 스케줄 화면 가로 넘침 0",
-      "ok": true,
-      "detail": 0
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] .schedbox 6개(사장 상주 1 + 알바 5)",
-      "ok": true,
-      "detail": 6
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 버튼·요소 겹침 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 요소 잘림·화면 밖 이탈 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 텍스트 잘림 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 터치 버튼 최소 크기(≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 프리셋 5버튼 한 줄 유지",
-      "ok": true,
-      "detail": "7개 행"
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 출근/퇴근 스테퍼 그룹 쪼개짐 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 주말 별도] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[주말] '평일과 동일하게' → schedWk=null 복원",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "[사장 상주] 프리셋 '풀타임' 클릭 → 12시간 상한 구간",
-      "ok": true,
-      "detail": [
-        {
-          "start": 420,
-          "end": 1140
-        }
-      ]
-    },
-    {
-      "name": "[사장 상주] 스테퍼 '퇴근 30분 앞당기기' 클릭 → end −30분",
-      "ok": true,
-      "detail": {
-        "before": [
-          {
-            "start": 420,
-            "end": 1140
-          }
-        ],
         "after": [
           {
-            "start": 420,
-            "end": 1110
+            "start": 1050,
+            "end": 1320
           }
         ]
       }
     },
     {
-      "name": "[모바일 390×844 · 상주 편집] 스케줄 화면 가로 넘침 0",
+      "name": "[사장] 상주 카드에 요일별 한 줄 요약 + 편집 버튼",
       "ok": true,
-      "detail": 0
+      "detail": "월~일 17:00~22:00 | 주 35시간 상주 · 오늘 17:00~22:00 | 상주 시간 편집"
     },
     {
-      "name": "[모바일 390×844 · 상주 편집] .schedbox 6개(사장 상주 1 + 알바 5)",
+      "name": "[사장] 요일 칩 월~일 7개",
       "ok": true,
-      "detail": 6
+      "detail": [
+        "월",
+        "화",
+        "수",
+        "목",
+        "금",
+        "토",
+        "일"
+      ]
     },
     {
-      "name": "[모바일 390×844 · 상주 편집] 버튼·요소 겹침 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 요소 잘림·화면 밖 이탈 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 텍스트 잘림 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 터치 버튼 최소 크기(≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 프리셋 5버튼 한 줄 유지",
-      "ok": true,
-      "detail": "6개 행"
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 출근/퇴근 스테퍼 그룹 쪼개짐 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일 390×844 · 상주 편집] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[광고] 보상형 3종 계약(AdBridge.showRewarded) 유지",
+      "name": "[사장] 프리셋 '풀타임' → 지금 고른 요일만 변경",
       "ok": true,
       "detail": {
-        "bridge": true,
-        "showRewarded": true,
-        "placements": true,
-        "milestones": [
-          3,
-          4
+        "before": [
+          {
+            "start": 1020,
+            "end": 1320
+          }
         ],
-        "interstitial": true,
-        "wrapper": true,
-        "rewardedContract": true
+        "after": [
+          {
+            "start": 420,
+            "end": 1140
+          }
+        ]
       }
     },
     {
-      "name": "[광고] 전면광고 등급 [3,4] 게이트 유지",
+      "name": "[사장] 일요일 상주 휴무 → ownerSchedD[6]만 비움",
+      "ok": true,
+      "detail": {
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "line": "월 07:00~19:00 · 화~토 17:00~22:00 · 일 휴무",
+        "sun": 0
+      }
+    },
+    {
+      "name": "[사장] '전체 일괄' → 월~일 동일",
       "ok": true,
       "detail": [
-        3,
-        4
+        "[{\"start\":1020,\"end\":1320}]",
+        "[{\"start\":1020,\"end\":1320}]",
+        "[{\"start\":1020,\"end\":1320}]",
+        "[{\"start\":1020,\"end\":1320}]",
+        "[{\"start\":1020,\"end\":1320}]",
+        "[{\"start\":1020,\"end\":1320}]",
+        "[{\"start\":1020,\"end\":1320}]"
       ]
     },
     {
-      "name": "[광고] 후반부 전면광고 래퍼(reportModal) 유지",
+      "name": "[사장] 요일별 상주 구간이 그날 영업시간으로 클립",
       "ok": true,
-      "detail": true
+      "detail": {
+        "sat": 1,
+        "mon": 1,
+        "dutyMon18": true
+      }
     },
     {
-      "name": "[광고] 보상 placement 3종 문자열 유지",
+      "name": "[시뮬] 주간 시간표 합계가 요일 설정과 일치",
+      "ok": true,
+      "detail": {
+        "weekSchedHours": 34.5,
+        "satDay": 20,
+        "satHours": 5,
+        "wage": 55000,
+        "hoursToday": 5,
+        "expH": 4.9,
+        "holidayPay": 0,
+        "days": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ownerOk": true
+      }
+    },
+    {
+      "name": "[시뮬] 일요일 휴무가 주간 근무시간에 반영",
+      "ok": true,
+      "detail": {
+        "expH": 4.9,
+        "sum": 34.5
+      }
+    },
+    {
+      "name": "[시뮬] 일급·주휴수당 계산 정상",
+      "ok": true,
+      "detail": {
+        "wage": 55000,
+        "holidayPay": 0
+      }
+    },
+    {
+      "name": "[시뮬] 공석 판정이 요일 설정을 참조(오늘 기준 산출)",
+      "ok": true,
+      "detail": {
+        "vac": 0
+      }
+    },
+    {
+      "name": "[저장] 새로고침 후 요일별 시간표 유지",
+      "ok": true,
+      "detail": {
+        "before": [
+          "[{\"start\":1020,\"end\":1320}]",
+          "[{\"start\":1020,\"end\":1320}]"
+        ],
+        "after": [
+          "[{\"start\":1020,\"end\":1320}]",
+          "[{\"start\":1020,\"end\":1320}]"
+        ]
+      }
+    },
+    {
+      "name": "[저장] 재로드 콘솔 에러 0 · 예외 0",
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "perrs": []
+      }
+    },
+    {
+      "name": "[데스크톱] 구 세이브 변환 동일(웹판)",
       "ok": true,
       "detail": [
-        true,
-        true,
-        true
+        "420-1020"
       ]
     },
     {
-      "name": "[모바일] 스테퍼 조작 중 콘솔 에러 0",
+      "name": "[데스크톱] 요일 칩 7개 · 가로 넘침 0",
       "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[모바일] 스테퍼 조작 중 페이지 예외 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱] 구 세이브 구간 변환 동일(웹판)",
-      "ok": true,
-      "detail": [
-        {
-          "start": 420,
-          "end": 1020
-        }
-      ]
-    },
-    {
-      "name": "[데스크톱 1920×1080] 스케줄 화면 가로 넘침 0",
-      "ok": true,
-      "detail": 0
-    },
-    {
-      "name": "[데스크톱 1920×1080] .schedbox 6개(사장 상주 1 + 알바 5)",
-      "ok": true,
-      "detail": 6
-    },
-    {
-      "name": "[데스크톱 1920×1080] 버튼·요소 겹침 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱 1920×1080] 요소 잘림·화면 밖 이탈 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱 1920×1080] 텍스트 잘림 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱 1920×1080] 터치 버튼 최소 크기(≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱 1920×1080] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱 1920×1080] 프리셋 5버튼 한 줄 유지",
-      "ok": true,
-      "detail": "6개 행"
-    },
-    {
-      "name": "[데스크톱 1920×1080] 출근/퇴근 스테퍼 그룹 쪼개짐 0",
-      "ok": true,
-      "detail": []
-    },
-    {
-      "name": "[데스크톱 1920×1080] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0",
-      "ok": true,
-      "detail": []
+      "detail": {
+        "overflow": 0,
+        "chips": 7
+      }
     },
     {
       "name": "[데스크톱] 콘솔 에러 0 · 예외 0",

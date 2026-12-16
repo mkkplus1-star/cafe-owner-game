@@ -42,7 +42,7 @@
       {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797420851436-clb3bnpj"
+        "requestId": "cafe-1797459593371-4byim7ak"
       }
     ],
     "events": [
@@ -194,7 +194,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797420851436-clb3bnpj"
+        "requestId": "cafe-1797459593371-4byim7ak"
       }
     },
     {
@@ -264,7 +264,7 @@
     {
       "name": "[발급] 게임 진입 HUD·탭 정상",
       "ok": true,
-      "detail": "원스토어카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:04"
+      "detail": "원스토어카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2×"
     },
     {
       "name": "[발급] 가로 넘침 0",
