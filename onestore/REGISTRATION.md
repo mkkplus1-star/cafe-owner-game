@@ -34,6 +34,19 @@
 - 캐시: `sw.js` 캐시 키 `cafe-owner-pwa-v1` → **`cafe-owner-pwa-v2`** (기존 방문자가 옛 화면을 캐시로 받지 않게). 원스토어 빌드는 서비스워커를 쓰지 않는다.
 - 검증 도구 추가: `onestore/check_upgrade.py [URL]` — 구버전 세이브(`evidence/legacy-save-v1-sample.json`)를 심은 채 최신본이 로드·진행되는지, 개편 4항목이 동작하는지 실제 브라우저로 확인한다.
 
+### 라이브 검증 결과 (2026-12-16 14:30 KST, 커밋 `7c058c9`)
+
+| 항목 | 결과 |
+| --- | --- |
+| 배포 | 푸시 → Pages 재배포 완료. `GET /` 918,826B → **928,260B**, `GET /onestore/` 919,295B → **928,729B** (둘 다 HTTP 200, 로컬 산출물과 MD5 일치, `?v=20261216b` 요청도 동일 본문) |
+| 새 버전 실행 | `onestore/check_upgrade.py` **31/31 통과** · `check_build.py` **37/37 통과** · `check_live.py`(웹) **48/48 통과** |
+| ① 인건비 개편 4항목 | `MIN_WAGE=10320` · 후보 시급 10,320~12,200원(무경력 ~10,470 · 경력 3년+ 11,700~12,200) · 5/1 `isLaborDay` → 정산표 `근로자의 날 유급휴일분 -918,750원`+`휴일근로 가산 +50%` · 일평균 5.0명 → 5인 이상(야간·휴일·연장 각 +50%), 4.86명 → 5인 미만(가산 없음) · 결근 주 주휴수당 0원+안내 로그, 지각은 지급 |
+| ② 세이브 이어하기 | 구형식 세이브(2026-12-16 이전 빌드 실플레이본) 주입 → 이름·Day 13·알바 5명·시급 그대로 로드, 다음 날 정산 정상, `workerCountHistory` 기록 시작·`weekendPremium` 제거. 콘솔 에러·페이지 예외 0 |
+| ③ 광고 지점 | 기존과 동일 — 지면 미발급이라 `adsLimited=true`(배너 자리 숨김·보상 버튼 차단), 후반부 등급 3·4 전면광고 래퍼(등급당 1회·180초·하루 3회) 설치 확인, 외부 광고 호스트 요청 0건 |
+| 캐시 | `sw.js` 가 `cafe-owner-pwa-v2` 서빙 확인(라이브). 원스토어 빌드는 서비스워커 미사용 |
+
+증빙: `evidence/upgrade-01-loaded`, `upgrade-02-nextday`, `upgrade-03-staff-tab`, `upgrade-04-laborday-home`, `upgrade-05-laborday-report`(Day 62 근로자의 날 정산표), `upgrade-06-hire-tab`, `upgrade-07-wage-negotiation`(모두 `-390x844.png`) · `evidence/upgrade-check.json` · `evidence/legacy-save-v1-sample.json` · `evidence/09·10-onestore-*.png` · `evidence/check-build.json` · 루트 `evidence/01~08-*.png` · `evidence/check-live.json`
+
 ## 2. 이번에 한 일 (2026-12-16 13:13~13:45)
 
 1. **판매 자산 생성** (`onestore-assets/`)

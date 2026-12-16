@@ -191,10 +191,20 @@ with sync_playwright() as p:
     rec("[주휴] 정상 주 지급", (calc.get("settleNormal") or {}).get("pay", 0) > 0, calc.get("settleNormal"))
     rec("[주휴] 지각은 개근 인정", (calc.get("settleLate") or {}).get("pay", 0) > 0, calc.get("settleLate"))
 
+    # 근로자의 날 화면 증빙: 날짜 라벨과 일일 정산표 행
+    pg.evaluate("""() => { S.day = 62; startDay(S, Math.random, false); renderAll(); }""")
+    pg.wait_for_timeout(700)
     pg.click("#tabs button:nth-child(1)")
+    pg.wait_for_timeout(700)
+    pg.screenshot(path=str(EVID / "upgrade-04-laborday-home-390x844.png"))
+    pg.evaluate("""() => { reportModal(settleReport(S), null, []); }""")
     pg.wait_for_timeout(800)
-    pg.evaluate("saveNow()")
-    pg.screenshot(path=str(EVID / "upgrade-04-laborday-settle-390x844.png"))
+    report_txt = pg.evaluate("(document.getElementById('modalBox').innerText || '')")
+    rec("[근로자의 날] 정산표에 유급휴일분 행 표시", "근로자의 날 유급휴일분" in report_txt,
+        [l for l in report_txt.split("\n") if "근로자의 날" in l or "인건비" in l][:3])
+    pg.screenshot(path=str(EVID / "upgrade-05-laborday-report-390x844.png"))
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(300)
 
     # ---------- 면접 탭(최저임금 안내) — 새 게임 컨텍스트 ----------
     ctx2 = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="ko-KR", is_mobile=True, has_touch=True)
@@ -215,12 +225,12 @@ with sync_playwright() as p:
     rec("[면접탭] 최저임금 10,320원 안내", "10,320" in hire_txt, [l for l in hire_txt.split("\n") if "최저임금" in l][:1])
     rec("[면접탭] 후보 희망 시급 최저임금 이상", pg2.evaluate("Math.min.apply(null, S.candidates.map(c => c.wage))") >= 10320,
         pg2.evaluate("Math.min.apply(null, S.candidates.map(c => c.wage))"))
-    pg2.screenshot(path=str(EVID / "upgrade-05-hire-tab-390x844.png"))
+    pg2.screenshot(path=str(EVID / "upgrade-06-hire-tab-390x844.png"))
     pg2.evaluate("""() => { refreshCandidates(S, Math.random); act('hire', S.candidates[0].id); }""")
     pg2.wait_for_timeout(700)
     neg = pg2.evaluate("(document.getElementById('modalBox').innerText || '')")
     rec("[협상모달] 최저임금 미만 제시 불가 안내", "10,320" in neg, neg.replace("\n", " ")[:110])
-    pg2.screenshot(path=str(EVID / "upgrade-06-wage-negotiation-390x844.png"))
+    pg2.screenshot(path=str(EVID / "upgrade-07-wage-negotiation-390x844.png"))
     rec("[신규] 콘솔 에러 0 · 예외 0", len(errs2) == 0 and len(perrs2) == 0, {"errs": errs2[:2], "perrs": perrs2[:2]})
     ctx2.close()
     ctx.close()

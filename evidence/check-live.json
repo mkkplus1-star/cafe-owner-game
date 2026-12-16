@@ -44,7 +44,7 @@
     {
       "name": "[모바일 390×844] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일"
     },
     {
       "name": "[모바일 390×844] 탭 7개 · 운영 탭 활성",
@@ -81,7 +81,7 @@
       "name": "[모바일 390×844] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
       "ok": true,
       "detail": {
-        "rushUntil": 460.5,
+        "rushUntil": 459,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
     },
@@ -183,7 +183,7 @@
     {
       "name": "[데스크톱 1920×1080] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일"
     },
     {
       "name": "[데스크톱 1920×1080] 탭 7개 · 운영 탭 활성",
@@ -294,7 +294,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -324,8 +324,8 @@
             "speed": 56,
             "kind": 78,
             "diligence": 64,
-            "wage": 11000,
-            "desiredWage": 11000,
+            "wage": 10700,
+            "desiredWage": 10700,
             "pref": "open",
             "tags": [
               "활발",
@@ -365,16 +365,44 @@
         ],
         "candidates": [
           {
-            "id": "c1_766954",
+            "id": "c1_54100",
+            "charId": "seo-jihye",
+            "name": "서지혜",
+            "female": true,
+            "age": "40대 초반",
+            "exp": 2,
+            "speed": 58,
+            "kind": 75,
+            "diligence": 99,
+            "wage": 11400,
+            "pref": "open",
+            "shifts": {
+              "open": true,
+              "mid": false,
+              "close": false
+            },
+            "tags": [
+              "전직 교사",
+              "꼼꼼함"
+            ],
+            "quote": "교사 출신이라 재고랑 장부 정리는 자신 있어요. 아이들 가르치던 버릇이 남아서 잔소리가 좀 많을 수 있어요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c2_912628",
             "charId": "choi-yuna",
             "name": "최유나",
             "female": true,
             "age": "20대 중반",
             "exp": 2,
-            "speed": 61,
-            "kind": 86,
-            "diligence": 71,
-            "wage": 12850,
+            "speed": 63,
+            "kind": 89,
+            "diligence": 72,
+            "wage": 11470,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -393,59 +421,31 @@
             ]
           },
           {
-            "id": "c2_203186",
-            "charId": "lee-jimin",
-            "name": "이지민",
-            "female": true,
-            "age": "30대 초반",
-            "exp": 2,
-            "speed": 60,
-            "kind": 67,
-            "diligence": 86,
-            "wage": 12400,
-            "pref": "mid",
-            "shifts": {
-              "open": false,
-              "mid": true,
-              "close": false
-            },
-            "tags": [
-              "꼼꼼함",
-              "예민"
-            ],
-            "quote": "주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "kind"
-            ]
-          },
-          {
-            "id": "c3_207118",
-            "charId": "kang-minho",
-            "name": "강민호",
+            "id": "c3_454365",
+            "charId": "moon-jihoon",
+            "name": "문지훈",
             "female": false,
-            "age": "50대 후반",
+            "age": "20대 초반",
             "exp": 1,
-            "speed": 43,
-            "kind": 92,
-            "diligence": 84,
-            "wage": 11560,
+            "speed": 84,
+            "kind": 56,
+            "diligence": 68,
+            "wage": 10850,
             "pref": "open",
             "shifts": {
               "open": true,
               "mid": false,
-              "close": false
+              "close": true
             },
             "tags": [
-              "은퇴 후 소일거리",
-              "푸근함"
+              "운동부 출신",
+              "에너지"
             ],
-            "quote": "은퇴하고 소일거리 찾다가 왔어요. 젊은 사장님 가게, 단골들 얼굴 외우는 건 자신 있습니다.",
+            "quote": "체력 하나는 자신 있습니다. 피크 시간대 맡겨주세요!",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "kind"
+              "speed"
             ]
           }
         ],
@@ -475,7 +475,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "cold",
+        "weather": "sunny",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -512,8 +512,10 @@
             "afternoon": 0,
             "evening": 0
           },
-          "weekendPremium": 0,
           "holidayPremium": 0,
+          "nightPremium": 0,
+          "overtimePremium": 0,
+          "laborDayPay": 0,
           "weeklyHolidayPay": 0,
           "weeklyHolidayDetails": [],
           "ownerDutyMin": 0,
@@ -536,7 +538,7 @@
           {
             "t": "07:00",
             "day": 1,
-            "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘고, 근무 알바에게는 공휴일 수당 1.5배가 붙어요.",
+            "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘어요.",
             "cls": "imp"
           },
           {
@@ -554,7 +556,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797393613024,
+        "lastSeen": 1797398945056,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -693,6 +695,8 @@
         "powerOutUntilAbs": 0,
         "acBrokenUntilDay": 0,
         "closedEarlyDay": 0,
+        "workerCountHistory": [],
+        "fivePlusState": false,
         "menuPrices": {
           "americano": 2000,
           "latte": 3000,
@@ -711,7 +715,7 @@
       "overflow": 0
     },
     "rush": {
-      "rushUntil": 460.5,
+      "rushUntil": 459,
       "absMin": 435,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
@@ -738,7 +742,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -768,8 +772,8 @@
             "speed": 56,
             "kind": 78,
             "diligence": 64,
-            "wage": 11000,
-            "desiredWage": 11000,
+            "wage": 10700,
+            "desiredWage": 10700,
             "pref": "open",
             "tags": [
               "활발",
@@ -809,44 +813,16 @@
         ],
         "candidates": [
           {
-            "id": "c1_124020",
-            "charId": "oh-youngja",
-            "name": "오영자",
-            "female": true,
-            "age": "50대 초반",
-            "exp": 3,
-            "speed": 54,
-            "kind": 88,
-            "diligence": 91,
-            "wage": 13650,
-            "pref": "open",
-            "shifts": {
-              "open": true,
-              "mid": false,
-              "close": false
-            },
-            "tags": [
-              "베테랑",
-              "푸근함"
-            ],
-            "quote": "동네 장사 오래 했어요. 단골 얼굴은 다 외웁니다.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "speed"
-            ]
-          },
-          {
-            "id": "c2_487246",
-            "charId": "kang-taemin",
-            "name": "강태민",
+            "id": "c1_593074",
+            "charId": "choi-hyunwoo",
+            "name": "최현우",
             "female": false,
-            "age": "30대 중반",
+            "age": "20대 후반",
             "exp": 3,
-            "speed": 80,
-            "kind": 79,
-            "diligence": 91,
-            "wage": 14720,
+            "speed": 82,
+            "kind": 81,
+            "diligence": 62,
+            "wage": 11970,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -854,27 +830,27 @@
               "close": false
             },
             "tags": [
-              "전직 매니저",
-              "책임감"
+              "경력 바리스타",
+              "자신감"
             ],
-            "quote": "프랜차이즈 매니저 출신입니다. 피크 운영이랑 신입 교육 맡겨주세요.",
+            "quote": "라떼아트 대회 입상 경력 있어요. 조건만 맞으면 오래 일하고 싶습니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           },
           {
-            "id": "c3_779204",
-            "charId": "kim-minjae",
-            "name": "김민재",
+            "id": "c2_554158",
+            "charId": "park-junho",
+            "name": "박준호",
             "female": false,
-            "age": "20대 중반",
+            "age": "20대 초반",
             "exp": 1,
-            "speed": 75,
-            "kind": 60,
-            "diligence": 97,
-            "wage": 11790,
+            "speed": 51,
+            "kind": 57,
+            "diligence": 91,
+            "wage": 10770,
             "pref": "open",
             "shifts": {
               "open": true,
@@ -882,10 +858,38 @@
               "close": false
             },
             "tags": [
-              "군 전역",
+              "조용함",
               "성실"
             ],
-            "quote": "전역한 지 얼마 안 됐습니다. 지시하시면 바로바로 움직일게요.",
+            "quote": "말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
+            ]
+          },
+          {
+            "id": "c3_681664",
+            "charId": "shin-chaewon",
+            "name": "신채원",
+            "female": true,
+            "age": "20대 중반",
+            "exp": 1,
+            "speed": 63,
+            "kind": 86,
+            "diligence": 68,
+            "wage": 10840,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "tags": [
+              "예민",
+              "섬세"
+            ],
+            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -956,8 +960,10 @@
             "afternoon": 0,
             "evening": 0
           },
-          "weekendPremium": 0,
           "holidayPremium": 0,
+          "nightPremium": 0,
+          "overtimePremium": 0,
+          "laborDayPay": 0,
           "weeklyHolidayPay": 0,
           "weeklyHolidayDetails": [],
           "ownerDutyMin": 0,
@@ -980,7 +986,7 @@
           {
             "t": "07:00",
             "day": 1,
-            "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘고, 근무 알바에게는 공휴일 수당 1.5배가 붙어요.",
+            "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘어요.",
             "cls": "imp"
           },
           {
@@ -998,7 +1004,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797393622074,
+        "lastSeen": 1797398953954,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -1137,6 +1143,8 @@
         "powerOutUntilAbs": 0,
         "acBrokenUntilDay": 0,
         "closedEarlyDay": 0,
+        "workerCountHistory": [],
+        "fivePlusState": false,
         "menuPrices": {
           "americano": 2000,
           "latte": 3000,
@@ -1156,7 +1164,7 @@
     },
     "rush": {
       "rushUntil": 460.5,
-      "absMin": 436.5,
+      "absMin": 435,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
     },

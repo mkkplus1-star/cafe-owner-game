@@ -1,0 +1,790 @@
+{
+ "v": 1,
+ "cash": 1256723,
+ "day": 13,
+ "clockMin": 420,
+ "openHour": 7,
+ "closeHour": 22,
+ "pendingOpen": 7,
+ "pendingClose": 22,
+ "price": 2614,
+ "bean": "normal",
+ "rep": 64.4,
+ "grade": 0,
+ "cumProfit": -1818277,
+ "cumRevenue": 0,
+ "staff": [
+  {
+   "id": "s_first",
+   "charId": "kim-seoyeon",
+   "name": "김서연",
+   "female": true,
+   "age": "20대 초반",
+   "exp": 1,
+   "speed": 56,
+   "kind": 78,
+   "diligence": 64,
+   "wage": 11000,
+   "desiredWage": 11000,
+   "pref": "open",
+   "tags": [
+    "활발",
+    "친절"
+   ],
+   "shifts": {
+    "open": true,
+    "mid": true,
+    "close": false
+   },
+   "stress": 0,
+   "fatigue": 0,
+   "loyalty": 46,
+   "tenureDays": 1,
+   "quitMeter": 0,
+   "trainingUntilDay": 0,
+   "startDay": 1,
+   "firstDayPending": false,
+   "contractFee": 0,
+   "workedToday": false,
+   "helpedToday": false,
+   "warned": 0,
+   "attendance": {
+    "open": {
+     "status": "late",
+     "lateMin": 29
+    },
+    "mid": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   },
+   "weekendWork": true,
+   "weekWorkMin": 0,
+   "forcedToday": false
+  },
+  {
+   "id": "c4_716060",
+   "charId": "jung-mikyung",
+   "name": "정미경",
+   "female": true,
+   "age": "40대 초반",
+   "exp": 2,
+   "speed": 57,
+   "kind": 80,
+   "diligence": 94,
+   "wage": 12580,
+   "desiredWage": 12580,
+   "pref": "open",
+   "tags": [
+    "성실",
+    "책임감"
+   ],
+   "shifts": {
+    "open": true,
+    "mid": false,
+    "close": false
+   },
+   "stress": 0,
+   "fatigue": 0,
+   "loyalty": 74,
+   "tenureDays": 0,
+   "quitMeter": 0,
+   "trainingUntilDay": 2,
+   "startDay": 2,
+   "firstDayPending": false,
+   "contractFee": 50320,
+   "workedToday": false,
+   "helpedToday": false,
+   "warned": 0,
+   "attendance": {
+    "open": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   },
+   "weekendWork": true,
+   "weekWorkMin": 0,
+   "forcedToday": false
+  },
+  {
+   "id": "c8_320100",
+   "charId": "lee-jimin",
+   "name": "이지민",
+   "female": true,
+   "age": "30대 초반",
+   "exp": 2,
+   "speed": 57,
+   "kind": 71,
+   "diligence": 78,
+   "wage": 12330,
+   "desiredWage": 12330,
+   "pref": "mid",
+   "tags": [
+    "꼼꼼함",
+    "예민"
+   ],
+   "shifts": {
+    "open": false,
+    "mid": true,
+    "close": true
+   },
+   "stress": 0,
+   "fatigue": 0,
+   "loyalty": 62,
+   "tenureDays": 0,
+   "quitMeter": 0,
+   "trainingUntilDay": 2,
+   "startDay": 2,
+   "firstDayPending": false,
+   "contractFee": 49320,
+   "workedToday": false,
+   "helpedToday": false,
+   "warned": 0,
+   "attendance": {
+    "mid": {
+     "status": "ok",
+     "lateMin": 0
+    },
+    "close": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   },
+   "weekendWork": true,
+   "weekWorkMin": 0,
+   "forcedToday": false
+  },
+  {
+   "id": "c12_90326",
+   "charId": "oh-youngja",
+   "name": "오영자",
+   "female": true,
+   "age": "50대 초반",
+   "exp": 3,
+   "speed": 52,
+   "kind": 91,
+   "diligence": 91,
+   "wage": 13660,
+   "desiredWage": 13660,
+   "pref": "open",
+   "tags": [
+    "베테랑",
+    "푸근함"
+   ],
+   "shifts": {
+    "open": true,
+    "mid": false,
+    "close": true
+   },
+   "stress": 0,
+   "fatigue": 0,
+   "loyalty": 81,
+   "tenureDays": 0,
+   "quitMeter": 0,
+   "trainingUntilDay": 2,
+   "startDay": 2,
+   "firstDayPending": false,
+   "contractFee": 54640,
+   "workedToday": false,
+   "helpedToday": false,
+   "warned": 0,
+   "attendance": {
+    "open": {
+     "status": "ok",
+     "lateMin": 0
+    },
+    "close": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   },
+   "weekendWork": true,
+   "weekWorkMin": 0,
+   "forcedToday": false
+  },
+  {
+   "id": "c16_155263",
+   "charId": "kim-minjae",
+   "name": "김민재",
+   "female": false,
+   "age": "20대 중반",
+   "exp": 1,
+   "speed": 75,
+   "kind": 55,
+   "diligence": 91,
+   "wage": 11680,
+   "desiredWage": 11680,
+   "pref": "open",
+   "tags": [
+    "군 전역",
+    "성실"
+   ],
+   "shifts": {
+    "open": true,
+    "mid": true,
+    "close": false
+   },
+   "stress": 0,
+   "fatigue": 0,
+   "loyalty": 68,
+   "tenureDays": 0,
+   "quitMeter": 0,
+   "trainingUntilDay": 2,
+   "startDay": 2,
+   "firstDayPending": false,
+   "contractFee": 46720,
+   "workedToday": false,
+   "helpedToday": false,
+   "warned": 0,
+   "attendance": {
+    "open": {
+     "status": "ok",
+     "lateMin": 0
+    },
+    "mid": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   },
+   "weekendWork": true,
+   "weekWorkMin": 0,
+   "forcedToday": false
+  }
+ ],
+ "candidates": [
+  {
+   "id": "c17_488727",
+   "charId": "seo-jihye",
+   "name": "서지혜",
+   "female": true,
+   "age": "40대 초반",
+   "exp": 2,
+   "speed": 59,
+   "kind": 73,
+   "diligence": 98,
+   "wage": 12770,
+   "pref": "open",
+   "shifts": {
+    "open": true,
+    "mid": false,
+    "close": false
+   },
+   "tags": [
+    "전직 교사",
+    "꼼꼼함"
+   ],
+   "quote": "교사 출신이라 재고랑 장부 정리는 자신 있어요. 아이들 가르치던 버릇이 남아서 잔소리가 좀 많을 수 있어요.",
+   "interviewed": false,
+   "hidden": [
+    "diligence",
+    "speed"
+   ]
+  },
+  {
+   "id": "c18_843413",
+   "charId": "moon-jihoon",
+   "name": "문지훈",
+   "female": false,
+   "age": "20대 초반",
+   "exp": 1,
+   "speed": 82,
+   "kind": 58,
+   "diligence": 74,
+   "wage": 11710,
+   "pref": "open",
+   "shifts": {
+    "open": true,
+    "mid": false,
+    "close": false
+   },
+   "tags": [
+    "운동부 출신",
+    "에너지"
+   ],
+   "quote": "체력 하나는 자신 있습니다. 피크 시간대 맡겨주세요!",
+   "interviewed": false,
+   "hidden": [
+    "diligence",
+    "kind"
+   ]
+  },
+  {
+   "id": "c19_703778",
+   "charId": "shin-chaewon",
+   "name": "신채원",
+   "female": true,
+   "age": "20대 중반",
+   "exp": 1,
+   "speed": 65,
+   "kind": 80,
+   "diligence": 69,
+   "wage": 11610,
+   "pref": "mid",
+   "shifts": {
+    "open": false,
+    "mid": true,
+    "close": false
+   },
+   "tags": [
+    "예민",
+    "섬세"
+   ],
+   "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
+   "interviewed": false,
+   "hidden": [
+    "diligence",
+    "kind"
+   ]
+  }
+ ],
+ "candFreeAt": 0,
+ "kiosks": 0,
+ "kioskBroken": 0,
+ "machine": 0,
+ "interior": 0,
+ "seats": 12,
+ "branches": 0,
+ "loan": 0,
+ "negDays": 0,
+ "ownerStamina": 100,
+ "helpUntil": 0,
+ "helpCooldownUntil": 0,
+ "rushUntil": 0,
+ "ownerShifts": {
+  "open": false,
+  "mid": false,
+  "close": true
+ },
+ "vacancyWarned": {
+  "day": 13,
+  "keys": {}
+ },
+ "trust": 100,
+ "tempClosed": false,
+ "cafeName": "레거시카페",
+ "cafeNameSet": true,
+ "weather": "sunny",
+ "today": {
+  "revenue": 0,
+  "dwell": 0,
+  "tips": 0,
+  "cogs": 0,
+  "wages": 0,
+  "served": 0,
+  "left": 0,
+  "arrived": 0,
+  "waitSum": 0,
+  "satSum": 0,
+  "purchase": 0,
+  "waste": 0,
+  "dessertRev": 0,
+  "deliveryRev": 0,
+  "deliveryCommission": 0,
+  "deliveryFeeShare": 0,
+  "deliveryOrders": 0,
+  "deliveryCancelled": 0,
+  "turnedAway": 0,
+  "stockoutMin": 0,
+  "promoDiscount": 0,
+  "promoCost": 0,
+  "couponCost": 0,
+  "eventCost": 0,
+  "stampFree": 0,
+  "longWait": 0,
+  "stockLeft": 0,
+  "deliveryLate": 0,
+  "reviewsMade": 0,
+  "bandRev": {
+   "morning": 0,
+   "lunch": 0,
+   "afternoon": 0,
+   "evening": 0
+  },
+  "weekendPremium": 0,
+  "holidayPremium": 0,
+  "weeklyHolidayPay": 0,
+  "weeklyHolidayDetails": [],
+  "ownerDutyMin": 0,
+  "closedMin": 0,
+  "closedPeakMin": 0,
+  "closedLeft": 0,
+  "trustDelta": 0,
+  "menuSales": {}
+ },
+ "queue": [],
+ "serveBudget": 0,
+ "arrivalAcc": 0,
+ "log": [
+  {
+   "t": "07:00",
+   "day": 13,
+   "msg": "김서연 님이 오픈 시간대에 29분 지각 예정입니다.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 13,
+   "msg": "주말 영업입니다. 브런치~오후 매장과 배달 주문이 몰리고, 근무 알바에게는 주말 수당 +20%가 붙어요.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 12,
+   "msg": "금요일입니다. 저녁 시간대 손님이 늘어날 수 있어요.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 8,
+   "msg": "김서연 님이 미들 시간대에 30분 지각 예정입니다.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 8,
+   "msg": "월요일은 전체적으로 한산한 편입니다. 재고와 스케줄을 점검하기 좋은 날이에요.",
+   "cls": ""
+  },
+  {
+   "t": "07:00",
+   "day": 7,
+   "msg": "주말 영업입니다. 브런치~오후 매장과 배달 주문이 몰리고, 근무 알바에게는 주말 수당 +20%가 붙어요.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 6,
+   "msg": "주말 영업입니다. 브런치~오후 매장과 배달 주문이 몰리고, 근무 알바에게는 주말 수당 +20%가 붙어요.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 5,
+   "msg": "금요일입니다. 저녁 시간대 손님이 늘어날 수 있어요.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 4,
+   "msg": "우유 700잔분이 유통기한이 지나 폐기됐습니다.",
+   "cls": "bad"
+  },
+  {
+   "t": "07:00",
+   "day": 3,
+   "msg": "디저트 60개이 유통기한이 지나 폐기됐습니다.",
+   "cls": "bad"
+  },
+  {
+   "t": "07:00",
+   "day": 2,
+   "msg": "정미경 님이 첫 출근했습니다. 오늘은 교육 기간이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:00",
+   "day": 2,
+   "msg": "이지민 님이 첫 출근했습니다. 오늘은 교육 기간이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:00",
+   "day": 2,
+   "msg": "오영자 님이 첫 출근했습니다. 오늘은 교육 기간이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:00",
+   "day": 2,
+   "msg": "김민재 님이 첫 출근했습니다. 오늘은 교육 기간이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:04",
+   "day": 1,
+   "msg": "김민재 님을 시급 11,680원으로 채용했습니다. 내일이 첫 출근이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:04",
+   "day": 1,
+   "msg": "오영자 님을 시급 13,660원으로 채용했습니다. 내일이 첫 출근이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:04",
+   "day": 1,
+   "msg": "이지민 님을 시급 12,330원으로 채용했습니다. 내일이 첫 출근이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:04",
+   "day": 1,
+   "msg": "정미경 님을 시급 12,580원으로 채용했습니다. 내일이 첫 출근이에요.",
+   "cls": "good"
+  },
+  {
+   "t": "07:00",
+   "day": 1,
+   "msg": "카페 이름이 「레거시카페」로 정해졌습니다.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 1,
+   "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘고, 근무 알바에게는 공휴일 수당 1.5배가 붙어요.",
+   "cls": "imp"
+  },
+  {
+   "t": "07:00",
+   "day": 1,
+   "msg": "첫 알바 김서연 님이 퇴근한 마감 시간대는 사장 상주가 켜져 있어요. 알바가 없는 시간은 사장이 직접 서야 합니다. 면접으로 알바를 늘리면 사장이 쉴 수 있어요.",
+   "cls": "imp"
+  }
+ ],
+ "achievements": {
+  "first_hire": 1,
+  "staff3": 1,
+  "day7": 7
+ },
+ "guestsMet": {},
+ "guestCooldown": {},
+ "guestAtMin": -1,
+ "guestDoneToday": false,
+ "adDay": "",
+ "adCounts": {},
+ "dailyRewardDay": "",
+ "lastSeen": 1797398761465,
+ "pendingOffline": null,
+ "seenPrologue": true,
+ "totalServed": 0,
+ "totalLeft": 0,
+ "hireSeq": 20,
+ "lastReport": {
+  "day": 12,
+  "cafeName": "레거시카페",
+  "revenue": 0,
+  "storeRev": 0,
+  "deliveryRev": 0,
+  "dwell": 0,
+  "tips": 0,
+  "dessertRev": 0,
+  "cogs": 0,
+  "waste": 0,
+  "purchase": 0,
+  "wages": 0,
+  "kioskMaint": 0,
+  "rent": 100000,
+  "deliveryCommission": 0,
+  "deliveryFeeShare": 0,
+  "deliveryOrders": 0,
+  "deliveryCancelled": 0,
+  "promoDiscount": 0,
+  "promoCost": 0,
+  "eventCost": 0,
+  "fixed": {
+   "rent": 100000,
+   "electric": 10440,
+   "water": 4480,
+   "gas": 6000,
+   "telecom": 2500,
+   "other": 5000,
+   "season": "spring",
+   "month": 3,
+   "total": 128420,
+   "nonRent": 28420
+  },
+  "fixedTotal": 128420,
+  "stampFree": 0,
+  "reviewsMade": 0,
+  "interest": 0,
+  "branchIncome": 0,
+  "net": -128420,
+  "served": 0,
+  "left": 0,
+  "arrived": 0,
+  "turnedAway": 0,
+  "stockoutMin": 0,
+  "avgWait": 0,
+  "month": 3,
+  "date": 12,
+  "dow": 5,
+  "dowName": "금",
+  "isWeekend": false,
+  "dateLabel": "3월 12일 금요일",
+  "bandRev": {
+   "morning": 0,
+   "lunch": 0,
+   "afternoon": 0,
+   "evening": 0
+  },
+  "bandShare": {
+   "morning": 0,
+   "lunch": 0,
+   "afternoon": 0,
+   "evening": 0
+  },
+  "peakBand": "lunch",
+  "weekendPremium": 0,
+  "holidayPremium": 0,
+  "weeklyHolidayPay": 0,
+  "weeklyHolidayDetails": [],
+  "holidayName": null,
+  "isHoliday": false,
+  "menuSales": [],
+  "ownerDutyMin": 0,
+  "closedMin": 0,
+  "closedPeakMin": 0,
+  "trust": 100,
+  "trustDelta": 0,
+  "repDelta": 2.7,
+  "repAfter": 64.4
+ },
+ "inv": {
+  "beans": {
+   "lots": [
+    {
+     "q": 1000,
+     "d": 1
+    }
+   ]
+  },
+  "milk": {
+   "lots": []
+  },
+  "syrup": {
+   "lots": [
+    {
+     "q": 500,
+     "d": 1
+    }
+   ]
+  },
+  "cup": {
+   "lots": [
+    {
+     "q": 1000,
+     "d": 1
+    }
+   ]
+  },
+  "dessert": {
+   "lots": []
+  }
+ },
+ "orders": [],
+ "orderSeq": 1,
+ "warehouse": 0,
+ "autoOrder": {
+  "beans": {
+   "on": true,
+   "threshold": 500,
+   "target": 1100
+  },
+  "milk": {
+   "on": true,
+   "threshold": 300,
+   "target": 600
+  },
+  "syrup": {
+   "on": true,
+   "threshold": 300,
+   "target": 600
+  },
+  "cup": {
+   "on": true,
+   "threshold": 500,
+   "target": 1100
+  },
+  "dessert": {
+   "on": true,
+   "threshold": 25,
+   "target": 50
+  }
+ },
+ "orderDelegate": "owner",
+ "orderPolicy": "staff",
+ "orderLimit": 12,
+ "nextAutoCheck": 17700,
+ "orderStopBy": null,
+ "delivery": {
+  "unlocked": false,
+  "on": true,
+  "priceAdd": 300,
+  "autoStop": true,
+  "rating": 4.6,
+  "orders": 0,
+  "done": 0,
+  "cancelled": 0
+ },
+ "deliveryQueue": [],
+ "deliveryAcc": 0,
+ "deliveryPaused": false,
+ "reviews": [],
+ "reviewSeq": 1,
+ "reviewUnread": 0,
+ "reviewDelegate": "owner",
+ "nextReviewAt": 17850,
+ "lastMaliciousDay": -99,
+ "lastGuestReviewDay": -99,
+ "returnBoostUntilDay": 0,
+ "promo": {
+  "stampOn": true,
+  "stamps": 0,
+  "stampTotalFree": 0,
+  "freeNext": false,
+  "coupon": null,
+  "timeSale": false,
+  "eventUntilDay": 0,
+  "eventCooldownUntilDay": 0,
+  "eventName": ""
+ },
+ "calendarStartDoy": 60,
+ "acMode": "comfort",
+ "ledLevel": 0,
+ "neighborRel": 50,
+ "smokingZone": false,
+ "opsCooldowns": {},
+ "lastOpsEventId": null,
+ "opsEventAtMin": -1,
+ "fixedMonthAcc": {
+  "month": 3,
+  "rent": 1200000,
+  "electric": 125280,
+  "water": 53760,
+  "gas": 72000,
+  "telecom": 30000,
+  "other": 60000,
+  "total": 1541040,
+  "days": 12
+ },
+ "holidayBonusKeys": {},
+ "lastDrunkDay": -99,
+ "drunkEventAtMin": -1,
+ "demandBoostUntilDay": 0,
+ "demandBoostMult": 1,
+ "seatBlockUntilAbs": 0,
+ "staffBond": null,
+ "regularBond": null,
+ "examLeave": null,
+ "pendingOpsStaffId": null,
+ "pendingOpsStaffId2": null,
+ "powerOutUntilAbs": 0,
+ "acBrokenUntilDay": 0,
+ "closedEarlyDay": 0,
+ "menuPrices": {
+  "americano": 2000,
+  "latte": 3000,
+  "vanilla": 3500,
+  "dessert": 3500,
+  "matcha": 3500,
+  "coldbrew": 3000,
+  "lemonade": 3500,
+  "strawberry": 3800
+ },
+ "seasonDevUntilDay": 0,
+ "seasonDevCooldownUntilDay": 0,
+ "orderStopped": false,
+ "_staffEvents": [],
+ "seated": 0
+}

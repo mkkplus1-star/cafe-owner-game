@@ -1,0 +1,439 @@
+{
+  "url": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
+  "fixture": "/workspace/work/cafe-owner-game/onestore/evidence/legacy-save-v1-sample.json",
+  "legacy": {
+    "name": "레거시카페",
+    "day": 13,
+    "staff": [
+      "김서연",
+      "정미경",
+      "이지민",
+      "오영자",
+      "김민재"
+    ]
+  },
+  "loaded": {
+    "name": "레거시카페",
+    "day": 13,
+    "staff": 5,
+    "names": [
+      "김서연",
+      "정미경",
+      "이지민",
+      "오영자",
+      "김민재"
+    ],
+    "wages": [
+      11000,
+      12580,
+      12330,
+      13660,
+      11680
+    ],
+    "fivePlusState": false,
+    "history": 0,
+    "hud": "레거시카페 동네 카페 · 카페 사장 키우기 · Day 13 1,021,723원 보유 자금 07:16 주말 아침 · 유입 ×0.5 맑음 3월 13일 토요일 · 주말",
+    "modal": ""
+  },
+  "after": {
+    "before": 13,
+    "after": 14,
+    "keys": [
+      "arrived",
+      "bandRev",
+      "closedLeft",
+      "closedMin",
+      "closedPeakMin",
+      "cogs",
+      "couponCost",
+      "deliveryCancelled",
+      "deliveryCommission",
+      "deliveryFeeShare",
+      "deliveryLate",
+      "deliveryOrders",
+      "deliveryRev",
+      "dessertRev",
+      "dwell",
+      "eventCost",
+      "holidayPremium",
+      "laborDayPay",
+      "left",
+      "longWait",
+      "menuSales",
+      "nightPremium",
+      "overtimePremium",
+      "ownerDutyMin",
+      "promoCost",
+      "promoDiscount",
+      "purchase",
+      "revenue",
+      "reviewsMade",
+      "satSum",
+      "served",
+      "stampFree",
+      "stockLeft",
+      "stockoutMin",
+      "tips",
+      "trustDelta",
+      "turnedAway",
+      "wages",
+      "waitSum",
+      "waste",
+      "weeklyHolidayDetails",
+      "weeklyHolidayPay"
+    ],
+    "weekendPremium": false,
+    "history": [
+      {
+        "day": 13,
+        "count": 3
+      }
+    ]
+  },
+  "calc": {
+    "todayWorkers": 5,
+    "avg5": 5,
+    "fivePlus5": true,
+    "avg4": 4.857142857142857,
+    "fivePlus4": false,
+    "pb5": {
+      "base": 10320,
+      "holiday": 5160,
+      "night": 5160,
+      "overtime": 5160,
+      "total": 25800
+    },
+    "pb4": {
+      "base": 10320,
+      "total": 10320
+    },
+    "night60": 60,
+    "nightDay": 0,
+    "MIN_WAGE": 10320,
+    "WAGE_CAP": 12200,
+    "candMin": 10320,
+    "candMax": 12200,
+    "byExp": {
+      "0": {
+        "min": 10320,
+        "max": 10470
+      },
+      "1": {
+        "min": 10670,
+        "max": 10920
+      },
+      "2": {
+        "min": 11100,
+        "max": 11490
+      },
+      "3": {
+        "min": 11720,
+        "max": 12200
+      }
+    },
+    "laborDate": {
+      "month": 5,
+      "date": 1,
+      "name": "근로자의 날",
+      "isLaborDay": true,
+      "isHoliday": true
+    },
+    "laborLog": [
+      "근로자의 날입니다. 인원수와 무관한 유급휴일이라 소정근로시간만큼 유급 처리되고 (총 918,750원), 근무하면 근로분이 추가로 지급돼요. 상시 5인 이상이라 휴일근로 가산 50%도 붙습니다.",
+      "상시근로자 평균이 5.0명이 되어 상시 5인 이상 사업장이 됐습니다. 이제 연장·야간·휴일근로에 50% 가산수당이 붙어요."
+    ],
+    "laborDayPay": 918750,
+    "weeklyHours": 60.1,
+    "weeklyHolPay": 88000,
+    "weeklyNormal": 1930500,
+    "weeklyAbsent": 1842500,
+    "settleAbsent": {
+      "pay": 0,
+      "log": [
+        "김서연 님은 이번 주 결근이 있어 주휴수당이 지급되지 않았습니다. (개근 요건)",
+        "김서연 님은 주 30.1시간 근무로 주휴수당 대상에서 빠졌습니다. 스케줄에 대한 불만이 쌓이고 있어요."
+      ]
+    },
+    "settleNormal": {
+      "pay": 50320
+    },
+    "settleLate": {
+      "pay": 49320
+    }
+  },
+  "results": [
+    {
+      "name": "[이어하기] 구 세이브 로드 · 카페 이름 유지",
+      "ok": true,
+      "detail": {
+        "name": "레거시카페",
+        "expect": "레거시카페"
+      }
+    },
+    {
+      "name": "[이어하기] 일차·알바 수 유지",
+      "ok": true,
+      "detail": {
+        "day": 13,
+        "staff": 5
+      }
+    },
+    {
+      "name": "[이어하기] 알바 이름·시급 유지",
+      "ok": true,
+      "detail": {
+        "names": [
+          "김서연",
+          "정미경",
+          "이지민",
+          "오영자",
+          "김민재"
+        ],
+        "wages": [
+          11000,
+          12580,
+          12330,
+          13660,
+          11680
+        ]
+      }
+    },
+    {
+      "name": "[이어하기] 로드 예외 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[이어하기] 콘솔 에러 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[이어하기] 다음 날 정산 진행",
+      "ok": true,
+      "detail": {
+        "before": 13,
+        "after": 14
+      }
+    },
+    {
+      "name": "[이어하기] 새 정산 항목 생성(laborDayPay·nightPremium·overtimePremium)",
+      "ok": true,
+      "detail": [
+        "arrived",
+        "bandRev",
+        "closedLeft",
+        "closedMin",
+        "closedPeakMin",
+        "cogs",
+        "couponCost",
+        "deliveryCancelled",
+        "deliveryCommission",
+        "deliveryFeeShare"
+      ]
+    },
+    {
+      "name": "[이어하기] 주말 수당 항목 제거",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[이어하기] 상시근로자 이력 기록 시작",
+      "ok": true,
+      "detail": [
+        {
+          "day": 13,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "[이어하기] 정산 예외 0 · 콘솔 에러 0",
+      "ok": true,
+      "detail": {
+        "perrs": [],
+        "errs": []
+      }
+    },
+    {
+      "name": "[알바탭] 상시근로자 평균·적용 가산수당 표시",
+      "ok": true,
+      "detail": [
+        "상시근로자 평균 (최근 7일)",
+        "적용 가산수당"
+      ]
+    },
+    {
+      "name": "[알바탭] 주말 수당 +20% 문구 없음",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[5인 이상] 일평균 5.0명 → 5인 이상 판정",
+      "ok": true,
+      "detail": {
+        "workers": 5,
+        "avg": 5,
+        "fivePlus": true
+      }
+    },
+    {
+      "name": "[5인 이상] 일평균 4.86명 → 5인 미만 판정",
+      "ok": true,
+      "detail": {
+        "avg": 4.86
+      }
+    },
+    {
+      "name": "[5인 이상] 야간·휴일·연장 각 +50% 중복 가산",
+      "ok": true,
+      "detail": {
+        "base": 10320,
+        "holiday": 5160,
+        "night": 5160,
+        "overtime": 5160,
+        "total": 25800
+      }
+    },
+    {
+      "name": "[5인 미만] 가산 없음",
+      "ok": true,
+      "detail": {
+        "base": 10320,
+        "total": 10320
+      }
+    },
+    {
+      "name": "[야간] 22~06시 구간만 가산",
+      "ok": true,
+      "detail": {
+        "22:00+60": 60,
+        "10:00+60": 0
+      }
+    },
+    {
+      "name": "[최저임금] MIN_WAGE = 10,320원",
+      "ok": true,
+      "detail": 10320
+    },
+    {
+      "name": "[시급] 후보 전원 10,320~12,200원",
+      "ok": true,
+      "detail": {
+        "min": 10320,
+        "max": 12200
+      }
+    },
+    {
+      "name": "[시급] 경력별 압축(무경력 ~10,460 / 경력 3년+ 11,700~12,200)",
+      "ok": true,
+      "detail": {
+        "0": {
+          "min": 10320,
+          "max": 10470
+        },
+        "1": {
+          "min": 10670,
+          "max": 10920
+        },
+        "2": {
+          "min": 11100,
+          "max": 11490
+        },
+        "3": {
+          "min": 11720,
+          "max": 12200
+        }
+      }
+    },
+    {
+      "name": "[근로자의 날] 5/1 = 유급휴일",
+      "ok": true,
+      "detail": {
+        "month": 5,
+        "date": 1,
+        "name": "근로자의 날",
+        "isLaborDay": true,
+        "isHoliday": true
+      }
+    },
+    {
+      "name": "[근로자의 날] 유급분 지급 + 안내 로그",
+      "ok": true,
+      "detail": {
+        "pay": 918750,
+        "log": [
+          "근로자의 날입니다. 인원수와 무관한 유급휴일이라 소정근로시간만큼 유급 처리되고 (총 918,750원), 근무하면 근로분이 추가로 지급돼요. 상시 5인 이상이라 휴일근로 가산 50%도 붙습니다."
+        ]
+      }
+    },
+    {
+      "name": "[주휴] 개근 주 = 주휴수당 포함",
+      "ok": true,
+      "detail": {
+        "holPay": 88000,
+        "normal": 1930500,
+        "absent": 1842500
+      }
+    },
+    {
+      "name": "[주휴] 결근 주 = 미지급 + 안내",
+      "ok": true,
+      "detail": {
+        "pay": 0,
+        "log": [
+          "김서연 님은 이번 주 결근이 있어 주휴수당이 지급되지 않았습니다. (개근 요건)",
+          "김서연 님은 주 30.1시간 근무로 주휴수당 대상에서 빠졌습니다. 스케줄에 대한 불만이 쌓이고 있어요."
+        ]
+      }
+    },
+    {
+      "name": "[주휴] 정상 주 지급",
+      "ok": true,
+      "detail": {
+        "pay": 50320
+      }
+    },
+    {
+      "name": "[주휴] 지각은 개근 인정",
+      "ok": true,
+      "detail": {
+        "pay": 49320
+      }
+    },
+    {
+      "name": "[근로자의 날] 정산표에 유급휴일분 행 표시",
+      "ok": true,
+      "detail": [
+        "5월 1일 토요일 · 근로자의 날 영업이 끝났습니다",
+        "인건비",
+        "　근로자의 날 유급휴일분 (인건비 포함)"
+      ]
+    },
+    {
+      "name": "[면접탭] 최저임금 10,320원 안내",
+      "ok": true,
+      "detail": [
+        "경력이 높을수록 능력치와 희망 시급이 함께 높습니다. 2026년 최저임금은 시간급 10,320원이라 희망·제시 시급은 그 아래로 내려가지 않아요. 면접을 보면 숨겨진 능력치를 확인할 수 있어요. 성격에 따라 면접이나 첫 출근을 펑크낼 수도 있으니 태그를 잘 보세요."
+      ]
+    },
+    {
+      "name": "[면접탭] 후보 희망 시급 최저임금 이상",
+      "ok": true,
+      "detail": 10810
+    },
+    {
+      "name": "[협상모달] 최저임금 미만 제시 불가 안내",
+      "ok": true,
+      "detail": "이지민 시급 협상 경력 1년 · 꼼꼼함 · 예민 · 희망 시급 11,190원  제시 시급을 정해 주세요. 계약금은 제시 시급×4이고, 첫 출근은 내일입니다.  희망보다 낮게 제시하면 인건비는 아끼지"
+    },
+    {
+      "name": "[신규] 콘솔 에러 0 · 예외 0",
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "perrs": []
+      }
+    }
+  ]
+}
