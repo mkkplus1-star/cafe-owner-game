@@ -320,38 +320,44 @@ with sync_playwright() as p:
     def first_staff_box():
         return pg.query_selector_all("#tab-staff .schedbox")[1]
 
+    def js_click(box_idx, selector=None, text=None):
+        """게임이 1초마다 #tab-staff 를 다시 그려 요소 핸들이 떨어지는 문제를 피해 페이지 안에서 찾아 누른다."""
+        got = pg.evaluate("""([i, sel, txt]) => {
+          const box = document.querySelectorAll('#tab-staff .schedbox')[i];
+          if (!box) return 'no-box';
+          const el = sel ? box.querySelector(sel)
+            : Array.from(box.querySelectorAll('button')).find(b => (b.innerText || '').trim().includes(txt));
+          if (!el) return 'no-el';
+          el.click();
+          return 'ok';
+        }""", [box_idx, selector, text])
+        pg.wait_for_timeout(500)
+        return got
+
     def row_text():
         return pg.evaluate("S.staff[0].sched")
 
     before_sched = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
     # 퇴근 30분 늦추기 (+)
-    box = first_staff_box()
-    box.query_selector('button[aria-label="퇴근 30분 늦추기"]').click()
-    pg.wait_for_timeout(500)
+    js_click(1, 'button[aria-label="퇴근 30분 늦추기"]')
     after_plus = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
     rec("[스테퍼] '퇴근 30분 늦추기' 클릭 → end +30분",
         after_plus[0]["end"] == before_sched[0]["end"] + 30, {"before": before_sched, "after": after_plus})
     # 출근 30분 늦추기 (+)
-    box = first_staff_box()
-    box.query_selector('button[aria-label="출근 30분 늦추기"]').click()
-    pg.wait_for_timeout(500)
+    js_click(1, 'button[aria-label="출근 30분 늦추기"]')
     after_start = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
     rec("[스테퍼] '출근 30분 늦추기' 클릭 → start +30분",
         after_start[0]["start"] == before_sched[0]["start"] + 30, after_start)
     pg.screenshot(path=str(EVID / "sched-05-mobile-stepper-changed-390x844.png"))
 
     # 프리셋: 첫 알바 → 마감조
-    box = first_staff_box()
-    box.query_selector("button.presetbtn:has-text('마감조')").click()
-    pg.wait_for_timeout(500)
+    js_click(1, text="마감조")
     after_preset = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
     rec("[프리셋] '마감조' → 17:00~22:00",
         after_preset == [{"start": 1020, "end": 1320}], after_preset)
 
     # 구간 추가 → 2구간
-    box = first_staff_box()
-    box.query_selector("button.presetbtn:has-text('구간 추가')").click()
-    pg.wait_for_timeout(500)
+    js_click(1, text="구간 추가")
     after_add = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
     rec("[구간 추가] 마감조 → 2구간 생성", len(after_add) == 2, after_add)
     pg.evaluate("document.querySelectorAll('#tab-staff .schedbox')[1].scrollIntoView({block:'center'})")
@@ -361,18 +367,12 @@ with sync_playwright() as p:
     shot_schedbox(pg, 1, EVID / "sched-07-mobile-two-interval-box-390x844.png")
 
     # 구간 삭제 → 1구간
-    box = first_staff_box()
-    delbtn = box.query_selector("button.presetbtn:has-text('구간 삭제')")
-    if delbtn:
-        delbtn.click()
-        pg.wait_for_timeout(500)
+    js_click(1, text="구간 삭제")
     after_del = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
     rec("[구간 삭제] 2구간 → 1구간 복원", len(after_del) == 1, after_del)
 
     # 주말 따로 설정 → 주말 프리셋 표시 → 오픈조 설정 → 평일과 동일하게
-    box = first_staff_box()
-    box.query_selector("button.presetbtn:has-text('주말 따로 설정')").click()
-    pg.wait_for_timeout(500)
+    js_click(1, text="주말 따로 설정")
     wk_split = pg.evaluate("({wk: S.staff[0].schedWk, hasSame: !!Array.from(document.querySelectorAll('#tab-staff .schedbox')[1].querySelectorAll('button')).find(b=>b.innerText.includes('평일과 동일하게')), hasWkLabel: document.querySelectorAll('#tab-staff .schedbox')[1].innerText.includes('주말')})")
     rec("[주말] '주말 따로 설정' → schedWk 배열 생성 + 동일하게 버튼",
         isinstance(wk_split["wk"], list) and wk_split["hasSame"], wk_split)
@@ -389,25 +389,19 @@ with sync_playwright() as p:
     pg.wait_for_timeout(200)
     pg.screenshot(path=str(EVID / "sched-08-mobile-weekend-split-390x844.png"))
     lay_wk = audit_layout(pg, "모바일 390×844 · 주말 별도")
-    box = first_staff_box()
-    box.query_selector("button.presetbtn:has-text('주말을 평일과 동일하게')").click()
-    pg.wait_for_timeout(500)
+    js_click(1, text="주말을 평일과 동일하게")
     wk_same = pg.evaluate("S.staff[0].schedWk")
     rec("[주말] '평일과 동일하게' → schedWk=null 복원", wk_same is None, wk_same)
 
     # 사장 상주 상주: 프리셋 클릭
-    owner_box = pg.query_selector_all("#tab-staff .schedbox")[0]
     owner_before = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
-    owner_box.query_selector("button.presetbtn:has-text('풀타임')").click()
-    pg.wait_for_timeout(500)
+    js_click(0, text="풀타임")
     owner_after = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
     rec("[사장 상주] 프리셋 '풀타임' 클릭 → 12시간 상한 구간",
         owner_after != owner_before and owner_after[0]["end"] - owner_after[0]["start"] == 720, owner_after)
     # 상주 스테퍼: '퇴근 30분 앞당기기' 클릭 (start 는 영업 시작 07:00 경계라 − 불가)
-    owner_box = pg.query_selector_all("#tab-staff .schedbox")[0]
     ob = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
-    owner_box.query_selector('button[aria-label="퇴근 30분 앞당기기"]').click()
-    pg.wait_for_timeout(500)
+    js_click(0, 'button[aria-label="퇴근 30분 앞당기기"]')
     oa = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
     rec("[사장 상주] 스테퍼 '퇴근 30분 앞당기기' 클릭 → end −30분", oa[0]["end"] == ob[0]["end"] - 30, {"before": ob, "after": oa})
     shot_schedbox(pg, 0, EVID / "sched-09-mobile-owner-edited-390x844.png")
