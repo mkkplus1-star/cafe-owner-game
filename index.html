@@ -164,6 +164,22 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
 .bars{display:grid;grid-template-columns:auto 1fr auto;gap:5px 9px;align-items:center;margin-top:10px;font-size:12px;color:var(--sub)}
 .bars .bv{font-weight:800;color:var(--ink);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 .shiftrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.schedbox{margin-top:11px;background:#1c1410;border:1px solid var(--line);border-radius:12px;padding:10px}
+.schedrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
+.schedrow .slab{font-size:12px;font-weight:800;color:var(--sub);min-width:52px}
+.stepbtn{background:var(--panel3);border:1px solid var(--line2);color:var(--cream);border-radius:8px;
+  min-width:34px;min-height:34px;font-size:15px;font-weight:800;padding:2px 7px}
+.stepbtn:active{background:#33230f}
+.schedtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px;min-width:96px;text-align:center}
+.presetbtn{background:#1c1410;border:1px solid var(--line);color:var(--mut);border-radius:999px;
+  padding:6px 11px;font-size:12px;font-weight:700;min-height:34px}
+.presetbtn.on{color:var(--cream);border-color:#92400e;background:#33230f}
+.tlrow{display:flex;align-items:center;gap:8px;font-size:12px;padding:2.5px 0}
+.tlrow .th{min-width:44px;color:var(--sub);font-variant-numeric:tabular-nums}
+.tlbar{flex:1;height:12px;background:#241a12;border-radius:6px;overflow:hidden}
+.tlbar i{display:block;height:100%;background:linear-gradient(90deg,#b45309,#f59e0b)}
+.tlrow.vac .tlbar i{background:#7f1d1d}
+.tlrow .tc{min-width:86px;text-align:right;font-weight:700}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px;border-bottom:1px dashed #33291f}
 .kv:last-child{border-bottom:none}
 .kv .k{color:var(--sub)} .kv .v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
@@ -730,6 +746,7 @@ function noShowReason(p,kind){
   return "첫 출근날 아침부터 연락이 닿지 않았습니다. 그대로 잠수 타 버렸어요.";
 }
 function migrateStaffChars(S){
+  ensureOwnerSched(S);
   var used={},i,ch;
   for(i=0;i<S.staff.length;i++){
     var st=S.staff[i]; ch=charOf(st);
@@ -739,6 +756,7 @@ function migrateStaffChars(S){
       if(ch){st.charId=ch.id;st.tags=ch.tags.slice();} /* 기존 이름은 유지하고 사진·성격만 배정 */
     }else{st.charId=ch.id;if(!st.tags)st.tags=ch.tags.slice();}
     if(st.charId)used[st.charId]=true;
+    ensureSched(S,st);
     if(!st.desiredWage)st.desiredWage=st.wage;
     if(!st.startDay)st.startDay=1;
     if(st.firstDayPending===undefined)st.firstDayPending=false;
@@ -787,28 +805,149 @@ function shiftWindow(id,openHour,closeHour){
   return [17*60,closeHour*60];
 }
 function shiftHours(id,openHour,closeHour){var w=shiftWindow(id,openHour,closeHour);return Math.max(0,(w[1]-w[0])/60);}
-function scheduledHours(staff,openHour,closeHour){var h=0;for(var i=0;i<SHIFTS.length;i++)
-  if(staff.shifts[SHIFTS[i].id])h+=shiftHours(SHIFTS[i].id,openHour,closeHour);return h;}
-function dailyWageEstimate(staff,openHour,closeHour,mult){return Math.round(staff.wage*scheduledHours(staff,openHour,closeHour)*(mult||1));}
+/* ---- 근무 스케줄 모델: 30분 단위 구간(intervals) ----
+   st.sched = 평일 구간 목록 [{start,end}](분), st.schedWk = 주말 구간 목록 또는 null(평일과 동일).
+   비연속 근무(오픈+마감)도 구간 2개로 총량을 그대로 유지한다. 하루 최대 12시간. */
+var SCHED_STEP=30, SCHED_MAX_MIN=12*60, SCHED_MIN_MIN=30;
+function normIntervals(list,maxMin){
+  var ivs=(list||[]).map(function(iv){
+    var a=clamp(Math.round(iv.start/SCHED_STEP)*SCHED_STEP,0,1440);
+    var b=clamp(Math.round(iv.end/SCHED_STEP)*SCHED_STEP,0,1440);
+    return {start:Math.min(a,b),end:Math.max(a,b)};
+  }).filter(function(iv){return iv.end-iv.start>=SCHED_MIN_MIN;})
+    .sort(function(x,y){return x.start-y.start;});
+  var out=[];
+  ivs.forEach(function(iv){
+    var last=out[out.length-1];
+    if(last&&iv.start<=last.end)last.end=Math.max(last.end,iv.end);
+    else out.push({start:iv.start,end:iv.end});
+  });
+  var total=out.reduce(function(t,iv){return t+iv.end-iv.start;},0);
+  var cap=(maxMin===undefined?SCHED_MAX_MIN:maxMin);
+  while(total>cap&&out.length){
+    var last=out[out.length-1], cut=Math.min(total-cap,last.end-last.start);
+    last.end-=cut; total-=cut;
+    if(last.end-last.start<SCHED_MIN_MIN)out.pop();
+  }
+  return out;
+}
+function intervalsMinutes(ivs){return (ivs||[]).reduce(function(t,iv){return t+Math.max(0,iv.end-iv.start);},0);}
+function shiftsToIntervals(shifts,openHour,closeHour){
+  var ivs=[];
+  SHIFTS.forEach(function(sh){
+    if(shifts&&shifts[sh.id]){var w=shiftWindow(sh.id,openHour,closeHour);
+      if(w[1]>w[0])ivs.push({start:w[0],end:w[1]});}
+  });
+  return normIntervals(ivs,1440); /* 구세이브 변환은 총량 유지(12시간 상한은 신규 편집부터) */
+}
+function presetIntervals(name,openHour,closeHour){
+  var o=openHour*60,c=closeHour*60;
+  if(name==="open")return normIntervals([{start:o,end:Math.min(720,c)}]);
+  if(name==="mid")return normIntervals([{start:Math.max(720,o),end:Math.min(1020,c)}]);
+  if(name==="close")return normIntervals([{start:Math.max(1020,o),end:c}]);
+  if(name==="full")return normIntervals([{start:o,end:Math.min(c,o+SCHED_MAX_MIN)}]);
+  return [];
+}
+function syncShiftsFromSched(st,openHour,closeHour){
+  st.shifts={open:false,mid:false,close:false};
+  (st.sched||[]).forEach(function(iv){
+    SHIFTS.forEach(function(sh){
+      var w=shiftWindow(sh.id,openHour,closeHour);
+      if(iv.start<w[1]&&iv.end>w[0])st.shifts[sh.id]=true;
+    });
+  });
+}
+function ensureSched(S,st){
+  var o=S?S.openHour||7:7, c=S?S.closeHour||22:22;
+  if(!Array.isArray(st.sched))st.sched=shiftsToIntervals(st.shifts,o,c);
+  else st.sched=normIntervals(st.sched,Math.max(SCHED_MAX_MIN,intervalsMinutes(st.sched)));
+  if(st.schedWk===undefined)st.schedWk=null;
+  if(Array.isArray(st.schedWk))st.schedWk=normIntervals(st.schedWk,Math.max(SCHED_MAX_MIN,intervalsMinutes(st.schedWk)));
+  syncShiftsFromSched(st,o,c);
+  return st;
+}
+function ensureOwnerSched(S){
+  if(!Array.isArray(S.ownerSched))
+    S.ownerSched=shiftsToIntervals(S.ownerShifts||{open:false,mid:false,close:true},
+      S.openHour||7,S.closeHour||22);
+  else S.ownerSched=normIntervals(S.ownerSched,Math.max(SCHED_MAX_MIN,intervalsMinutes(S.ownerSched)));
+  S.ownerShifts={open:false,mid:false,close:false};
+  S.ownerSched.forEach(function(iv){
+    SHIFTS.forEach(function(sh){
+      var w=shiftWindow(sh.id,S.openHour||7,S.closeHour||22);
+      if(iv.start<w[1]&&iv.end>w[0])S.ownerShifts[sh.id]=true;
+    });
+  });
+  return S.ownerSched;
+}
+function attendanceOf(st){
+  var att=st.attendance;
+  if(!att)return null;
+  if(att.status)return att;
+  var late=null;
+  for(var i=0;i<SHIFTS.length;i++){
+    var a=att[SHIFTS[i].id];
+    if(a&&a.status==="absent")return a;
+    if(a&&a.status==="late")late=a;
+  }
+  return late;
+}
+/* 특정 날짜의 실제 근무 구간 (주말 스케줄·주말 휴무·시험기간 축소·영업시간 클립 반영) */
+function schedIntervalsForDay(S,st,day){
+  day=day||S.day;
+  ensureSched(S,st);
+  var dt=dateOfDay(S,day);
+  if(dt.isWeekend&&st.weekendWork===false)return [];
+  var base=(dt.isWeekend&&Array.isArray(st.schedWk))?st.schedWk:st.sched;
+  var o=(day===S.day?S.openHour:(S.pendingOpen||S.openHour))*60;
+  var c=(day===S.day?S.closeHour:(S.pendingClose||S.closeHour))*60;
+  var ivs=base.map(function(iv){
+    return {start:Math.max(iv.start,o),end:Math.min(iv.end,c)};
+  }).filter(function(iv){return iv.end>iv.start;});
+  if(S.examLeave&&S.examLeave.staffId===st.id&&day<=S.examLeave.untilDay){
+    var cut=S.examLeave.cutMin||180, total=intervalsMinutes(ivs);
+    cut=Math.min(cut,Math.max(0,total-60)); /* 최소 1시간은 남긴다 */
+    for(var i=ivs.length-1;i>=0&&cut>0;i--){
+      var take=Math.min(cut,ivs[i].end-ivs[i].start);
+      ivs[i].end-=take; cut-=take;
+    }
+    ivs=ivs.filter(function(iv){return iv.end>iv.start;});
+  }
+  return ivs;
+}
+function scheduledHours(staff,openHour,closeHour){
+  var ivs=Array.isArray(staff.sched)?staff.sched
+    :shiftsToIntervals(staff.shifts,openHour,closeHour);
+  var mins=0;
+  ivs.forEach(function(iv){
+    mins+=Math.max(0,Math.min(iv.end,closeHour*60)-Math.max(iv.start,openHour*60));
+  });
+  return mins/60;
+}
+function dailyWageEstimate(staff,openHour,closeHour,mult){
+  return Math.round(staff.wage*scheduledHours(staff,openHour,closeHour)*(mult||1));}
 function currentShiftId(S){var m=S.clockMin;
   if(m<S.openHour*60||m>=S.closeHour*60)return null;
   if(m<12*60)return "open"; if(m<17*60)return "mid"; return "close";}
-function isWorking(S,staff){
-  if(staff.startDay&&staff.startDay>S.day)return false; /* 채용 다음 날이 첫 출근 */
-  if(S.examLeave&&S.examLeave.staffId===staff.id&&S.day<=S.examLeave.untilDay&&
-     currentShiftId(S)===S.examLeave.shiftOff)return false; /* 시험기간 근무 축소 */
-  if(staff.weekendWork===false&&dateOfDay(S).isWeekend)return false; /* 주말 근무 끔 */
-  var sid=currentShiftId(S); if(!sid||!staff.shifts[sid])return false;
-  var att=staff.attendance&&staff.attendance[sid];
-  if(att){ if(att.status==="absent")return false;
-    if(att.status==="late"){var w=shiftWindow(sid,S.openHour,S.closeHour);
-      if(S.clockMin<w[0]+att.lateMin)return false;} }
-  return true;
+function staffEligibleAt(S,staff,min){
+  if(staff.startDay&&staff.startDay>S.day)return false;
+  var ivs=schedIntervalsForDay(S,staff,S.day);
+  var att=attendanceOf(staff);
+  if(att&&att.status==="absent")return false;
+  for(var i=0;i<ivs.length;i++){
+    var from=ivs[i].start;
+    if(i===0&&att&&att.status==="late")from+=att.lateMin;
+    if(min>=from&&min<ivs[i].end)return true;
+  }
+  return false;
 }
+function isWorking(S,staff){return staffEligibleAt(S,staff,S.clockMin);}
 function workingStaff(S){return S.staff.filter(function(st){return isWorking(S,st);});}
-function ownerDutyOn(S,sid){
-  sid=sid||currentShiftId(S);
-  return !!(sid&&S.ownerShifts&&S.ownerShifts[sid]);
+function ownerDutyOn(S,min){
+  ensureOwnerSched(S);
+  var m=(min===undefined?S.clockMin:min);
+  if(m<S.openHour*60||m>=S.closeHour*60)return false;
+  return S.ownerSched.some(function(iv){return m>=iv.start&&m<iv.end;});
 }
 function ownerDutyRate(S){
   if(!ownerDutyOn(S))return 0;
@@ -819,41 +958,25 @@ function ownerDutyRate(S){
   if(st>0)return 0.13;
   return 0.07; /* 체력 바닥: 상주는 유지되지만 속도가 크게 떨어진다 */
 }
-function staffEligibleAt(S,staff,min){
-  if(staff.startDay&&staff.startDay>S.day)return false;
-  if(staff.weekendWork===false&&dateOfDay(S).isWeekend)return false;
-  var sid=min<12*60?"open":(min<17*60?"mid":"close");
-  if(!staff.shifts[sid])return false;
-  var att=staff.attendance&&staff.attendance[sid];
-  if(att){
-    if(att.status==="absent")return false;
-    if(att.status==="late"){
-      var w=shiftWindow(sid,S.openHour,S.closeHour);
-      if(min<w[0]+att.lateMin)return false;
-    }
-  }
-  return true;
-}
 function coverageCountAt(S,min){
   var n=0;
   for(var i=0;i<S.staff.length;i++)if(staffEligibleAt(S,S.staff[i],min))n++;
-  var sid=min<12*60?"open":(min<17*60?"mid":"close");
-  if(S.ownerShifts&&S.ownerShifts[sid])n++;
+  if(ownerDutyOn(S,min))n++;
   return n;
 }
 /* 오늘 영업시간 중 알바도 사장 상주도 없는 진짜 공석 구간 목록 */
 function vacancyIntervals(S){
+  ensureOwnerSched(S);
   var start=S.openHour*60,end=S.closeHour*60,pts=[start,end];
-  [12*60,17*60].forEach(function(x){if(x>start&&x<end)pts.push(x);});
+  function addPt(t){if(t>start&&t<end)pts.push(t);}
   S.staff.forEach(function(st){
-    SHIFTS.forEach(function(sh){
-      var att=st.attendance&&st.attendance[sh.id];
-      if(att&&att.status==="late"){
-        var t=shiftWindow(sh.id,S.openHour,S.closeHour)[0]+att.lateMin;
-        if(t>start&&t<end)pts.push(t);
-      }
+    var ivs=schedIntervalsForDay(S,st,S.day), att=attendanceOf(st);
+    ivs.forEach(function(iv,i){
+      addPt(iv.start); addPt(iv.end);
+      if(i===0&&att&&att.status==="late")addPt(iv.start+att.lateMin);
     });
   });
+  S.ownerSched.forEach(function(iv){addPt(iv.start);addPt(iv.end);});
   pts=pts.filter(function(v,i){return pts.indexOf(v)===i;}).sort(function(a,b){return a-b;});
   var out=[];
   for(var i=0;i<pts.length-1;i++){
@@ -871,19 +994,29 @@ function shiftCoverage(S){
     var a=Math.max(w[0],S.openHour*60),b=Math.min(w[1],S.closeHour*60);
     var staff=S.staff.filter(function(st){
       if(st.startDay&&st.startDay>S.day)return false;
-      if(st.weekendWork===false&&dateOfDay(S).isWeekend)return false;
-      if(!st.shifts[sh.id])return false;
-      var att=st.attendance&&st.attendance[sh.id];
-      return !(att&&att.status==="absent");
+      var att=attendanceOf(st);
+      if(att&&att.status==="absent")return false;
+      return schedIntervalsForDay(S,st,S.day).some(function(iv){
+        return iv.start<b&&iv.end>a;});
     });
     var late=staff.filter(function(st){
-      var att=st.attendance&&st.attendance[sh.id];
-      return att&&att.status==="late";
-    }).length;
+      var att=attendanceOf(st);return att&&att.status==="late";}).length;
+    var owner=ensureOwnerSched(S).some(function(iv){return iv.start<b&&iv.end>a;});
     return {id:sh.id,name:sh.name,start:a,end:b,count:staff.length,late:late,
-      owner:!!(S.ownerShifts&&S.ownerShifts[sh.id]),
-      vacant:b>a&&staff.length===0&&!(S.ownerShifts&&S.ownerShifts[sh.id])};
+      owner:owner,vacant:b>a&&staff.length===0&&!owner};
   }).filter(function(c){return c.end>c.start;});
+}
+/* 시간대별(1시간 단위) 근무 인원 타임라인 */
+function coverageTimeline(S){
+  var out=[];
+  for(var h=S.openHour;h<S.closeHour;h++){
+    var staffN=0;
+    S.staff.forEach(function(st){if(staffEligibleAt(S,st,h*60))staffN++;});
+    var owner=ownerDutyOn(S,h*60);
+    out.push({hour:h,start:h*60,end:(h+1)*60,staff:staffN,owner:owner,
+      count:staffN+(owner?1:0),vacant:staffN===0&&!owner});
+  }
+  return out;
 }
 function vacancyWarnCheck(S,events){
   if(!S.vacancyWarned||S.vacancyWarned.day!==S.day)
@@ -898,8 +1031,11 @@ function vacancyWarnCheck(S,events){
     var ws=workingStaff(S);
     var leaveTxt;
     if(ws.length){
-      var sid=currentShiftId(S);
-      var leaveAt=sid?shiftWindow(sid,S.openHour,S.closeHour)[1]:iv.start;
+      var leaveAt=iv.start;
+      ws.forEach(function(st){
+        schedIntervalsForDay(S,st,S.day).forEach(function(x){
+          if(x.start<=S.clockMin&&x.end>leaveAt)leaveAt=x.end;});
+      });
       leaveTxt="현재 근무 중인 "+ws.map(function(x){return x.name;}).join("·")+
         " 님은 "+fmtClock(Math.min(leaveAt,S.closeHour*60))+"에 퇴근합니다.";
     }else leaveTxt="현재 근무 중인 직원이 없습니다.";
@@ -1015,7 +1151,7 @@ function genCandidate(rng,usedNames,seq){
   var wage=clamp(Math.round((wageFor(ch.exp,avg)+ch.wageAdd)/10)*10,MIN_WAGE,WAGE_CAP);
   return {id:"c"+seq+"_"+Math.floor(rng()*1e6),charId:ch.id,name:ch.name,female:ch.female,
     age:ch.age,exp:ch.exp,speed:speed,kind:kind,diligence:diligence,
-    wage:wage,pref:ch.pref,shifts:shifts,tags:ch.tags.slice(),
+    wage:wage,pref:ch.pref,shifts:shifts,sched:shiftsToIntervals(shifts,7,22),tags:ch.tags.slice(),
     quote:ch.quote,interviewed:false,
     hidden:["diligence",rng()<0.5?"speed":"kind"]};
 }
@@ -1099,20 +1235,21 @@ function repDeltaFor(report,today,beanSat,interiorBonus){
 function offlineEstimate(S,elapsedSec){
   var hours=Math.min(elapsedSec/3600,OFFLINE_CAP_H);
   if(hours<1/6)return null;
-  var dutyShifts=S.ownerShifts?SHIFTS.filter(function(sh){return S.ownerShifts[sh.id];}).length:0;
+  var dutyShifts=ensureOwnerSched(S).length;
   if(!S.staff.length&&!dutyShifts)return null; /* 공석이면 휴업이라 오프라인 매출 없음 */
   var openH=Math.max(1,S.closeHour-S.openHour);
   var demSum=0,h;
   for(h=S.openHour;h<S.closeHour;h++)
     demSum+=demandPerHour(h,{rep:S.rep,price:avgMenuPrice(S),weather:"sunny",interior:S.interior,grade:S.grade,rush:false,dow:dateOfDay(S).dow,holidayType:dateOfDay(S).holidayType,holidayMain:dateOfDay(S).holidayMain});
   var avgDemand=demSum/openH;
-  var dutyHours=0;
-  if(S.ownerShifts)SHIFTS.forEach(function(sh){if(S.ownerShifts[sh.id])dutyHours+=shiftHours(sh.id,S.openHour,S.closeHour);});
+  var dutyHours=intervalsMinutes(ensureOwnerSched(S).map(function(iv){
+    return {start:Math.max(iv.start,S.openHour*60),end:Math.min(iv.end,S.closeHour*60)};
+  }).filter(function(iv){return iv.end>iv.start;}))/60;
   var capPerHour=OWNER_DUTY_RATE*60*Math.min(1,dutyHours/openH)*0.85
     +Math.max(0,S.kiosks-S.kioskBroken)*KIOSK_RATE*60;
   var wagePerHour=0;
   for(var i=0;i<S.staff.length;i++){
-    var sh=scheduledHours(S.staff[i],S.openHour,S.closeHour);
+    var sh=intervalsMinutes(schedIntervalsForDay(S,S.staff[i],S.day))/60;
     capPerHour+=staffRate(S.staff[i],MACHINES[S.machine].mult)*60*(sh/openH);
     wagePerHour+=staffDayWageEstimate(S,S.staff[i],S.day)/openH;
   }
@@ -1167,9 +1304,11 @@ function makeStaffFromCandidate(c,day,offerWage){
     speed:c.speed,kind:c.kind,diligence:c.diligence,wage:wage,desiredWage:Math.max(MIN_WAGE,c.wage),pref:c.pref,
     tags:(c.tags||(ch?ch.tags:[])).slice(),
     shifts:{open:!!c.shifts.open,mid:!!c.shifts.mid,close:!!c.shifts.close},
+    sched:Array.isArray(c.sched)?normIntervals(c.sched)
+      :shiftsToIntervals(c.shifts,7,22),schedWk:null,
     stress:8,fatigue:0,loyalty:clamp(loyalty,0,100),tenureDays:0,quitMeter:0,
     trainingUntilDay:day,startDay:day,firstDayPending:false,contractFee:0,
-    workedToday:false,helpedToday:false,warned:0,attendance:{},weekendWork:true,weekWorkMin:0};
+    workedToday:false,helpedToday:false,warned:0,attendance:null,weekendWork:true,weekWorkMin:0};
 }
 function newGame(keep){
   keep=keep||{};
@@ -1178,7 +1317,8 @@ function newGame(keep){
     cumProfit:0,cumRevenue:0,staff:[],candidates:[],candFreeAt:0,
     kiosks:0,kioskBroken:0,machine:0,interior:0,seats:12,branches:0,
     loan:0,negDays:0,ownerStamina:100,helpUntil:0,helpCooldownUntil:0,rushUntil:0,
-    ownerShifts:{open:false,mid:false,close:true},vacancyWarned:{day:1,keys:{}},
+    ownerShifts:{open:false,mid:false,close:true},ownerSched:[{start:1020,end:1320}],
+    vacancyWarned:{day:1,keys:{}},
     trust:100,tempClosed:false,cafeName:"",cafeNameSet:false,
     weather:"sunny",today:emptyToday(),queue:[],serveBudget:0,arrivalAcc:0,
     log:[],achievements:keep.achievements||{},guestsMet:keep.guestsMet||{},
@@ -1225,7 +1365,8 @@ function startDay(S,rng,first){
   S.ownerStamina=100;S.helpUntil=0;S.helpCooldownUntil=0;S.rushUntil=0;
   S.vacancyWarned={day:S.day,keys:{}};S.tempClosed=false;
   if(S.trust===undefined)S.trust=100;
-  if(!S.ownerShifts)S.ownerShifts={open:false,mid:false,close:true};
+  ensureOwnerSched(S);
+  S.staff.forEach(function(st){ensureSched(S,st);});
   if(first)pushLog(S,null,"첫 알바 김서연 님이 퇴근한 마감 시간대는 사장 상주가 켜져 있어요. 알바가 없는 시간은 사장이 직접 서야 합니다. 면접으로 알바를 늘리면 사장이 쉴 수 있어요.","imp");
   S.guestDoneToday=false;
   ensureReviewPromo(S);
@@ -1283,12 +1424,11 @@ function startDay(S,rng,first){
     st.fatigue=Math.round(st.fatigue*0.25);
     st.stress=Math.round(st.stress*0.4);
     st.quitMeter=0;st.workedToday=false;st.helpedToday=false;st.warned=0;st.forcedToday=false;
-    st.attendance={};
-    for(var j=0;j<SHIFTS.length;j++){
-      var sid=SHIFTS[j].id;
-      if(st.shifts[sid]&&!(st.weekendWork===false&&dateOfDay(S).isWeekend))
-        st.attendance[sid]=attendanceRoll(st.diligence,rng,{person:st,hours:scheduledHours(st,S.openHour,S.closeHour)});
-    }
+    st.attendance=null;
+    var todayIvs=schedIntervalsForDay(S,st,S.day);
+    if(todayIvs.length)
+      st.attendance=attendanceRoll(st.diligence,rng,
+        {person:st,hours:intervalsMinutes(todayIvs)/60});
   }
 }
 function pushLog(S,events,msg,cls){
@@ -1541,13 +1681,9 @@ function delegateStaff(S){
 }
 function delegateAbsentToday(S,st){
   if(st.startDay&&st.startDay>S.day)return true;
-  var any=false,absentAll=true;
-  SHIFTS.forEach(function(sh){
-    if(st.shifts[sh.id]){any=true;
-      var att=st.attendance&&st.attendance[sh.id];
-      if(!att||att.status!=="absent")absentAll=false;}
-  });
-  return any&&absentAll;
+  if(!schedIntervalsForDay(S,st,S.day).length)return true;
+  var att=attendanceOf(st);
+  return !!(att&&att.status==="absent");
 }
 /* 자동 발주 점검. 담당자 성격에 따라 누락/과다/할인 발생 */
 function checkAutoOrders(S,rng,events){
@@ -1996,7 +2132,7 @@ function endDay(S,rng,events){
   var raiseReq=null;
   for(var i=0;i<S.staff.length;i++){
     var st=S.staff[i];
-    var dayOff=!st.shifts.open&&!st.shifts.mid&&!st.shifts.close;
+    var dayOff=!schedIntervalsForDay(S,st,S.day).length;
     if(st.workedToday)st.tenureDays++;
     var market=wageFor(st.exp,(st.speed+st.kind+st.diligence)/3);
     var loyDelta=(st.helpedToday?2:0)+(dayOff?1.5:0)
@@ -2043,13 +2179,11 @@ function endDay(S,rng,events){
   /* 출근 현황 로그 */
   for(var j=0;j<S.staff.length;j++){
     var s2=S.staff[j];
-    for(var m=0;m<SHIFTS.length;m++){
-      var att=s2.attendance[SHIFTS[m].id];
-      if(att&&att.status==="absent"){s2.weekAbsent=true; /* 개근 요건: 결근한 주는 주휴수당 미지급 */
-        pushLog(S,events,s2.name+" 님이 "+SHIFTS[m].name+" 시간대에 무단 결근했습니다. 이번 주 주휴수당은 지급되지 않아요.","bad");}
-      else if(att&&att.status==="late")
-        pushLog(S,events,s2.name+" 님이 "+SHIFTS[m].name+" 시간대에 "+att.lateMin+"분 지각 예정입니다.","imp");
-    }
+    var att=attendanceOf(s2);
+    if(att&&att.status==="absent"){s2.weekAbsent=true; /* 개근 요건: 결근한 주는 주휴수당 미지급 */
+      pushLog(S,events,s2.name+" 님이 무단 결근했습니다. 이번 주 주휴수당은 지급되지 않아요.","bad");}
+    else if(att&&att.status==="late")
+      pushLog(S,events,s2.name+" 님이 "+att.lateMin+"분 지각 예정입니다.","imp");
   }
   return report;
 }
@@ -2373,17 +2507,13 @@ function dateOfDay(S,day){
 /* ---- 가산수당 엔진 (근로기준법 제56조) ---- */
 /* 오늘 실제로 근무하는(예정 포함) 인원: 단시간 근무자도 1인, 사장은 제외 */
 function todayWorkerCount(S){
-  var dt=dateOfDay(S), n=0;
+  var n=0;
   S.staff.forEach(function(st){
     if(st.startDay&&st.startDay>S.day)return;
-    if(st.weekendWork===false&&dt.isWeekend)return;
-    var scheduled=SHIFTS.filter(function(sh){return st.shifts[sh.id];});
-    if(S.examLeave&&S.examLeave.staffId===st.id&&S.day<=S.examLeave.untilDay)
-      scheduled=scheduled.filter(function(sh){return sh.id!==S.examLeave.shiftOff;});
-    if(!scheduled.length)return;
-    var allAbsent=scheduled.every(function(sh){
-      var att=st.attendance&&st.attendance[sh.id];return att&&att.status==="absent";});
-    if(!allAbsent)n++;
+    if(!schedIntervalsForDay(S,st,S.day).length)return;
+    var att=attendanceOf(st);
+    if(att&&att.status==="absent")return;
+    n++;
   });
   return n;
 }
@@ -2458,12 +2588,10 @@ function staffDayWageEstimate(S,st,day,weekHoursBefore){
   var openH=(day===S.day?S.openHour:(S.pendingOpen||S.openHour));
   var closeH=(day===S.day?S.closeHour:(S.pendingClose||S.closeHour));
   var total=laborDayPayFor(S,st,day), workedMin=(weekHoursBefore||0)*60;
-  SHIFTS.forEach(function(sh){
-    if(!st.shifts[sh.id])return;
-    if(S.examLeave&&S.examLeave.staffId===st.id&&day<=S.examLeave.untilDay&&S.examLeave.shiftOff===sh.id)return;
-    var w=shiftWindow(sh.id,openH,closeH), mins=Math.max(0,w[1]-w[0]);
+  schedIntervalsForDay(S,st,day).forEach(function(iv){
+    var mins=iv.end-iv.start;
     if(!mins)return;
-    var prem=premiumBreakdown({wage:st.wage,minutes:mins,clockMin:w[0],
+    var prem=premiumBreakdown({wage:st.wage,minutes:mins,clockMin:iv.start,
       fivePlus:isFivePlus(S),holidayWork:(dt.isHoliday||dt.dow===0),
       weekWorkMinBefore:workedMin});
     total+=prem.total; workedMin+=mins;
@@ -2496,26 +2624,21 @@ function weeklyHolidayPayForHours(hours,wage){
 function weekStartDay(day){return day-((day-1)%7);}
 function scheduledDayHours(S,st,day){
   if(st.startDay&&st.startDay>day)return 0;
-  if(st.weekendWork===false&&dateOfDay(S,day).isWeekend)return 0;
-  if(S.examLeave&&S.examLeave.staffId===st.id&&day<=S.examLeave.untilDay)
-    return Math.max(0,scheduledHours(st,S.pendingOpen||S.openHour,S.pendingClose||S.closeHour)
-      -(st.shifts[S.examLeave.shiftOff]?shiftHours(S.examLeave.shiftOff,S.pendingOpen||S.openHour,S.pendingClose||S.closeHour):0));
-  return scheduledHours(st,S.pendingOpen||S.openHour,S.pendingClose||S.closeHour);
+  return intervalsMinutes(schedIntervalsForDay(S,st,day))/60;
 }
 function expectedWeeklyHours(S,st){
   var hours=(st.weekWorkMin||0)/60;
   var wkEnd=weekStartDay(S.day)+6;
-  if(!(st.startDay&&st.startDay>S.day)&&!(st.weekendWork===false&&dateOfDay(S).isWeekend)){
-    SHIFTS.forEach(function(sh){
-      if(!st.shifts[sh.id])return;
-      if(S.examLeave&&S.examLeave.staffId===st.id&&S.day<=S.examLeave.untilDay&&S.examLeave.shiftOff===sh.id)return;
-      var att=st.attendance&&st.attendance[sh.id];
-      if(att&&att.status==="absent")return;
-      var w=shiftWindow(sh.id,S.openHour,S.closeHour);
-      var from=Math.max(S.clockMin,w[0]);
-      if(att&&att.status==="late")from=Math.max(from,w[0]+att.lateMin);
-      if(w[1]>from)hours+=(w[1]-from)/60;
-    });
+  if(!(st.startDay&&st.startDay>S.day)){
+    var att=attendanceOf(st);
+    if(!(att&&att.status==="absent")){
+      schedIntervalsForDay(S,st,S.day).forEach(function(iv,i){
+        var from=Math.max(S.clockMin,iv.start);
+        if(i===0&&att&&att.status==="late")
+          from=Math.max(from,iv.start+att.lateMin);
+        if(iv.end>from)hours+=(iv.end-from)/60;
+      });
+    }
   }
   for(var d=S.day+1;d<=wkEnd;d++)hours+=scheduledDayHours(S,st,d);
   return Math.round(hours*10)/10;
@@ -2531,8 +2654,8 @@ function expectedWeeklyPay(S,st){
 }
 function settleWeeklyHolidayForStaff(S,st,events,reason){
   var hours=Math.round(((st.weekWorkMin||0)/60)*10)/10;
-  var absentThisWeek=!!st.weekAbsent||SHIFTS.some(function(sh){
-    var att=st.attendance&&st.attendance[sh.id];return att&&att.status==="absent";});
+  var attNow=attendanceOf(st);
+  var absentThisWeek=!!st.weekAbsent||!!(attNow&&attNow.status==="absent");
   var pay=absentThisWeek?0:weeklyHolidayPayForHours(hours,st.wage);
   if(absentThisWeek&&hours>=15&&reason==="week")
     pushLog(S,events,st.name+" 님은 이번 주 결근이 있어 주휴수당이 지급되지 않았습니다. (개근 요건)","imp");
@@ -2991,10 +3114,9 @@ function applyOpsChoice(S,eventId,idx,rng,events,ctx){
     var est=targetStaff();
     if(est){
       if(idx===0){
-        var offShift=["close","mid","open"].filter(function(x){return est.shifts[x];})[0]||"close";
-        S.examLeave={staffId:est.id,shiftOff:offShift,untilDay:S.day+4};
+        S.examLeave={staffId:est.id,cutMin:180,untilDay:S.day+4};
         est.loyalty=clamp(est.loyalty+8,0,100);est.stress=clamp(est.stress-10,0,100);
-        msg=est.name+" 님의 "+offShift+" 시간대 근무를 며칠 빼주기로 했습니다. 그 시간 인원은 빠듯해져요.";}
+        msg=est.name+" 님의 근무를 며칠간 3시간씩 줄여주기로 했습니다. 그 시간 인원은 빠듯해져요.";}
       else if(idx===1){est.loyalty=clamp(est.loyalty+4,0,100);
         msg="대타 수당을 약속했습니다. "+est.name+" 님이 시험과 근무를 병행하기로 했어요.";}
       else{est.stress=clamp(est.stress+12,0,100);est.loyalty=clamp(est.loyalty-6,0,100);
@@ -3488,14 +3610,53 @@ function tagHtml(p){
 function staffStatusTag(st){
   if(st.startDay&&st.startDay>S.day)return '<span class="tag amber">내일 첫 출근</span>';
   if(st.weekendWork===false&&dateOfDay(S).isWeekend)return '<span class="tag">주말 휴무</span>';
-  if(!st.shifts.open&&!st.shifts.mid&&!st.shifts.close)return '<span class="tag">휴무</span>';
+  if(!schedIntervalsForDay(S,st,S.day).length)return '<span class="tag">휴무</span>';
+  var att=attendanceOf(st);
+  if(att&&att.status==="absent")return '<span class="tag bad">무단 결근</span>';
   if(isWorking(S,st))return '<span class="tag good">근무 중</span>';
-  var sid=currentShiftId(S);
-  if(sid&&st.shifts[sid]&&st.attendance[sid]){
-    if(st.attendance[sid].status==="absent")return '<span class="tag bad">무단 결근</span>';
-    if(st.attendance[sid].status==="late")return '<span class="tag amber">지각 예정</span>';
-  }
+  if(att&&att.status==="late")return '<span class="tag amber">지각 예정</span>';
   return '<span class="tag">대기</span>';
+}
+function schedSummary(ivs){
+  if(!ivs||!ivs.length)return "휴무";
+  return ivs.map(function(iv){return fmtClock(iv.start)+"~"+fmtClock(iv.end);}).join(", ")
+    +" ("+(intervalsMinutes(ivs)/60).toFixed(1).replace(/\.0$/,"")+"시간)";
+}
+function presetNameOf(ivs){
+  var names=["open","mid","close","full","off"];
+  var cur=JSON.stringify(normIntervals(ivs||[]));
+  for(var i=0;i<names.length;i++)
+    if(JSON.stringify(presetIntervals(names[i],S.pendingOpen,S.pendingClose))===cur)
+      return names[i];
+  return "";
+}
+/* 구간 편집 UI: 프리셋 + 30분 스테퍼 (버튼 방식이라 재렌더링에 선택이 풀리지 않는다) */
+function intervalEditorHtml(scope,id,ivs,label){
+  var presets=[["open","오픈조"],["mid","미들조"],["close","마감조"],["full","풀타임"],["off","휴무"]];
+  var cur=presetNameOf(ivs);
+  var html='<div class="schedrow"><span class="slab">'+label+'</span>'+
+    presets.map(function(pr){
+      return '<button class="presetbtn'+(cur===pr[0]?" on":"")+'" onclick="act(\'schedPreset\',\''+
+        scope+":"+id+'\',\''+pr[0]+'\')">'+pr[1]+'</button>';
+    }).join("")+'</div>';
+  if(!ivs.length)
+    html+='<div class="schedrow"><span class="slab"></span><span class="small sub">휴무입니다. 프리셋을 누르면 근무가 잡혀요.</span></div>';
+  ivs.forEach(function(iv,i){
+    html+='<div class="schedrow"><span class="slab">'+(ivs.length>1?("구간 "+(i+1)):"근무")+'</span>'+
+      '<button class="stepbtn" aria-label="출근 30분 앞당기기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':start:-30\')">−</button>'+
+      '<span class="schedtime">'+fmtClock(iv.start)+' ~ '+fmtClock(iv.end)+'</span>'+
+      '<button class="stepbtn" aria-label="출근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':start:30\')">+</button>'+
+      '<span class="small sub">퇴근</span>'+
+      '<button class="stepbtn" aria-label="퇴근 30분 앞당기기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:-30\')">−</button>'+
+      '<button class="stepbtn" aria-label="퇴근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:30\')">+</button>'+
+      (ivs.length>1?'<button class="presetbtn" onclick="act(\'schedDel\',\''+scope+":"+id+'\',\''+i+'\')">구간 삭제</button>':"")+
+      '</div>';
+  });
+  if(ivs.length&&ivs.length<3)
+    html+='<div class="schedrow"><span class="slab"></span>'+
+      '<button class="presetbtn" onclick="act(\'schedAdd\',\''+scope+":"+id+'\')">+ 구간 추가 (휴게 나눠 근무)</button>'+
+      '<span class="tiny mut">하루 최대 12시간, 30분 단위</span></div>';
+  return html;
 }
 function renderStaff(){
   var wknd=dateOfDay(S).isWeekend;
@@ -3509,24 +3670,23 @@ function renderStaff(){
    '<div class="kv"><span class="k">예상 인건비 (오늘 · '+dateOfDay(S).dowName+'요일'+(dateOfDay(S).isLaborDay?', 근로자의 날 유급분 포함':'')+')</span><span class="v">'+won(totalDay)+'</span></div>'+
    '<div class="kv"><span class="k">예상 인건비 (주, 가산수당+주휴수당 반영)</span><span class="v">'+won(totalWeek)+'</span></div>'+
    '<p class="tiny mut" style="margin:6px 0 0">상시근로자 수는 알바·단시간도 1인으로 세고, 최근 7일 일별 실제 근무 인원의 평균이 5.0명 이상이면 연장(주 40시간 초과)·야간(22~06시)·휴일근로(공휴일·근로자의 날·주휴일 일요일)에 각 50% 가산이 붙어요. 주말 근무 자체는 가산이 없습니다. 주 15시간 이상 개근하면 주휴수당이 붙고, 15시간 미만으로 쪼개면 아끼는 대신 알바 불만이 쌓여요.</p></div>';
-  var cov=shiftCoverage(S);
+  var tl=coverageTimeline(S);
+  var tlMax=Math.max(2,tl.reduce(function(m,c){return Math.max(m,c.count);},0));
   html+='<div class="card"><h3>오늘 시간대별 근무 인원</h3>'+
-   cov.map(function(c){
-     return '<div class="kv"><span class="k">'+c.name+' '+fmtClock(c.start)+'~'+fmtClock(c.end)+'</span>'+
-      '<span class="v '+(c.vacant?"bad":"")+'">알바 '+c.count+'명'+(c.late?" (지각 "+c.late+"명)":"")+
-      (c.owner?" + 사장 상주":"")+(c.vacant?" · 공석":"")+'</span></div>';
+   tl.map(function(c){
+     return '<div class="tlrow'+(c.vacant?" vac":"")+'"><span class="th">'+fmtClock(c.start)+'</span>'+
+      '<span class="tlbar"><i style="width:'+Math.round(c.count/tlMax*100)+'%"></i></span>'+
+      '<span class="tc '+(c.vacant?"bad":"")+'">알바 '+c.staff+'명'+(c.owner?" +사장":"")+
+      (c.vacant?" · 공석":"")+'</span></div>';
    }).join("")+
    (vacancyIntervals(S).length?'<div class="banner bad">공석 구간: '+
      vacancyIntervals(S).map(function(iv){return fmtClock(iv.start)+"~"+fmtClock(iv.end);}).join(", ")+
      ' — 이 시간은 임시 휴업합니다. 고정비는 그대로 나가요.</div>':
      '<p class="tiny mut" style="margin:6px 0 0">오늘은 공석 구간이 없습니다.</p>')+'</div>';
   html+='<div class="card"><h3>사장 상주 근무</h3>'+
-   '<p class="desc">사장이 직접 서는 시간대입니다. 알바 중 가장 빠른 처리 속도를 내지만 인건비 대신 체력이 닳고, 체력이 낮아지면 속도가 떨어져요. 전 시간대를 혼자 서는 건 체력 때문에 유지하기 어렵습니다. 현재 체력 '+Math.round(S.ownerStamina)+'</p>'+
-   '<div class="shiftrow">'+SHIFTS.map(function(sh){
-     var on=S.ownerShifts&&S.ownerShifts[sh.id];
-     return '<button class="toggle'+(on?" on":"")+'" onclick="act(\'ownerShift\',\''+sh.id+'\')">'+
-       '<span class="dot">'+(on?"✓":"")+'</span>사장 '+sh.name+' 상주</button>';
-   }).join("")+'</div></div>';
+   '<p class="desc">사장이 직접 서는 시간입니다. 알바 중 가장 빠른 처리 속도를 내지만 인건비 대신 체력이 닳고, 체력이 낮아지면 속도가 떨어져요. 전 시간대를 혼자 서는 건 체력 때문에 유지하기 어렵습니다. 현재 체력 '+Math.round(S.ownerStamina)+'</p>'+
+   '<div class="schedbox">'+intervalEditorHtml("owner","owner",ensureOwnerSched(S),"상주")+
+   '<div class="schedrow"><span class="slab"></span><span class="small sub">현재: '+schedSummary(ensureOwnerSched(S))+'</span></div></div></div>';
   if(!S.staff.length)
     html+='<div class="card empty">함께 일할 알바가 없습니다.<br>면접 탭에서 새 알바를 채용해 보세요.</div>';
   html+=S.staff.map(function(st){
@@ -3535,11 +3695,20 @@ function renderStaff(){
     var expHours=expectedWeeklyHours(S,st);
     var weeklyPay=st.weekAbsent?0:weeklyHolidayPayForHours(expHours,st.wage);
     var holToday=dateOfDay(S).isHoliday;
-    var toggles=SHIFTS.map(function(sh){
-      var on=st.shifts[sh.id];
-      return '<button class="toggle'+(on?" on":"")+'" onclick="act(\'shift\',\''+st.id+'\',\''+sh.id+'\')">'+
-        '<span class="dot">'+(on?"✓":"")+'</span>'+sh.name+' '+shiftHours(sh.id,S.pendingOpen,S.pendingClose)+'h</button>';
-    }).join("");
+    ensureSched(S,st);
+    var schedHtml='<div class="schedbox">'+
+      intervalEditorHtml("wd",st.id,st.sched,"평일")+
+      (Array.isArray(st.schedWk)
+        ? intervalEditorHtml("wk",st.id,st.schedWk,"주말")+
+          '<div class="schedrow"><span class="slab"></span>'+
+          '<button class="presetbtn" onclick="act(\'schedWkSame\',\''+st.id+'\')">주말을 평일과 동일하게</button></div>'
+        : '<div class="schedrow"><span class="slab">주말</span>'+
+          '<span class="small sub">평일과 동일 ('+schedSummary(st.sched)+')</span>'+
+          '<button class="presetbtn" onclick="act(\'schedWkSplit\',\''+st.id+'\')">주말 따로 설정</button></div>')+
+      '<div class="schedrow"><span class="slab">오늘</span><span class="small sub">'+
+        schedSummary(schedIntervalsForDay(S,st,S.day))+
+        (S.examLeave&&S.examLeave.staffId===st.id&&S.day<=S.examLeave.untilDay?" · 시험기간 3시간 축소 중":"")+
+        '</span></div></div>';
     return '<div class="person"><div class="head">'+avatarHtml(st)+
      '<div class="grow"><div class="pname">'+esc(st.name)+' <span class="small mut">'+st.age+'</span></div>'+
      '<div class="ptags"><span class="tag amber">'+EXP_TIERS[st.exp].name+'</span>'+tagHtml(st)+staffStatusTag(st)+
@@ -3555,7 +3724,8 @@ function renderStaff(){
      '<span>스트레스</span><div class="gauge g-stress"><i style="width:'+st.stress+'%"></i></div><span class="bv '+(st.stress>=75?"bad":st.stress>=55?"warn":"")+'">'+stressLabel(st.stress)+'</span>'+
      '<span>피로</span><div class="gauge g-fatigue"><i style="width:'+st.fatigue+'%"></i></div><span class="bv">'+Math.round(st.fatigue)+'</span>'+
      '<span>충성도</span><div class="gauge g-loyal"><i style="width:'+st.loyalty+'%"></i></div><span class="bv">'+Math.round(st.loyalty)+'</span></div>'+
-     '<div class="shiftrow">'+toggles+
+     schedHtml+
+     '<div class="shiftrow">'+
      '<button class="toggle'+(st.weekendWork!==false?" on":"")+'" onclick="act(\'weekendWork\',\''+st.id+'\')">'+
      '<span class="dot">'+(st.weekendWork!==false?"✓":"")+'</span>주말 근무</button></div>'+
      '<div class="kv" style="margin-top:8px"><span class="k">예상 일급(오늘) / 주급(수당·주휴 포함)</span><span class="v">'+won(dayWage)+' / '+won(weekWage)+'</span></div>'+
@@ -4204,12 +4374,74 @@ function act(name,a,b){
       toast("60분간 직접 도와줍니다.");
     }
   }
-  if(name==="ownerShift"){
-    if(!S.ownerShifts)S.ownerShifts={open:false,mid:false,close:true};
-    S.ownerShifts[a]=!S.ownerShifts[a];
-    var shName=(SHIFTS.filter(function(x){return x.id===a;})[0]||{}).name||a;
-    pushLog(S,null,"사장 "+shName+" 상주를 "+(S.ownerShifts[a]?"켰습니다. 가장 빠른 속도로 직접 응대해요.":"껐습니다. 그 시간대는 알바가 있어야 해요."),"imp");
-    toast("사장 "+shName+" 상주 "+(S.ownerShifts[a]?"켜짐":"꺼짐"));
+  if(name==="schedPreset"||name==="schedStep"||name==="schedAdd"||name==="schedDel"){
+    var parts=String(a).split(":"), scope=parts[0], tid=parts.slice(1).join(":");
+    var target=null, getIvs=null, setIvs=null, who="";
+    if(scope==="owner"){
+      getIvs=function(){return ensureOwnerSched(S);};
+      setIvs=function(ivs){S.ownerSched=normIntervals(ivs);ensureOwnerSched(S);};
+      who="사장 상주";
+    }else{
+      target=S.staff.filter(function(x){return x.id===tid;})[0];
+      if(!target)return;
+      ensureSched(S,target);
+      if(scope==="wk"&&!Array.isArray(target.schedWk))
+        target.schedWk=JSON.parse(JSON.stringify(target.sched));
+      getIvs=function(){return scope==="wk"?target.schedWk:target.sched;};
+      setIvs=function(ivs){
+        if(scope==="wk")target.schedWk=normIntervals(ivs);
+        else target.sched=normIntervals(ivs);
+        syncShiftsFromSched(target,S.openHour,S.closeHour);
+      };
+      who=target.name+" 님 "+(scope==="wk"?"주말":"평일")+" 근무";
+    }
+    var ivs=JSON.parse(JSON.stringify(getIvs()||[]));
+    if(name==="schedPreset"){
+      ivs=presetIntervals(b,S.pendingOpen,S.pendingClose);
+    }else if(name==="schedStep"){
+      var sp=String(b).split(":"), idx=+sp[0], field=sp[1], delta=+sp[2];
+      if(!ivs[idx])return;
+      ivs[idx][field]=clamp(ivs[idx][field]+delta,S.pendingOpen*60,S.pendingClose*60);
+      if(field==="start")ivs[idx].start=Math.min(ivs[idx].start,ivs[idx].end-SCHED_MIN_MIN);
+      else ivs[idx].end=Math.max(ivs[idx].end,ivs[idx].start+SCHED_MIN_MIN);
+      var merged=normIntervals(ivs);
+      if(intervalsMinutes(merged)>=SCHED_MAX_MIN&&delta>0&&
+         intervalsMinutes(merged)===intervalsMinutes(getIvs()))
+        toast("하루 최대 12시간까지만 근무할 수 있어요.");
+      ivs=merged;
+    }else if(name==="schedAdd"){
+      if(ivs.length>=3){toast("구간은 최대 3개까지예요.");return;}
+      var lastEnd=ivs.length?ivs[ivs.length-1].end:S.pendingOpen*60;
+      if(lastEnd+90<=S.pendingClose*60){
+        ivs.push({start:lastEnd+60,end:Math.min(lastEnd+180,S.pendingClose*60)});
+      }else if(ivs.length&&ivs[0].start-90>=S.pendingOpen*60){
+        ivs.push({start:Math.max(S.pendingOpen*60,ivs[0].start-180),end:ivs[0].start-60});
+      }else{toast("구간을 추가할 빈 시간이 없어요.");return;}
+      ivs=normIntervals(ivs);
+    }else if(name==="schedDel"){
+      ivs.splice(+b,1);
+      ivs=normIntervals(ivs);
+    }
+    setIvs(ivs);
+    var nowIvs=getIvs();
+    toast(who+": "+schedSummary(nowIvs));
+    if(target&&!nowIvs.length&&scope!=="wk")
+      toast(target.name+" 님은 휴무입니다. 피로와 스트레스가 회복돼요.");
+    if(target&&nowIvs.length&&!attendanceOf(target)&&
+       schedIntervalsForDay(S,target,S.day).length)
+      target.attendance=attendanceRoll(target.diligence,Math.random,
+        {person:target,hours:intervalsMinutes(schedIntervalsForDay(S,target,S.day))/60});
+  }
+  if(name==="schedWkSplit"){
+    var wst2=S.staff.filter(function(x){return x.id===a;})[0];if(!wst2)return;
+    ensureSched(S,wst2);
+    wst2.schedWk=JSON.parse(JSON.stringify(wst2.sched));
+    toast(wst2.name+" 님 주말 근무를 따로 설정할 수 있어요.");
+  }
+  if(name==="schedWkSame"){
+    var wst3=S.staff.filter(function(x){return x.id===a;})[0];if(!wst3)return;
+    wst3.schedWk=null;
+    toast(wst3.name+" 님 주말 근무를 평일과 동일하게 맞췄어요.");
   }
   if(name==="rush"){
     if(now<S.rushUntil){toast("이미 러시 부스트가 적용 중이에요.");return;}
@@ -4218,13 +4450,6 @@ function act(name,a,b){
       pushLog(S,null,"러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다.","good");
       toast("30분간 러시 부스트가 적용됩니다.");});
     return;
-  }
-  if(name==="shift"){
-    var st=S.staff.filter(function(s){return s.id===a;})[0];if(!st)return;
-    st.shifts[b]=!st.shifts[b];
-    if(st.shifts[b]&&!st.attendance[b])st.attendance[b]=attendanceRoll(st.diligence,Math.random,{person:st,hours:scheduledHours(st,S.openHour,S.closeHour)});
-    if(!st.shifts.open&&!st.shifts.mid&&!st.shifts.close)
-      toast(st.name+" 님은 오늘 휴무입니다. 피로와 스트레스가 회복돼요.");
   }
   if(name==="weekendWork"){
     var wst=S.staff.filter(function(s){return s.id===a;})[0];if(!wst)return;
@@ -4534,12 +4759,10 @@ function vacancyWarnModal(ev){
    choiceBtns(["알바 스케줄 조정하러 가기","사장 상주 켜기","사장 도와주기 투입","키오스크에 맡기기"],0),
    [function(){uiTab="staff";renderAll();},
     function(){
-      if(!S.ownerShifts)S.ownerShifts={open:false,mid:false,close:true};
-      SHIFTS.forEach(function(sh){
-        var w=shiftWindow(sh.id,S.openHour,S.closeHour);
-        if(ev.start<w[1]&&ev.end>w[0])S.ownerShifts[sh.id]=true;
-      });
-      pushLog(S,null,"공석 시간대에 사장 상주를 켰습니다.","imp");
+      var ivs=ensureOwnerSched(S).slice();
+      ivs.push({start:ev.start,end:ev.end});
+      S.ownerSched=normIntervals(ivs);ensureOwnerSched(S);
+      pushLog(S,null,"공석 시간대("+fmtClock(ev.start)+"~"+fmtClock(ev.end)+")에 사장 상주를 켰습니다.","imp");
       saveNow();renderAll();
     },
     function(){act("help");},
@@ -4586,7 +4809,9 @@ function init(){
   var saved=loadGame();
   if(saved&&saved.v===1){
     var hadInv=!!saved.inv;
-    S=ensureFixedOps(ensureReviewPromo(migrateInventory(migrateStaffChars(mergeSave(newGame(),saved)),hadInv)));
+    var mergedSave=mergeSave(newGame(),saved);
+    if(!Array.isArray(saved.ownerSched)&&saved.ownerShifts)mergedSave.ownerSched=null; /* 구세이브 사장 상주 변환 */
+    S=ensureFixedOps(ensureReviewPromo(migrateInventory(migrateStaffChars(mergedSave),hadInv)));
     var elapsed=(Date.now()-(saved.lastSeen||Date.now()))/1000;
     if(!S.pendingOffline||S.pendingOffline.claimed){
       var est=offlineEstimate(S,elapsed);
@@ -4647,6 +4872,9 @@ if(typeof module!=="undefined"&&module.exports){
     deliveryWeekendMult:deliveryWeekendMult,
     bandOfHour:bandOfHour,timeBandLabel:timeBandLabel,isWorking:isWorking,
     ownerDutyOn:ownerDutyOn,ownerDutyRate:ownerDutyRate,vacancyIntervals:vacancyIntervals,
+    normIntervals:normIntervals,shiftsToIntervals:shiftsToIntervals,presetIntervals:presetIntervals,
+    ensureSched:ensureSched,ensureOwnerSched:ensureOwnerSched,schedIntervalsForDay:schedIntervalsForDay,
+    intervalsMinutes:intervalsMinutes,attendanceOf:attendanceOf,coverageTimeline:coverageTimeline,
     shiftCoverage:shiftCoverage,vacancyWarnCheck:vacancyWarnCheck,delegateStaff:delegateStaff,
     HELP_DURATION_MIN:HELP_DURATION_MIN,HELP_COOLDOWN_MIN:HELP_COOLDOWN_MIN,
     HELP_STAMINA_COST:HELP_STAMINA_COST,OWNER_DUTY_RATE:OWNER_DUTY_RATE,
