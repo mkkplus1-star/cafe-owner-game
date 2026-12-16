@@ -17,6 +17,7 @@
 | `manifest.webmanifest` · `sw.js` · `privacy.html` · `icons/` | PWA · 스토어 등록 자산 |
 | `make_icons.py` | 아이콘 재생성 (PIL, 코드로 그림) |
 | `check_live.py` | 라이브 URL 브라우저 검증(첫 방문·플레이·저장·광고 자리·GA4·콘솔 에러) |
+| `check_links.py` | 루트 허브·기존 웹도구 7곳의 《카페 사장 키우기》 카드/푸터 링크 라이브 검증 |
 | `evidence/` | 라이브 검증 스크린샷 · 결과 JSON |
 | `onestore/` | 원스토어 Web 상품 실행 페이지 빌드 (`build.py` 산출물 · `one-bridge.js` · `check_build.py`) |
 | `onestore-assets/` | 원스토어 판매 자산(대표 아이콘) |
@@ -45,6 +46,7 @@
 python3 build_web.py           # src/game-raw.html → index.html
 python3 make_icons.py          # icons/ · onestore-assets/ 아이콘
 python3 check_live.py          # 라이브 URL 검증 + evidence/ 스크린샷
+python3 check_links.py         # 허브·웹도구 7곳 연계 링크 라이브 검증
 cd onestore && python3 build.py   # index.html(웹판) → onestore/index.html
 python3 onestore/check_build.py   # 원스토어 빌드 라이브 검증
 ```
