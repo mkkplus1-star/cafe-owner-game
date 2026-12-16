@@ -146,7 +146,7 @@ def overlap_ok(lay, label, rows_out):
     return ok
 
 
-def run_view(p, label, url, width, height, shot, extra_shot=None):
+def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=False):
     print("\n==== %s (%dx%d) %s" % (label, width, height, url))
     b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--disable-gpu"])
     ctx = b.new_context(viewport={"width": width, "height": height}, device_scale_factor=2, locale="ko-KR",
@@ -278,6 +278,22 @@ def run_view(p, label, url, width, height, shot, extra_shot=None):
 
     if extra_shot:
         pg.screenshot(path=str(EVID / extra_shot))
+
+    # ---- ⑤ 일시정지 상태에서 새로고침(재방문·오프라인 복귀) — 멈춤 상태를 저장하지 않는다 ----
+    if reload_check:
+        pg.evaluate("() => { window.paused = true; }")
+        pg.evaluate("saveNow()")
+        pg.wait_for_timeout(200)
+        pg.reload(wait_until="load")
+        pg.wait_for_timeout(2000)
+        rl = pg.evaluate("""() => ({ paused: !!window.paused, clockMin: S ? S.clockMin : null,
+            label: (document.getElementById('pauseBtn') || {}).innerText || '',
+            modal: (document.getElementById('modalWrap').classList.contains('on') ? (document.getElementById('modalBox').innerText || '').slice(0, 40) : '') })""")
+        rec(f"[{label}] ⑤ 새로고침해도 일시정지 상태는 저장되지 않음(재개로 시작)", rl["paused"] is False and "일시정지" in rl["label"], rl)
+        pg.wait_for_timeout(2000)
+        rl2 = pg.evaluate("() => ({ paused: !!window.paused, clockMin: S ? S.clockMin : null })")
+        rec(f"[{label}] ⑤ 재방문 후 시간 정상 진행 · 콘솔 에러 0", (rl2["clockMin"] or 0) > (rl["clockMin"] or 0) and len(errs) == 0,
+            {"from": rl["clockMin"], "to": rl2["clockMin"], "errs": errs[:2]})
         # 일시정지 화면을 한 장 더 (모바일 증빙: 멈춘 상태)
     rec(f"[{label}] 콘솔 에러 0", len(errs) == 0, errs[:3])
     rec(f"[{label}] 페이지 예외 0", len(perrs) == 0, perrs[:3])
@@ -308,7 +324,7 @@ def run_pause_shot(p, label, url, shot):
 
 
 with sync_playwright() as p:
-    web_m = run_view(p, "웹 · 모바일 390×844", WEB_URL, 390, 844, "pause-mobile-390x844.png")
+    web_m = run_view(p, "웹 · 모바일 390×844", WEB_URL, 390, 844, "pause-mobile-390x844.png", reload_check=True)
     web_d = run_view(p, "웹 · 데스크톱 1920×1080", WEB_URL, 1920, 1080, None, extra_shot="pause-desktop-1920x1080.png")
     one_m = run_view(p, "원스토어 · 모바일 390×844", ONE_URL, 390, 844, "pause-onestore-390x844.png")
 
