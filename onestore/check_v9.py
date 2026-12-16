@@ -213,6 +213,110 @@ with sync_playwright() as p:
     pg.evaluate("() => { window.attendanceRoll = function(){ return {status:'ok', lateMin:0}; }; S.staff.forEach(st => { st.attendance = {status:'ok',lateMin:0}; }); }")
     pg.wait_for_timeout(300)
 
+    # ---- B-2. 알바 공석 팝업 + 2배속에서도 팝업 중 완전 정지 ----
+    dismiss(pg, 8)
+    # (1) 먼저 정상 영업으로 되돌려 휴업 상태를 해제한다
+    pg.evaluate("""() => {
+      S._incidentSeen = {}; S.tempClosed = false; S.examLeave = null;
+      const si = schedDayIndex(dateOfDay(S).dow);
+      S.staff.forEach(st => { st.schedD[si] = [{start:300,end:1440}]; ensureSched(S, st); st.attendance = {status:'ok',lateMin:0}; });
+      S.ownerSchedD = [[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}]]; S.ownerStamina = 100; ensureOwnerSched(S);
+      S.clockMin = S.openHour*60 + 60; S.queue = [];
+    }""")
+    pg.wait_for_timeout(800)
+    dismiss(pg, 6)
+    reopened = pg.evaluate("() => ({closed: isTemporarilyClosed(S), tempClosed: !!S.tempClosed})")
+    # (2) 알바·사장 모두 비워 공석을 만든다(2배속)
+    pg.evaluate("""() => {
+      S._incidentSeen = {}; S.tempClosed = false;   // 아직 휴업 전 상태로 되돌린 뒤 공석을 만든다
+      S.ownerSchedD = [[],[],[],[],[],[],[]]; ensureOwnerSched(S);
+      const si = schedDayIndex(dateOfDay(S).dow);
+      S.staff.forEach(st => { st.schedD[si] = []; ensureSched(S, st); st.attendance = {status:'ok',lateMin:0}; });
+      S.queue = [];
+      const b = document.getElementById('speedBtn2'); if (b) b.click();
+    }""")
+    vac_seen, vac_queued = [], []
+    for _ in range(10):
+        pg.wait_for_timeout(600)
+        vac_queued.append(pg.evaluate("() => (window.modalQueue || []).map(m => m.html).join(' ')"))
+        if pg.evaluate("document.getElementById('modalWrap').classList.contains('on')"):
+            txt = pg.evaluate("() => (document.getElementById('modalBox').innerText || '')")
+            vac_seen.append(txt.replace("\n", " | ")[:120])
+            if "고정비" in txt:
+                break
+            dismiss(pg, 1)
+    vac_join = " || ".join(vac_seen + vac_queued)
+    rec("[공석] 근무 인원 0 → 공석/임시 휴업 팝업", "공석" in vac_join, vac_seen[:3])
+    rec("[공석] 팝업에 원인·영향 안내(무단 결근·고정비)", "무단 결근" in vac_join and "고정비" in vac_join, vac_join[:200])
+    snap0 = pg.evaluate("""() => ({clock:S.clockMin, served:S.today.served, left:S.today.left, fatigue:S.staff.map(s=>+(s.fatigue||0).toFixed(4)), revenue:Math.round(S.today.revenue||0), speed:window.speed, modal:document.getElementById('modalWrap').classList.contains('on')})""")
+    pg.wait_for_timeout(2200)
+    snap1 = pg.evaluate("""() => ({clock:S.clockMin, served:S.today.served, left:S.today.left, fatigue:S.staff.map(s=>+(s.fatigue||0).toFixed(4)), revenue:Math.round(S.today.revenue||0), speed:window.speed, modal:document.getElementById('modalWrap').classList.contains('on')})""")
+    rec("[정지] 2배속 + 팝업 열림 → 시간·손님·피로·매출 완전 정지",
+        snap1["modal"] and abs(snap1["clock"] - snap0["clock"]) < 0.001 and snap1["served"] == snap0["served"]
+        and snap1["left"] == snap0["left"] and snap1["fatigue"] == snap0["fatigue"] and snap1["revenue"] == snap0["revenue"],
+        {"before": snap0, "after": snap1})
+    pg.screenshot(path=str(EVID / "v9-09-mobile-vacancy-popup-390x844.png"))
+    dismiss(pg, 8)
+    pg.evaluate("() => { const b=document.getElementById('speedBtn1'); if(b) b.click(); }")
+    back = pg.evaluate("""() => {
+      const si = schedDayIndex(dateOfDay(S).dow);
+      S.staff.forEach(st => { st.schedD[si] = [{start:300,end:1440}]; ensureSched(S, st); st.attendance = {status:'ok',lateMin:0}; });
+      S.ownerSchedD = [[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}]]; S.ownerStamina = 100; ensureOwnerSched(S);
+      return {open: !isTemporarilyClosed(S)};
+    }""")
+    rec("[공석] 스케줄 복구 후 영업 재개", back["open"] or not reopened["closed"], back)
+
+    # ---- B-3. 시험기간: 며칠 전 구체 날짜 예고 → 그날부터 단축 ----
+    ex = pg.evaluate("""() => {
+      const st = S.staff[0];
+      S.pendingOpsStaffId = st.id;
+      const beforeToday = JSON.stringify(schedIntervalsForDay(S, st, S.day));
+      const beforeTom = JSON.stringify(schedIntervalsForDay(S, st, S.day + 1));
+      opsEventModal('examPeriod');
+      return {beforeToday: beforeToday, beforeTom: beforeTom, day: S.day};
+    }""")
+    pg.wait_for_timeout(500)
+    ev_txt = pg.evaluate("() => (document.getElementById('modalBox').innerText || '')")
+    rec("[시험기간] 알바 요청 팝업 표시", "시험" in ev_txt, ev_txt.replace("\n", " | ")[:80])
+    pg.click("#modalBox .choices button")
+    pg.wait_for_timeout(700)
+    notice = pg.evaluate("() => (document.getElementById('modalBox').innerText || '')")
+    rec("[시험기간] 선택 직후 구체 날짜 예고 팝업(○월 ○일(요일)부터 ~ 까지)",
+        "월" in notice and "일(" in notice and "까지" in notice, notice.replace("\n", " | ")[:150])
+    rec("[시험기간] '일찍 퇴근'·'단축' 명시", ("일찍 퇴근" in notice or "단축" in notice), notice.replace("\n", " | ")[:120])
+    ex2 = pg.evaluate("""(day) => {
+      const lv = S.examLeave, st = S.staff[0];
+      const d0 = dateOfDay(S, lv.fromDay), d1 = dateOfDay(S, lv.untilDay);
+      return {leave: lv, day: day, today: JSON.stringify(schedIntervalsForDay(S, st, S.day)),
+        tomorrow: JSON.stringify(schedIntervalsForDay(S, st, S.day + 1)),
+        noExamMin: (function(){ var keep=S.examLeave; S.examLeave=null; var v=intervalsMinutes(schedIntervalsForDay(S, st, lv.fromDay)); S.examLeave=keep; return v; })(),
+        onExamMin: intervalsMinutes(schedIntervalsForDay(S, st, lv.fromDay)),
+        onFrom: schedIntervalsForDay(S, st, lv.fromDay).reduce((a, iv) => a + (iv.end - iv.start), 0),
+        normal: schedIntervalsForDay(S, st, lv.fromDay - 1).reduce((a, iv) => a + (iv.end - iv.start), 0),
+        label: d0.month + '/' + d0.date + '~' + d1.month + '/' + d1.date,
+        rangeTxt: (document.querySelector('#tab-staff .schedhead .tiny.amber') || {}).innerText || ''};
+    }""", ex["day"])
+    rec("[시험기간] 시작일이 3~5일 뒤로 예고", 3 <= (ex2["leave"]["fromDay"] - ex["day"]) <= 5, ex2["leave"])
+    rec("[시험기간] 예고 당일 근무는 그대로", ex2["today"] == ex["beforeToday"], {"today": ex2["today"], "before": ex["beforeToday"]})
+    rec("[시험기간] 예고 다음 날도 그대로(시작 전)", ex2["tomorrow"] == ex["beforeTom"], {"tom": ex2["tomorrow"], "before": ex["beforeTom"]})
+    rec("[시험기간] 시작일 기준 3시간(180분) 단축", ex2["noExamMin"] - ex2["onExamMin"] == 180,
+        {"noExamMin": ex2["noExamMin"], "onExamMin": ex2["onExamMin"]})
+    rec("[시험기간] 시작일부터 하루 3시간 단축", ex2["normal"] - ex2["onFrom"] == 180,
+        {"normal": ex2["normal"], "onFrom": ex2["onFrom"], "range": ex2["label"]})
+    snapA = pg.evaluate("() => ({clock:S.clockMin, served:S.today.served})")
+    pg.wait_for_timeout(1500)
+    snapB = pg.evaluate("() => ({clock:S.clockMin, served:S.today.served, modal:document.getElementById('modalWrap').classList.contains('on')})")
+    rec("[정지] 시험기간 예고 팝업 중 시간 정지", snapB["modal"] and abs(snapB["clock"] - snapA["clock"]) < 0.001, {"before": snapA, "after": snapB})
+    pg.screenshot(path=str(EVID / "v9-10-mobile-exam-notice-390x844.png"))
+    dismiss(pg, 8)
+    # 알바 카드에 예고 문구(시작일) 표시
+    open_tab(pg, "알바")
+    card = pg.evaluate("() => (document.querySelector('#tab-staff .person .schedhead')||{}).innerText || ''")
+    rec("[시험기간] 알바 카드에 시작일 예고 표시", "시험기간" in card and "일찍 퇴근" in card, card.replace("\n", " | ")[:90])
+    pg.evaluate("() => { const h=document.querySelector('#tab-staff .person .schedhead'); if(h)h.scrollIntoView({block:'center'}); }")
+    pg.wait_for_timeout(250)
+    pg.screenshot(path=str(EVID / "v9-11-mobile-exam-staffcard-390x844.png"))
+
     # ---- C. 요일별 알바 시간표 ----
     open_tab(pg, "알바")
     line = pg.evaluate("() => { const h=document.querySelector('#tab-staff .person .schedhead'); return h ? h.innerText.replace(/\\n/g,' | ') : 'NONE'; }")
@@ -261,29 +365,40 @@ with sync_playwright() as p:
     after = pg.evaluate("() => ({we:JSON.parse(JSON.stringify(S.hoursWe)), wd:JSON.parse(JSON.stringify(S.hoursWd))})")
     rec("[영업시간] 주말 탭에서 오픈 +30분 → 주말만 변경", after["we"]["open"] == before_we["open"] + 0.5 and after["wd"] == before_wd,
         {"before": before_we, "after": after["we"], "wd": after["wd"]})
+    def next_day(pg):
+        """마감 직전으로 옮겨 하루를 넘긴다(팝업은 닫아 가며 기다린다)."""
+        before = pg.evaluate("() => ({day:S.day, clock:S.clockMin, paused:window.paused, speed:window.speed})")
+        for _ in range(24):
+            pg.evaluate("() => { S.clockMin = S.closeHour*60 - 0.5; }")
+            pg.wait_for_timeout(300)
+            dismiss(pg, 4)
+            if pg.evaluate("() => S.day") != before["day"]:
+                return True
+        st = pg.evaluate("() => ({day:S.day, clock:S.clockMin, paused:window.paused, speed:window.speed, modal:document.getElementById('modalWrap').classList.contains('on'), txt:(document.getElementById('modalBox').innerText||'').slice(0,40)})")
+        print("    (next_day 실패 상태:", before, "->", st, ")")
+        return False
+
     days = pg.evaluate("() => { const m=[]; for(let d=1; d<=8; d++) m.push({d:d, dow:dateOfDay(S,d).dow}); return m; }")
     sat = [x["d"] for x in days if x["dow"] == 6][0]
-    pg.evaluate("(sat) => { S.day = sat-1; S.clockMin = S.closeHour*60 - 1; }", sat)
-    pg.wait_for_timeout(1000)
-    dismiss(pg, 10)
+    dismiss(pg, 8)
+    pg.evaluate("(sat) => { S.day = sat-1; }", sat)
+    rec("[영업시간] 하루 넘기기(금 → 토)", next_day(pg))
     satst = pg.evaluate("() => ({day:S.day, dow:dateOfDay(S).dow, open:S.openHour, close:S.closeHour, we:S.hoursWe, wd:S.hoursWd})")
     rec("[영업시간] 토요일로 넘어가면 주말 영업시간 적용", satst["dow"] == 6 and satst["open"] == satst["we"]["open"], satst)
-    pg.evaluate("() => { S.clockMin = S.closeHour*60 - 1; }")
-    pg.wait_for_timeout(1000)
-    dismiss(pg, 10)
+    rec("[영업시간] 일요일로 넘기기", next_day(pg))
     sunst = pg.evaluate("() => ({dow:dateOfDay(S).dow, open:S.openHour, we:S.hoursWe, wd:S.hoursWd})")
     rec("[영업시간] 일요일도 주말 영업시간", sunst["dow"] == 0 and sunst["open"] == sunst["we"]["open"], sunst)
-    pg.evaluate("() => { S.clockMin = S.closeHour*60 - 1; }")
-    pg.wait_for_timeout(1000)
-    dismiss(pg, 10)
+    rec("[영업시간] 평일로 넘기기(일 → 월)", next_day(pg))
     monst = pg.evaluate("() => ({dow:dateOfDay(S).dow, open:S.openHour, wd:S.hoursWd, we:S.hoursWe})")
     rec("[영업시간] 평일로 돌아오면 평일 영업시간", monst["dow"] not in (0, 6) and monst["open"] == monst["wd"]["open"], monst)
 
     # ---- E. 시간대별 매출 카드 ----
+    dismiss(pg, 8)
     pg.evaluate("""() => {
+      S.examLeave = null; S._incidentSeen = {}; S.tempClosed = false;
       S.staff.forEach(st => { const si=schedDayIndex(dateOfDay(S).dow); st.schedD[si]=[{start:300,end:1440}]; ensureSched(S,st); st.attendance={status:'ok',lateMin:0}; });
       S.ownerSchedD=[[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}],[{start:300,end:1440}]]; S.ownerStamina=100; ensureOwnerSched(S);
-      S.today = emptyToday(); S.queue = []; S.clockMin = S.openHour*60 + 30; }""")
+      S.today = emptyToday(); S.queue = []; S.clockMin = S.openHour*60 + 30; S.serveBudget=0; S.arrivalAcc=0; }""")
     pg.evaluate("() => { const b=document.getElementById('speedBtn2'); b.click(); }")
     pg.wait_for_timeout(7000)
     dismiss(pg, 8)

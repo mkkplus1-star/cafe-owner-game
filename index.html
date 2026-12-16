@@ -1080,7 +1080,7 @@ function schedIntervalsForDay(S,st,day){
   var ivs=base.map(function(iv){
     return {start:Math.max(iv.start,o),end:Math.min(iv.end,c)};
   }).filter(function(iv){return iv.end>iv.start;});
-  if(S.examLeave&&S.examLeave.staffId===st.id&&day<=S.examLeave.untilDay){
+  if(S.examLeave&&S.examLeave.staffId===st.id&&day>=(S.examLeave.fromDay||0)&&day<=S.examLeave.untilDay){
     var cut=S.examLeave.cutMin||180, total=intervalsMinutes(ivs);
     cut=Math.min(cut,Math.max(0,total-60)); /* 최소 1시간은 남긴다 */
     for(var i=ivs.length-1;i>=0&&cut>0;i--){
@@ -2029,12 +2029,13 @@ function stepGame(S,dtMin,rng,events){
       S.deliveryQueue=[];
     }
     pushLog(S,events,"근무 중인 직원도 사장 상주도 없어 임시 휴업합니다. 고정비는 그대로 나가요.","bad");
-    notifyIncident(S,events,"tempClosed","임시 휴업 — 영업 중단",
+    notifyIncident(S,events,"vacancy","카운터 공석 — 임시 휴업",
       "Day "+S.day+" · "+fmtClock(S.clockMin)+" · 근무 인원 0명",
-      '<p>근무 중인 알바도 사장 상주도 없어 <b>임시 휴업</b>으로 들어갔습니다. 대기하던 손님과 배달 주문은 돌려보냈어요.</p>'+
-      '<p class="small sub">· 닫혀 있는 동안 매출은 0인데 고정비는 그대로 나갑니다.<br>'+
-      '· 오래 닫을수록 영업 신뢰도와 평판이 떨어져 이후 손님도 줄어요.<br>'+
-      '· 사장 상주·도와주기를 켜거나 알바 스케줄을 보강하면 바로 다시 열립니다.</p>');
+      '<p>알바도 사장 상주도 없어 <b>카운터가 비었습니다.</b> 손님과 배달 주문을 받을 수 없어 임시 휴업으로 들어갔어요.</p>'+
+      '<p class="small sub">· 무단 결근·퇴사·스케줄 공백이 원인일 수 있어요. 알바 탭에서 오늘 시간표를 확인하세요.<br>'+
+      '· 닫혀 있는 동안 매출은 0인데 고정비는 그대로 나가고, 오래 닫으면 영업 신뢰도·평판이 떨어집니다.<br>'+
+      '· 사장 상주·도와주기를 켜거나 다른 알바로 메우면 바로 다시 열립니다.</p>',
+      "알바 탭 열기");
   }else if(!closedNow&&S.tempClosed){
     S.tempClosed=false;
     pushLog(S,events,"직원이 출근했거나 사장이 서서 영업을 다시 시작했습니다.","good");
@@ -2734,6 +2735,7 @@ function ensureFixedOps(S){
   if(S.staffBond===undefined)S.staffBond=null;
   if(S.regularBond===undefined)S.regularBond=null;
   if(S.examLeave===undefined)S.examLeave=null;
+  if(S.examLeave&&S.examLeave.fromDay===undefined)S.examLeave.fromDay=0; /* 구 세이브: 이미 적용 중이던 단축 */
   if(S.pendingOpsStaffId===undefined)S.pendingOpsStaffId=null;
   if(S.pendingOpsStaffId2===undefined)S.pendingOpsStaffId2=null;
   return S;
@@ -3175,6 +3177,7 @@ function chooseOpsEvent(S,rng){
 }
 function applyOpsChoice(S,eventId,idx,rng,events,ctx){
   ensureFixedOps(S);rng=rng||Math.random;events=events||[];
+  var notice=null;
   var def=opsEventDef(eventId);if(!def)return null;
   var ch=def.choices[idx];if(!ch)return null;
   var cost=ch.cost||0;
@@ -3362,9 +3365,22 @@ function applyOpsChoice(S,eventId,idx,rng,events,ctx){
     var est=targetStaff();
     if(est){
       if(idx===0){
-        S.examLeave={staffId:est.id,cutMin:180,untilDay:S.day+4};
+        /* 오늘 당장 줄이지 않는다 — 시험 시작 며칠 전에 구체적인 날짜로 미리 예고하고 그날부터 적용 */
+        var exLead=3+Math.floor(rng()*3);            /* 3~5일 전 예고 */
+        var exFrom=S.day+exLead, exUntil=exFrom+3;   /* 나흘간 단축 */
+        S.examLeave={staffId:est.id,cutMin:180,fromDay:exFrom,untilDay:exUntil};
         est.loyalty=clamp(est.loyalty+8,0,100);est.stress=clamp(est.stress-10,0,100);
-        msg=est.name+" 님의 근무를 며칠간 3시간씩 줄여주기로 했습니다. 그 시간 인원은 빠듯해져요.";}
+        var ed0=dateOfDay(S,exFrom), ed1=dateOfDay(S,exUntil);
+        var exRange=ed0.month+"월 "+ed0.date+"일("+ed0.dowName+")부터 "+ed1.month+"월 "+ed1.date+"일("+ed1.dowName+")까지";
+        pushLog(S,events,est.name+" 님이 미리 말했습니다. "+exRange+" 시험기간이라 하루 3시간 일찍 퇴근(단축 근무)합니다.","imp");
+        notice={html:'<h2>시험기간 예고</h2>'+
+          '<div class="msub">'+esc(est.name)+' · 시험 시작 '+exLead+'일 전 예고</div>'+
+          '<div class="mbody"><p><b>'+exRange+'</b> 시험기간이라 하루 <b>3시간 일찍 퇴근</b>(단축 근무)합니다.</p>'+
+          '<p class="small sub">· 오늘부터 시작일 전날까지는 그대로 정상 근무해요. 단축은 <b>'+ed0.month+'월 '+ed0.date+'일</b>부터 적용됩니다.<br>'+
+          '· 그 기간 해당 시간 카운터가 비어 대기열이 길어질 수 있어요.<br>'+
+          '· 사장 상주·도와주기로 메우거나 다른 알바 스케줄을 미리 조정해 두세요.</p></div>'+
+          choiceBtns(["확인했어요"])};
+        msg=est.name+" 님의 근무를 "+exRange+" 3시간씩 줄여주기로 했습니다. 그 기간 인원은 빠듯해져요.";}
       else if(idx===1){est.loyalty=clamp(est.loyalty+4,0,100);
         msg="대타 수당을 약속했습니다. "+est.name+" 님이 시험과 근무를 병행하기로 했어요.";}
       else{est.stress=clamp(est.stress+12,0,100);est.loyalty=clamp(est.loyalty-6,0,100);
@@ -3438,7 +3454,7 @@ function applyOpsChoice(S,eventId,idx,rng,events,ctx){
   }
   if(repD)S.rep=clamp(Math.round((S.rep+repD)*10)/10,5,100);
   pushLog(S,events,def.name+": "+msg,repD>0?"good":repD<0?"bad":"imp");
-  return {msg:msg,cost:cost,repDelta:repD};
+  return {msg:msg,cost:cost,repDelta:repD,notice:notice};
 }
 function maybeOpsEvent(S,rng,events){
   ensureFixedOps(S);
@@ -4067,8 +4083,18 @@ function schedBlockHtml(st){
   var open=schedOpenIds[st.id]===true;
   var sel=clamp(schedDaySel[st.id]||0,0,6);
   var wk=schedWeekHours(st);
+  var ex=(S.examLeave&&S.examLeave.staffId===st.id)?S.examLeave:null;
+  var exTxt="";
+  if(ex){
+    var exd0=dateOfDay(S,(ex.fromDay||S.day)), exd1=dateOfDay(S,ex.untilDay), exHours=((ex.cutMin||180)/60);
+    if(S.day<(ex.fromDay||S.day))
+      exTxt=exd0.month+"/"+exd0.date+"("+exd0.dowName+")부터 시험기간 · 하루 "+exHours+"시간 일찍 퇴근";
+    else if(S.day<=ex.untilDay)
+      exTxt="시험기간 단축 근무 중 · "+exd1.month+"/"+exd1.date+"까지 하루 "+exHours+"시간 일찍 퇴근";
+  }
   var head='<div class="schedhead"><div class="grow"><div class="small">'+schedWeekLine(st)+'</div>'+
-    '<div class="tiny mut">주 '+wk.toFixed(1).replace(/\.0$/,"")+'시간'+(wk>=15?' · 주휴수당 대상':' · 주휴수당 없음')+'</div></div>'+
+    '<div class="tiny mut">주 '+wk.toFixed(1).replace(/\.0$/,"")+'시간'+(wk>=15?' · 주휴수당 대상':' · 주휴수당 없음')+'</div>'+
+    (exTxt?'<div class="tiny amber">'+exTxt+'</div>':"")+'</div>'+
     '<button class="btn sm" onclick="act(\'schedOpen\',\''+st.id+'\')">'+(open?"접기":"시간표 편집")+'</button></div>';
   if(!open)return '<div class="schedbox">'+head+'</div>';
   var h=hoursOfType(S,dayTypeOf((sel+1)%7));
@@ -5216,6 +5242,7 @@ function opsEventModal(eventId){
      return function(){
        var res=applyOpsChoice(S,eventId,i,Math.random,[]);
        if(res)toast(res.msg);
+       if(res&&res.notice)queueModal(res.notice.html,[function(){}]);
        saveNow();
      };
    }));
