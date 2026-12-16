@@ -223,21 +223,29 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
     pg.wait_for_timeout(500)
     sched2 = pg.evaluate("""() => {
       const snap = () => JSON.stringify({ staff: S.staff.map(s => ({ id: s.id, sched: s.sched, schedWk: s.schedWk })), owner: S.ownerSched });
-      const btn = Array.from(document.querySelectorAll('#tab-staff button')).find(b => (b.getAttribute('aria-label') || '') === '출근 30분 늦추기');
+      const all = Array.from(document.querySelectorAll('#tab-staff button')).filter(b => (b.getAttribute('aria-label') || '') === '출근 30분 늦추기');
+      // 알바(평일, scope 'wd') 스케줄 스테퍼를 우선 선택 — 사장 상주(owner) 편집기와 구분
+      const btn = all.find(b => (b.getAttribute('onclick') || '').includes("schedStep") && (b.getAttribute('onclick') || '').includes("'wd:")) || all[0];
       if (!btn) return { ok: false, why: '출근 스테퍼 없음', staffHtml: (document.getElementById('tab-staff').innerText || '').slice(0, 80) };
       const before = snap();
       btn.click();
       const after = snap();
       return { ok: true, before: before, after: after, changed: before !== after,
-               ownerLabel: (btn.closest('.schedrow') ? '스테퍼 클릭' : ''),
+               target: (btn.getAttribute('onclick') || '').slice(0, 60),
                text: (btn.closest('.schedrow') ? (btn.closest('.schedrow').innerText || '').replace(/\\n/g, ' ') : '') };
     }""")
     pg.wait_for_timeout(400)
     after_sched = pg.evaluate(SNAP_JS)
-    rec(f"[{label}] ② 알바 스케줄(출근 +30분) 조작 동작", sched2.get("ok") and sched2.get("changed"),
-        {"before": sched2.get("before"), "after": sched2.get("after"), "why": sched2.get("why"), "row": sched2.get("text")})
+    rec(f"[{label}] ② 알바 스케줄(출근 +30분) 조작 동작", sched2.get("ok") and sched2.get("changed")
+        and '\"sched\":[{\"start\":420' not in (sched2.get("after") or ''),
+        {"before": sched2.get("before"), "after": sched2.get("after"), "why": sched2.get("why"),
+         "target": sched2.get("target"), "row": sched2.get("text")})
     rec(f"[{label}] ② 스케줄 조작 중에도 시간 정지 유지", after_sched["paused"] and abs(after_sched["clockMin"] - paused_at) < 1e-9,
         {"paused": after_sched["paused"], "clockMin": after_sched["clockMin"]})
+    # 스케줄을 건드리면 게임이 '카운터 공석' 안내 모달을 띄운다(정상 동작) — 닫고 계속한다.
+    if after_sched.get("modalOn"):
+        dismiss_modals(pg, 8)
+        print("   (스케줄 변경 → 공석 안내 모달 뜨고 닫음)")
     # 운영 탭으로 복귀
     pg.evaluate("""() => {
       const tab = Array.from(document.querySelectorAll('#tabs button')).find(b => (b.innerText || '').includes('운영'));
@@ -248,6 +256,7 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
     out["sched"] = sched2
 
     # ---- ③ 재개 ----
+    dismiss_modals(pg, 10)          # 스케줄 변경으로 뜬 게임 안내 모달 정리(정상 동작)
     pre_resume = pg.evaluate(SNAP_JS)["clockMin"]
     # 클릭과 같은 순간에 시계를 읽어, 재개 후 흐른 시간이 섞이지 않게 한다.
     st_r = pg.evaluate("""() => {
@@ -262,10 +271,16 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
         {"paused": st_r["paused"], "flag": hud_r["flag"], "label": hud_r["label"]})
     rec(f"[{label}] ③ 재개 직후 시계 = 멈춘 시점 그대로", abs(st_r["clockMin"] - pre_resume) < 1.0,
         {"pausedAt": pre_resume, "resumedAt": st_r["clockMin"]})
-    pg.wait_for_timeout(3000)
-    st_a = pg.evaluate(SNAP_JS)
+    # 진행 확인 — 도중에 뜨는 안내 모달은 닫아 주며 3초 이상 관찰한다.
+    st_a = st_r
+    for _ in range(14):
+        pg.wait_for_timeout(450)
+        dismiss_modals(pg, 3)
+        st_a = pg.evaluate(SNAP_JS)
+        if st_a["clockMin"] - pre_resume >= 10:
+            break
     ahead = st_a["clockMin"] - pre_resume
-    rec(f"[{label}] ③ 3초 뒤 시계 정상 진행 (≥10분)", ahead >= 10, {"from": pre_resume, "to": st_a["clockMin"], "delta": ahead})
+    rec(f"[{label}] ③ 재개 후 시계 정상 진행 (≥10분)", ahead >= 10, {"from": pre_resume, "to": st_a["clockMin"], "delta": ahead})
     rec(f"[{label}] ③ 시뮬레이션 재개 (시계·손님·피로 중 변동)",
         (st_a["clockMin"] > st_r["clockMin"]) and (st_a["served"] >= st_r["served"])
         and (st_a["served"] != st_r["served"] or st_a["fatigue"] != st_r["fatigue"] or st_a["stress"] != st_r["stress"]),

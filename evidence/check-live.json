@@ -44,7 +44,7 @@
     {
       "name": "[모바일 390×844] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일"
     },
     {
       "name": "[모바일 390×844] 탭 7개 · 운영 탭 활성",
@@ -183,7 +183,7 @@
     {
       "name": "[데스크톱 1920×1080] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일"
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:04 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일"
     },
     {
       "name": "[데스크톱 1920×1080] 탭 7개 · 운영 탭 활성",
@@ -220,7 +220,7 @@
       "name": "[데스크톱 1920×1080] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
       "ok": true,
       "detail": {
-        "rushUntil": 460.5,
+        "rushUntil": 462,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
     },
@@ -294,7 +294,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -366,50 +366,16 @@
         ],
         "candidates": [
           {
-            "id": "c1_476551",
-            "charId": "lee-jimin",
-            "name": "이지민",
-            "female": true,
-            "age": "30대 초반",
-            "exp": 2,
-            "speed": 57,
-            "kind": 63,
-            "diligence": 83,
-            "wage": 11180,
-            "pref": "mid",
-            "shifts": {
-              "open": true,
-              "mid": true,
-              "close": false
-            },
-            "sched": [
-              {
-                "start": 420,
-                "end": 1020
-              }
-            ],
-            "tags": [
-              "꼼꼼함",
-              "예민"
-            ],
-            "quote": "주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "kind"
-            ]
-          },
-          {
-            "id": "c2_920568",
-            "charId": "moon-jihoon",
-            "name": "문지훈",
+            "id": "c1_70684",
+            "charId": "park-junho",
+            "name": "박준호",
             "female": false,
             "age": "20대 초반",
             "exp": 1,
-            "speed": 90,
+            "speed": 52,
             "kind": 62,
-            "diligence": 70,
-            "wage": 10910,
+            "diligence": 88,
+            "wage": 10780,
             "pref": "open",
             "shifts": {
               "open": true,
@@ -423,10 +389,10 @@
               }
             ],
             "tags": [
-              "운동부 출신",
-              "에너지"
+              "조용함",
+              "성실"
             ],
-            "quote": "체력 하나는 자신 있습니다. 피크 시간대 맡겨주세요!",
+            "quote": "말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -434,37 +400,67 @@
             ]
           },
           {
-            "id": "c3_528960",
-            "charId": "kim-minjae",
-            "name": "김민재",
-            "female": false,
-            "age": "20대 중반",
-            "exp": 1,
-            "speed": 75,
-            "kind": 58,
-            "diligence": 97,
-            "wage": 10890,
-            "pref": "open",
+            "id": "c2_8535",
+            "charId": "jo-eunbi",
+            "name": "조은비",
+            "female": true,
+            "age": "30대 초반",
+            "exp": 2,
+            "speed": 86,
+            "kind": 65,
+            "diligence": 88,
+            "wage": 11430,
+            "pref": "mid",
             "shifts": {
-              "open": true,
-              "mid": false,
-              "close": true
+              "open": false,
+              "mid": true,
+              "close": false
             },
             "sched": [
               {
-                "start": 420,
-                "end": 720
-              },
-              {
-                "start": 1020,
-                "end": 1320
+                "start": 720,
+                "end": 1020
               }
             ],
             "tags": [
-              "군 전역",
-              "성실"
+              "배달라이더 출신",
+              "빠른 손"
             ],
-            "quote": "전역한 지 얼마 안 됐습니다. 지시하시면 바로바로 움직일게요.",
+            "quote": "배달 라이더 출신이라 포장이랑 동선은 몸이 기억해요. 배달 몰릴 때 맡겨주세요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c3_853297",
+            "charId": "choi-yuna",
+            "name": "최유나",
+            "female": true,
+            "age": "20대 중반",
+            "exp": 2,
+            "speed": 69,
+            "kind": 85,
+            "diligence": 73,
+            "wage": 11480,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            "tags": [
+              "라떼아트 장인",
+              "섬세"
+            ],
+            "quote": "라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -504,7 +500,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "cold",
+        "weather": "sunny",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -585,7 +581,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797416694848,
+        "lastSeen": 1797420827323,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -771,7 +767,7 @@
       "title": "카페 사장 키우기"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 07:04 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -843,50 +839,50 @@
         ],
         "candidates": [
           {
-            "id": "c1_43479",
-            "charId": "kang-minho",
-            "name": "강민호",
+            "id": "c1_68747",
+            "charId": "lim-jaehyun",
+            "name": "임재현",
             "female": false,
-            "age": "50대 후반",
-            "exp": 1,
+            "age": "20대 중반",
+            "exp": 0,
             "speed": 46,
-            "kind": 92,
-            "diligence": 84,
-            "wage": 10810,
-            "pref": "open",
+            "kind": 83,
+            "diligence": 55,
+            "wage": 10460,
+            "pref": "close",
             "shifts": {
-              "open": true,
+              "open": false,
               "mid": false,
-              "close": false
+              "close": true
             },
             "sched": [
               {
-                "start": 420,
-                "end": 720
+                "start": 1020,
+                "end": 1320
               }
             ],
             "tags": [
-              "은퇴 후 소일거리",
-              "푸근함"
+              "음악 전공",
+              "감성"
             ],
-            "quote": "은퇴하고 소일거리 찾다가 왔어요. 젊은 사장님 가게, 단골들 얼굴 외우는 건 자신 있습니다.",
+            "quote": "음악 전공이에요. 매장 플레이리스트, 제가 짜면 분위기가 달라져요.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           },
           {
-            "id": "c2_776172",
+            "id": "c2_702878",
             "charId": "park-junho",
             "name": "박준호",
             "female": false,
             "age": "20대 초반",
             "exp": 1,
-            "speed": 53,
-            "kind": 61,
-            "diligence": 92,
-            "wage": 10790,
+            "speed": 58,
+            "kind": 63,
+            "diligence": 88,
+            "wage": 10810,
             "pref": "open",
             "shifts": {
               "open": true,
@@ -911,16 +907,16 @@
             ]
           },
           {
-            "id": "c3_138862",
-            "charId": "shin-chaewon",
-            "name": "신채원",
+            "id": "c3_490452",
+            "charId": "lee-harin",
+            "name": "이하린",
             "female": true,
             "age": "20대 중반",
             "exp": 1,
-            "speed": 60,
-            "kind": 77,
-            "diligence": 66,
-            "wage": 10780,
+            "speed": 50,
+            "kind": 90,
+            "diligence": 63,
+            "wage": 10830,
             "pref": "mid",
             "shifts": {
               "open": false,
@@ -934,10 +930,10 @@
               }
             ],
             "tags": [
-              "예민",
-              "섬세"
+              "SNS 감성",
+              "친절"
             ],
-            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
+            "quote": "카페 인스타 운영, 제가 맡으면 팔로워 늘릴 수 있어요. 사진 각도 좀 보거든요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -1058,7 +1054,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797416703365,
+        "lastSeen": 1797420835969,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -1217,8 +1213,8 @@
       "overflow": 0
     },
     "rush": {
-      "rushUntil": 460.5,
-      "absMin": 435,
+      "rushUntil": 462,
+      "absMin": 436.5,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
     },
