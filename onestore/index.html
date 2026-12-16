@@ -3714,7 +3714,7 @@ function renderStaff(){
           '<div class="schedrow"><span class="slab"></span>'+
           '<button class="presetbtn" onclick="act(\'schedWkSame\',\''+st.id+'\')">주말을 평일과 동일하게</button></div>'
         : '<div class="schedrow wkrow"><span class="slab">주말</span>'+
-          '<span class="small sub">평일과 동일 ('+schedSummary(st.sched)+')</span>'+
+          '<span class="small sub">평일과 동일 · '+schedSummary(st.sched)+'</span>'+
           '<button class="presetbtn" onclick="act(\'schedWkSplit\',\''+st.id+'\')">주말 따로 설정</button></div>')+
       '<div class="schedrow"><span class="slab">오늘</span><span class="small sub">'+
         schedSummary(schedIntervalsForDay(S,st,S.day))+
