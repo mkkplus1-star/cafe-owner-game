@@ -253,7 +253,8 @@ def run_view(p, label, url, width, height, shot, extra_shot=None):
     st_r = pg.evaluate("""() => {
       document.getElementById('pauseBtn').click();
       return { paused: !!window.paused, clockMin: S.clockMin, served: S.today.served,
-               fatigue: S.staff.map(s => +(s.fatigue || 0).toFixed(4)) };
+               fatigue: S.staff.map(s => +(s.fatigue || 0).toFixed(4)),
+               stress: S.staff.map(s => +(s.stress || 0).toFixed(4)) };
     }""")
     pg.wait_for_timeout(250)
     hud_r = pg.evaluate(HUD_PAUSE_JS)
@@ -265,8 +266,11 @@ def run_view(p, label, url, width, height, shot, extra_shot=None):
     st_a = pg.evaluate(SNAP_JS)
     ahead = st_a["clockMin"] - pre_resume
     rec(f"[{label}] ③ 3초 뒤 시계 정상 진행 (≥10분)", ahead >= 10, {"from": pre_resume, "to": st_a["clockMin"], "delta": ahead})
-    rec(f"[{label}] ③ 손님·피로 변동 재개", st_a["served"] >= st_r["served"] and st_a["fatigue"] != st_r["fatigue"],
-        {"served": [st_r["served"], st_a["served"]], "fatigue": [st_r["fatigue"], st_a["fatigue"]]})
+    rec(f"[{label}] ③ 시뮬레이션 재개 (시계·손님·피로 중 변동)",
+        (st_a["clockMin"] > st_r["clockMin"]) and (st_a["served"] >= st_r["served"])
+        and (st_a["served"] != st_r["served"] or st_a["fatigue"] != st_r["fatigue"] or st_a["stress"] != st_r["stress"]),
+        {"served": [st_r["served"], st_a["served"]], "fatigue": [st_r["fatigue"], st_a["fatigue"]],
+         "stress": [st_r["stress"], st_a["stress"]]})
 
     lay_run = pg.evaluate(LAYOUT_JS)
     out["views"].append({"state": "running", "layout": lay_run})

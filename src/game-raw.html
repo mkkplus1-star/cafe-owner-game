@@ -3367,10 +3367,25 @@ function setPaused(on){
   paused=!!on;
   _lastHudHtml="";
   renderHud();
-  if(uiTab==="home"&&!sliderActive&&!isFormInteracting()){var fb=$("floorBox");if(fb)fb.innerHTML=floorHtml();}
-  if(!paused&&!modalOpen)renderAll();
+  syncPauseBanner();
+  if(!paused&&!modalOpen&&!sliderActive&&!isFormInteracting())renderAll();
   toast(paused?"시간을 멈췄어요. 스케줄·발주·영업시간을 정비한 뒤 ▶ 재개로 이어가세요.":"시간이 다시 흐릅니다.");
 }
+/* 운영 탭 배너는 입력 중인 폼을 덮어쓰지 않도록 요소만 끼워넣고 뺀다(전체 재렌더 없이 즉시 반영). */
+function syncPauseBanner(){
+  var fb=$("floorBox");
+  if(!fb)return;
+  var el=document.getElementById("pauseBanner");
+  if(paused&&!el){
+    el=document.createElement("div");
+    el.id="pauseBanner";el.className="banner pause";
+    el.innerHTML=PAUSE_BANNER_HTML;
+    fb.insertBefore(el,fb.firstChild);
+  }else if(!paused&&el){
+    el.parentNode.removeChild(el);
+  }
+}
+var PAUSE_BANNER_HTML="⏸ 일시정지 중 — 시간이 멈춰 있어요. 알바 스케줄·영업시간·발주·설비를 여유 있게 조정한 뒤 상단 <b>▶ 재개</b>를 누르면 멈춘 시각에서 이어집니다.";
 function togglePause(){setPaused(!paused);}
 function renderTabs(){
   var stressBadge=S.staff.some(function(s){return s.stress>=75;})?'<span class="badge">!</span>':"";
@@ -3448,7 +3463,7 @@ function floorHtml(){
    '<span class="t">'+fmtClock(S.clockMin)+' · '+timeBandLabel(Math.floor(S.clockMin/60),dateOfDay(S).dow)+' · '+timeBandMultText(Math.floor(S.clockMin/60),dateOfDay(S).dow)+'</span>'+
    (rushing?'<span class="tag amber">러시 아워 부스트 중</span>':"")+
    '<span class="grow"></span><span class="small mut">'+weatherOf(S).desc+'</span></div>'+
-   (paused?'<div class="banner pause">⏸ 일시정지 중 — 시간이 멈춰 있어요. 알바 스케줄·영업시간·발주·설비를 여유 있게 조정한 뒤 상단 <b>▶ 재개</b>를 누르면 멈춘 시각에서 이어집니다.</div>':"")+
+   (paused?'<div class="banner pause" id="pauseBanner">'+PAUSE_BANNER_HTML+'</div>':"")+
    (isTemporarilyClosed(S)?'<div class="banner bad">임시 휴업 중 — 근무 중인 직원도 사장 상주도 없어 손님과 배달을 받지 않습니다. 고정비는 그대로 나가고, 오래 닫을수록 영업 신뢰도가 떨어져요.</div>':"")+
    (function(){var ivs=vacancyIntervals(S).filter(function(iv){return iv.end>S.clockMin&&iv.start-S.clockMin<=30;});
      if(!ivs.length)return "";
