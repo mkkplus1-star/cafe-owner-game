@@ -166,11 +166,23 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
 .shiftrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
 .schedbox{margin-top:11px;background:#1c1410;border:1px solid var(--line);border-radius:12px;padding:10px}
 .schedrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
-.schedrow .slab{font-size:12px;font-weight:800;color:var(--sub);min-width:52px}
+.schedrow .slab{font-size:12px;font-weight:800;color:var(--sub);min-width:44px}
+/* 프리셋 5개는 남는 폭을 균등 분배해 390px 화면에서도 한 줄에 고정한다(휴무만 떨어지는 줄바꿈 방지) */
+.schedrow.presetrow{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:4px}
+.schedrow.presetrow .slab{min-width:0;white-space:nowrap}
+.schedrow.presetrow .presetbtn{width:100%;padding:6px 4px;white-space:nowrap}
+/* 스테퍼는 출근/퇴근 한 쌍씩 묶어 중간에서 쪼개지지 않게 한다 */
+.schedgrp{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+.schedgrp .cap{font-size:11.5px;font-weight:800;color:var(--mut);min-width:22px}
+.schedrow.ivhead .delbtn{margin-left:auto}
+.schedrow.wkrow{display:grid;grid-template-columns:auto 1fr auto;gap:6px}
+.schedrow.wkrow .slab{min-width:0;white-space:nowrap}
+.schedbox .sub,.schedbox .mut{word-break:keep-all}
+.addwrap{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .stepbtn{background:var(--panel3);border:1px solid var(--line2);color:var(--cream);border-radius:8px;
   min-width:34px;min-height:34px;font-size:15px;font-weight:800;padding:2px 7px}
 .stepbtn:active{background:#33230f}
-.schedtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px;min-width:96px;text-align:center}
+.schedtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px;min-width:46px;text-align:center;white-space:nowrap}
 .presetbtn{background:#1c1410;border:1px solid var(--line);color:var(--mut);border-radius:999px;
   padding:6px 11px;font-size:12px;font-weight:700;min-height:34px}
 .presetbtn.on{color:var(--cream);border-color:#92400e;background:#33230f}
@@ -3634,7 +3646,7 @@ function presetNameOf(ivs){
 function intervalEditorHtml(scope,id,ivs,label){
   var presets=[["open","오픈조"],["mid","미들조"],["close","마감조"],["full","풀타임"],["off","휴무"]];
   var cur=presetNameOf(ivs);
-  var html='<div class="schedrow"><span class="slab">'+label+'</span>'+
+  var html='<div class="schedrow presetrow"><span class="slab">'+label+'</span>'+
     presets.map(function(pr){
       return '<button class="presetbtn'+(cur===pr[0]?" on":"")+'" onclick="act(\'schedPreset\',\''+
         scope+":"+id+'\',\''+pr[0]+'\')">'+pr[1]+'</button>';
@@ -3642,20 +3654,27 @@ function intervalEditorHtml(scope,id,ivs,label){
   if(!ivs.length)
     html+='<div class="schedrow"><span class="slab"></span><span class="small sub">휴무입니다. 프리셋을 누르면 근무가 잡혀요.</span></div>';
   ivs.forEach(function(iv,i){
-    html+='<div class="schedrow"><span class="slab">'+(ivs.length>1?("구간 "+(i+1)):"근무")+'</span>'+
+    var multi=ivs.length>1;
+    if(multi)
+      html+='<div class="schedrow ivhead"><span class="slab">구간 '+(i+1)+'</span>'+
+        '<span class="tiny mut">'+fmtClock(iv.start)+'~'+fmtClock(iv.end)+' · '+
+          (intervalsMinutes([iv])/60).toFixed(1).replace(/\.0$/,"")+'시간</span>'+
+        '<button class="presetbtn delbtn" aria-label="구간 '+(i+1)+' 삭제" onclick="act(\'schedDel\',\''+scope+":"+id+'\',\''+i+'\')">구간 삭제</button></div>';
+    html+='<div class="schedrow steprow"><span class="slab">'+(multi?"":"근무")+'</span>'+
+      '<span class="schedgrp"><span class="cap">출근</span>'+
       '<button class="stepbtn" aria-label="출근 30분 앞당기기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':start:-30\')">−</button>'+
-      '<span class="schedtime">'+fmtClock(iv.start)+' ~ '+fmtClock(iv.end)+'</span>'+
-      '<button class="stepbtn" aria-label="출근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':start:30\')">+</button>'+
-      '<span class="small sub">퇴근</span>'+
+      '<span class="schedtime">'+fmtClock(iv.start)+'</span>'+
+      '<button class="stepbtn" aria-label="출근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':start:30\')">+</button></span></div>'+
+      '<div class="schedrow steprow"><span class="slab"></span>'+
+      '<span class="schedgrp"><span class="cap">퇴근</span>'+
       '<button class="stepbtn" aria-label="퇴근 30분 앞당기기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:-30\')">−</button>'+
-      '<button class="stepbtn" aria-label="퇴근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:30\')">+</button>'+
-      (ivs.length>1?'<button class="presetbtn" onclick="act(\'schedDel\',\''+scope+":"+id+'\',\''+i+'\')">구간 삭제</button>':"")+
-      '</div>';
+      '<span class="schedtime">'+fmtClock(iv.end)+'</span>'+
+      '<button class="stepbtn" aria-label="퇴근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:30\')">+</button></span></div>';
   });
   if(ivs.length&&ivs.length<3)
-    html+='<div class="schedrow"><span class="slab"></span>'+
+    html+='<div class="schedrow addrow"><span class="slab"></span><div class="addwrap">'+
       '<button class="presetbtn" onclick="act(\'schedAdd\',\''+scope+":"+id+'\')">+ 구간 추가 (휴게 나눠 근무)</button>'+
-      '<span class="tiny mut">하루 최대 12시간, 30분 단위</span></div>';
+      '<span class="tiny mut">하루 최대 12시간, 30분 단위</span></div></div>';
   return html;
 }
 function renderStaff(){
@@ -3702,7 +3721,7 @@ function renderStaff(){
         ? intervalEditorHtml("wk",st.id,st.schedWk,"주말")+
           '<div class="schedrow"><span class="slab"></span>'+
           '<button class="presetbtn" onclick="act(\'schedWkSame\',\''+st.id+'\')">주말을 평일과 동일하게</button></div>'
-        : '<div class="schedrow"><span class="slab">주말</span>'+
+        : '<div class="schedrow wkrow"><span class="slab">주말</span>'+
           '<span class="small sub">평일과 동일 ('+schedSummary(st.sched)+')</span>'+
           '<button class="presetbtn" onclick="act(\'schedWkSplit\',\''+st.id+'\')">주말 따로 설정</button></div>')+
       '<div class="schedrow"><span class="slab">오늘</span><span class="small sub">'+

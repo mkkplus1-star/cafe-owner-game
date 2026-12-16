@@ -79,7 +79,17 @@ def norm_sched(lst):
 
 LAYOUT_JS = r"""() => {
   const out = {winW: window.innerWidth, docOverflow: document.documentElement.scrollWidth - window.innerWidth,
-               boxes: [], overlaps: [], clipped: [], viewportOut: [], textClip: [], wrappedRows: [], smallBtns: []};
+               boxes: [], overlaps: [], clipped: [], viewportOut: [], textClip: [], wrappedRows: [], smallBtns: [],
+               schedBtns: [], presetLines: [], presetCount: [], groupSplit: [], orphanLines: []};
+  const lineCount = (els) => {
+    const lines = [];
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const cy = (r.top + r.bottom) / 2;
+      if (!lines.some(c => Math.abs(c - cy) <= 8)) lines.push(cy);
+    });
+    return lines.length;
+  };
   const boxes = Array.from(document.querySelectorAll('#tab-staff .schedbox'));
   boxes.forEach((box, bi) => {
     const br = box.getBoundingClientRect();
@@ -122,14 +132,50 @@ LAYOUT_JS = r"""() => {
       metas.forEach(m => {
         const cy = (m.r.top + m.r.bottom) / 2;
         let line = lines.find(L => Math.abs(L.cy - cy) <= 8);
-        if (!line) { line = {cy: cy, top: m.r.top, items: []}; lines.push(line); }
+        if (!line) { line = {cy: cy, top: m.r.top, items: [], metas: []}; lines.push(line); }
         line.items.push(m.txt || m.cls);
+        line.metas.push(m);
       });
       if (lines.length > 1) {
         const desc = lines.map(L => L.items.join(' | ')).join('  //  ');
         out.wrappedRows.push({box: bi, row: ri, lineCount: lines.length, lines: lines.map(L => L.items), desc});
         binfo.wrapped.push({row: ri, lineCount: lines.length, desc});
+        // 한 줄에 버튼 하나만 남은 줄(휴무·+ 가 혼자 떨어지는 문제)
+        lines.forEach(L => {
+          if (L.metas.length === 1 && L.metas[0].tag === 'BUTTON')
+            out.orphanLines.push({box: bi, row: ri, txt: L.metas[0].txt, cls: L.metas[0].cls,
+                                  lineCount: lines.length, desc: desc});
+        });
       }
+    });
+    // 프리셋 행: 5개 버튼이 한 줄에 있는지
+    Array.from(box.querySelectorAll('.schedrow.presetrow')).forEach((row, ri) => {
+      const kids = Array.from(row.children).filter(el => el.getBoundingClientRect().width > 0);
+      const btns = Array.from(row.querySelectorAll('button'));
+      out.presetLines.push({box: bi, row: ri, buttons: btns.length, lines: lineCount(kids),
+                            label: (kids[0] && kids[0].innerText || '').trim()});
+      out.presetCount.push(btns.length);
+    });
+    // 출근/퇴근 그룹이 중간에서 쪼개졌는지
+    Array.from(box.querySelectorAll('.schedgrp')).forEach((g, gi) => {
+      const kids = Array.from(g.children).filter(el => el.getBoundingClientRect().width > 0);
+      const n = lineCount(kids);
+      if (n !== 1)
+        out.groupSplit.push({box: bi, grp: gi, lines: n, txt: (g.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 30)});
+    });
+    // 박스 안 모든 버튼(중첩 포함) 터치 영역·박스 이탈
+    box.querySelectorAll('button').forEach(btn => {
+      const r = btn.getBoundingClientRect();
+      const txt = (btn.innerText || '').trim().slice(0, 20);
+      const isStep = btn.classList.contains('stepbtn');
+      const needW = isStep ? 32 : 28, needH = 30;
+      if (r.width + 0.5 < needW || r.height + 0.5 < needH)
+        out.schedBtns.push({box: bi, txt, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, needW, needH});
+      if (r.left < br.left - 1 || r.right > br.right + 1 || r.left < -1)
+        out.viewportOut.push({box: bi, row: -1, txt, cls: String(btn.className || ''), left: Math.round(r.left),
+                              right: Math.round(r.right), boxLeft: Math.round(br.left), boxRight: Math.round(br.right)});
+      if (btn.scrollWidth > btn.clientWidth + 1)
+        out.textClip.push({box: bi, row: -1, txt, cls: String(btn.className || ''), sw: btn.scrollWidth, cw: btn.clientWidth});
     });
     out.boxes.push(binfo);
   });
@@ -145,6 +191,12 @@ def audit_layout(pg, label, shot_prefix=None):
     rec(f"[{label}] 요소 잘림·화면 밖 이탈 0", len(lay["viewportOut"]) == 0, lay["viewportOut"][:3])
     rec(f"[{label}] 텍스트 잘림 0", len(lay["textClip"]) == 0, lay["textClip"][:3])
     rec(f"[{label}] 터치 버튼 최소 크기(≥28×30) 미달 0", len(lay["smallBtns"]) == 0, lay["smallBtns"][:3])
+    rec(f"[{label}] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0", len(lay["schedBtns"]) == 0, lay["schedBtns"][:3])
+    rec(f"[{label}] 프리셋 5버튼 한 줄 유지", len(lay["presetLines"]) >= 6
+        and all(p["buttons"] == 5 and p["lines"] == 1 for p in lay["presetLines"]),
+        [p for p in lay["presetLines"] if p["buttons"] != 5 or p["lines"] != 1][:3] or f'{len(lay["presetLines"])}개 행')
+    rec(f"[{label}] 출근/퇴근 스테퍼 그룹 쪼개짐 0", len(lay["groupSplit"]) == 0, lay["groupSplit"][:3])
+    rec(f"[{label}] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0", len(lay["orphanLines"]) == 0, lay["orphanLines"][:3])
     print(f"    [{label}] 여러 줄로 줄바꿈된 schedrow: {len(lay['wrappedRows'])}건")
     for w in lay["wrappedRows"][:12]:
         print(f"      box{w['box']} row{w['row']} ({w['lineCount']}줄): {w['desc']}")
