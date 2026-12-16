@@ -336,6 +336,13 @@
               "mid": true,
               "close": false
             },
+            "sched": [
+              {
+                "start": 420,
+                "end": 1020
+              }
+            ],
+            "schedWk": null,
             "stress": 3,
             "fatigue": 0,
             "loyalty": 58,
@@ -349,14 +356,8 @@
             "helpedToday": false,
             "warned": 0,
             "attendance": {
-              "open": {
-                "status": "ok",
-                "lateMin": 0
-              },
-              "mid": {
-                "status": "ok",
-                "lateMin": 0
-              }
+              "status": "ok",
+              "lateMin": 0
             },
             "weekendWork": true,
             "weekWorkMin": 0,
@@ -365,83 +366,101 @@
         ],
         "candidates": [
           {
-            "id": "c1_54100",
-            "charId": "seo-jihye",
-            "name": "서지혜",
-            "female": true,
-            "age": "40대 초반",
-            "exp": 2,
-            "speed": 58,
-            "kind": 75,
-            "diligence": 99,
-            "wage": 11400,
-            "pref": "open",
-            "shifts": {
-              "open": true,
-              "mid": false,
-              "close": false
-            },
-            "tags": [
-              "전직 교사",
-              "꼼꼼함"
-            ],
-            "quote": "교사 출신이라 재고랑 장부 정리는 자신 있어요. 아이들 가르치던 버릇이 남아서 잔소리가 좀 많을 수 있어요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "kind"
-            ]
-          },
-          {
-            "id": "c2_912628",
-            "charId": "choi-yuna",
-            "name": "최유나",
+            "id": "c1_704748",
+            "charId": "shin-chaewon",
+            "name": "신채원",
             "female": true,
             "age": "20대 중반",
-            "exp": 2,
-            "speed": 63,
-            "kind": 89,
-            "diligence": 72,
-            "wage": 11470,
+            "exp": 1,
+            "speed": 62,
+            "kind": 77,
+            "diligence": 69,
+            "wage": 10800,
             "pref": "mid",
             "shifts": {
               "open": false,
               "mid": true,
               "close": false
             },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
             "tags": [
-              "라떼아트 장인",
+              "예민",
               "섬세"
             ],
-            "quote": "라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
+            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "kind"
+              "speed"
             ]
           },
           {
-            "id": "c3_454365",
-            "charId": "moon-jihoon",
-            "name": "문지훈",
+            "id": "c2_190391",
+            "charId": "jung-woojin",
+            "name": "정우진",
             "female": false,
-            "age": "20대 초반",
-            "exp": 1,
-            "speed": 84,
-            "kind": 56,
-            "diligence": 68,
-            "wage": 10850,
+            "age": "30대 초반",
+            "exp": 3,
+            "speed": 74,
+            "kind": 93,
+            "diligence": 94,
+            "wage": 12200,
             "pref": "open",
             "shifts": {
               "open": true,
               "mid": false,
-              "close": true
+              "close": false
             },
-            "tags": [
-              "운동부 출신",
-              "에너지"
+            "sched": [
+              {
+                "start": 420,
+                "end": 720
+              }
             ],
-            "quote": "체력 하나는 자신 있습니다. 피크 시간대 맡겨주세요!",
+            "tags": [
+              "전직 호텔리어",
+              "격식 있는 응대"
+            ],
+            "quote": "호텔에서 6년 일했습니다. 손님 한 분 한 분, 격식 있게 모시는 게 몸에 배었어요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
+            ]
+          },
+          {
+            "id": "c3_565252",
+            "charId": "kang-taemin",
+            "name": "강태민",
+            "female": false,
+            "age": "30대 중반",
+            "exp": 3,
+            "speed": 86,
+            "kind": 78,
+            "diligence": 84,
+            "wage": 12160,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            "tags": [
+              "전직 매니저",
+              "책임감"
+            ],
+            "quote": "프랜차이즈 매니저 출신입니다. 피크 운영이랑 신입 교육 맡겨주세요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -467,6 +486,12 @@
           "mid": false,
           "close": true
         },
+        "ownerSched": [
+          {
+            "start": 1020,
+            "end": 1320
+          }
+        ],
         "vacancyWarned": {
           "day": 1,
           "keys": {}
@@ -556,7 +581,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797398945056,
+        "lastSeen": 1797414221589,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -784,6 +809,13 @@
               "mid": true,
               "close": false
             },
+            "sched": [
+              {
+                "start": 420,
+                "end": 1020
+              }
+            ],
+            "schedWk": null,
             "stress": 3,
             "fatigue": 0,
             "loyalty": 58,
@@ -797,14 +829,8 @@
             "helpedToday": false,
             "warned": 0,
             "attendance": {
-              "open": {
-                "status": "ok",
-                "lateMin": 0
-              },
-              "mid": {
-                "status": "ok",
-                "lateMin": 0
-              }
+              "status": "ok",
+              "lateMin": 0
             },
             "weekendWork": true,
             "weekWorkMin": 0,
@@ -813,87 +839,105 @@
         ],
         "candidates": [
           {
-            "id": "c1_593074",
-            "charId": "choi-hyunwoo",
-            "name": "최현우",
-            "female": false,
-            "age": "20대 후반",
+            "id": "c1_930750",
+            "charId": "oh-youngja",
+            "name": "오영자",
+            "female": true,
+            "age": "50대 초반",
             "exp": 3,
-            "speed": 82,
-            "kind": 81,
-            "diligence": 62,
-            "wage": 11970,
-            "pref": "mid",
-            "shifts": {
-              "open": false,
-              "mid": true,
-              "close": false
-            },
-            "tags": [
-              "경력 바리스타",
-              "자신감"
-            ],
-            "quote": "라떼아트 대회 입상 경력 있어요. 조건만 맞으면 오래 일하고 싶습니다.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "kind"
-            ]
-          },
-          {
-            "id": "c2_554158",
-            "charId": "park-junho",
-            "name": "박준호",
-            "female": false,
-            "age": "20대 초반",
-            "exp": 1,
-            "speed": 51,
-            "kind": 57,
-            "diligence": 91,
-            "wage": 10770,
+            "speed": 45,
+            "kind": 95,
+            "diligence": 89,
+            "wage": 11740,
             "pref": "open",
             "shifts": {
               "open": true,
               "mid": false,
               "close": false
             },
-            "tags": [
-              "조용함",
-              "성실"
+            "sched": [
+              {
+                "start": 420,
+                "end": 720
+              }
             ],
-            "quote": "말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
+            "tags": [
+              "베테랑",
+              "푸근함"
+            ],
+            "quote": "동네 장사 오래 했어요. 단골 얼굴은 다 외웁니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           },
           {
-            "id": "c3_681664",
-            "charId": "shin-chaewon",
-            "name": "신채원",
+            "id": "c2_830387",
+            "charId": "choi-yuna",
+            "name": "최유나",
             "female": true,
             "age": "20대 중반",
-            "exp": 1,
-            "speed": 63,
-            "kind": 86,
-            "diligence": 68,
-            "wage": 10840,
+            "exp": 2,
+            "speed": 60,
+            "kind": 84,
+            "diligence": 82,
+            "wage": 11470,
             "pref": "mid",
             "shifts": {
               "open": false,
               "mid": true,
               "close": false
             },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
             "tags": [
-              "예민",
+              "라떼아트 장인",
               "섬세"
             ],
-            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
+            "quote": "라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
               "kind"
+            ]
+          },
+          {
+            "id": "c3_865404",
+            "charId": "yoon-dohyun",
+            "name": "윤도현",
+            "female": false,
+            "age": "20대 중반",
+            "exp": 0,
+            "speed": 36,
+            "kind": 58,
+            "diligence": 39,
+            "wage": 10320,
+            "pref": "close",
+            "shifts": {
+              "open": false,
+              "mid": false,
+              "close": true
+            },
+            "sched": [
+              {
+                "start": 1020,
+                "end": 1320
+              }
+            ],
+            "tags": [
+              "느긋함",
+              "여유"
+            ],
+            "quote": "급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
             ]
           }
         ],
@@ -915,6 +959,12 @@
           "mid": false,
           "close": true
         },
+        "ownerSched": [
+          {
+            "start": 1020,
+            "end": 1320
+          }
+        ],
         "vacancyWarned": {
           "day": 1,
           "keys": {}
@@ -1004,7 +1054,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797398953954,
+        "lastSeen": 1797414230538,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
