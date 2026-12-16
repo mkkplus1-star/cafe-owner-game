@@ -1,0 +1,290 @@
+{
+  "url": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
+  "default": {
+    "buildFlag": true,
+    "bridge": true,
+    "placements": {
+      "offline_double": "",
+      "hire_refresh": "",
+      "rush_boost": "",
+      "interstitial": ""
+    },
+    "mode": "onestore",
+    "adTop": false,
+    "adBottom": false,
+    "limited": true,
+    "adsenseStrings": 0,
+    "manifest": false,
+    "canonical": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
+    "modal": "카페 이름 정하기\n카페 사장 키우기 · 첫 영업일 아침\n\n간판에 걸 카페",
+    "overflow": 0
+  },
+  "withPlacements": {
+    "bridge": true,
+    "placements": {
+      "offline_double": "test-rwd",
+      "hire_refresh": "test-rwd",
+      "rush_boost": "test-rwd",
+      "interstitial": "test-int"
+    },
+    "limited": false,
+    "adTop": "none",
+    "adBottom": "none",
+    "wrapperInstalled": true,
+    "milestones": [
+      3,
+      4
+    ]
+  },
+  "flow": {
+    "okTrue": true,
+    "callsAfterTrue": [
+      {
+        "kind": "rewarded",
+        "placementId": "test-rwd",
+        "requestId": "cafe-1797393673975-kpmkcxzw"
+      }
+    ],
+    "events": [
+      "ad_reward_click",
+      "ad_impression",
+      "ad_reward_granted"
+    ],
+    "okFalse": false,
+    "grade2": false,
+    "grade3": true,
+    "callAfter3": [
+      {
+        "kind": "interstitial",
+        "placementId": "test-int",
+        "tag": "grade3"
+      }
+    ],
+    "grade3again": false,
+    "grade4cooldown": false,
+    "grade4afterCooldown": true,
+    "capped": false,
+    "totalCalls": 2
+  },
+  "results": [
+    {
+      "name": "[기본] 원스토어 빌드 플래그",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[기본] one-bridge 브리지 로드",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[기본] 광고 모드 onestore",
+      "ok": true,
+      "detail": "onestore"
+    },
+    {
+      "name": "[기본] 지면 4종 미발급(빈 값)",
+      "ok": true,
+      "detail": {
+        "offline_double": "",
+        "hire_refresh": "",
+        "rush_boost": "",
+        "interstitial": ""
+      }
+    },
+    {
+      "name": "[기본] 상단 배너 자리 숨김",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[기본] 하단 배너 자리 숨김",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[기본] 지면 발급 전 보상 차단(adsLimited)",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[기본] 외부 광고 문자열 0건",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[기본] PWA 배선 제거(manifest 없음)",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[기본] canonical = /onestore/",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/"
+    },
+    {
+      "name": "[기본] 첫 방문 모달 = 카페 이름 정하기",
+      "ok": true,
+      "detail": "카페 이름 정하기 카페 사장 키우기 · 첫 영업일 아침  간판에 걸 카페"
+    },
+    {
+      "name": "[기본] 가로 넘침 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[기본] 외부 광고 요청 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[기본] 콘솔 에러 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[기본] 페이지 예외 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[발급] 가짜 브리지 지면 인식",
+      "ok": true,
+      "detail": {
+        "offline_double": "test-rwd",
+        "hire_refresh": "test-rwd",
+        "rush_boost": "test-rwd",
+        "interstitial": "test-int"
+      }
+    },
+    {
+      "name": "[발급] adsLimited 해제",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 배너 자리 숨김 유지",
+      "ok": true,
+      "detail": {
+        "top": "none",
+        "bottom": "none"
+      }
+    },
+    {
+      "name": "[발급] 전면광고 후반부 래퍼 설치(reportModal)",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[발급] 전면 마일스톤 = 등급 [3, 4]",
+      "ok": true,
+      "detail": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "[발급] 보상형 rewarded → true",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[발급] 보상형 지면 ID = test-rwd · requestId 포함",
+      "ok": true,
+      "detail": {
+        "kind": "rewarded",
+        "placementId": "test-rwd",
+        "requestId": "cafe-1797393673975-kpmkcxzw"
+      }
+    },
+    {
+      "name": "[발급] 보상형 GA4 ad_reward_click·ad_impression·ad_reward_granted",
+      "ok": true,
+      "detail": [
+        "ad_reward_click",
+        "ad_impression",
+        "ad_reward_granted"
+      ]
+    },
+    {
+      "name": "[발급] 보상형 dismissed → false",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: 등급 2 미노출",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: 등급 3 최초 1회 노출",
+      "ok": true,
+      "detail": [
+        {
+          "kind": "interstitial",
+          "placementId": "test-int",
+          "tag": "grade3"
+        }
+      ]
+    },
+    {
+      "name": "[발급] 전면 지면 ID = test-int · tag grade3",
+      "ok": true,
+      "detail": {
+        "kind": "interstitial",
+        "placementId": "test-int",
+        "tag": "grade3"
+      }
+    },
+    {
+      "name": "[발급] 전면: 등급 3 중복 차단(등급당 1회)",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: 180초 쿨다운 차단",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: 쿨다운 경과 후 등급 4 노출",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[발급] 전면: 하루 3회 상한 차단",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] evaluate 예외 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[발급] 게임 진입 HUD·탭 정상",
+      "ok": true,
+      "detail": "원스토어카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출"
+    },
+    {
+      "name": "[발급] 가로 넘침 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[발급] 콘솔 에러 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[발급] 페이지 예외 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[발급] 외부 광고 요청 0건",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

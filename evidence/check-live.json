@@ -1,0 +1,1171 @@
+{
+  "url": "https://mkkplus1-star.github.io/cafe-owner-game/",
+  "results": [
+    {
+      "name": "[모바일 390×844] 첫 방문 모달 = 카페 이름 정하기",
+      "ok": true,
+      "detail": "카페 이름 정하기 카페 사장 키우기 · 첫 영업일 아침  간판에 걸 카페"
+    },
+    {
+      "name": "[모바일 390×844] 첫 방문 저장 모달 오탐 없음",
+      "ok": true,
+      "detail": "카페 이름 정하기 카페 사장 키우기 · 첫 영업일 아침  간판에 걸 카페 이름을 정해 주세요. 나중에 경영 "
+    },
+    {
+      "name": "[모바일 390×844] 상단 광고 자리 플레이스홀더",
+      "ok": true,
+      "detail": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시"
+    },
+    {
+      "name": "[모바일 390×844] 하단 광고 자리 플레이스홀더",
+      "ok": true,
+      "detail": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시"
+    },
+    {
+      "name": "[모바일 390×844] 가로 넘침 0 (첫 화면)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[모바일 390×844] manifest 링크",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/manifest.webmanifest"
+    },
+    {
+      "name": "[모바일 390×844] canonical",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/"
+    },
+    {
+      "name": "[모바일 390×844] 이름 확정 후 프롤로그 모달",
+      "ok": true,
+      "detail": "카페 사장 키우기 골목 카페, 첫 영업일 아침  한빛정밀화학에서 엔지니어로 일하다 그만두고"
+    },
+    {
+      "name": "[모바일 390×844] HUD 표시 (동네 카페 · Day 1)",
+      "ok": true,
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일"
+    },
+    {
+      "name": "[모바일 390×844] 탭 7개 · 운영 탭 활성",
+      "ok": true,
+      "detail": {
+        "tabs": 7,
+        "homeOn": true
+      }
+    },
+    {
+      "name": "[모바일 390×844] localStorage 저장(cafeSajangSaveV1)",
+      "ok": true,
+      "detail": {
+        "cafeName": "검증카페",
+        "v": 1
+      }
+    },
+    {
+      "name": "[모바일 390×844] 가로 넘침 0 (플레이 화면)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[모바일 390×844] 탭 전환(알바) 동작",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[모바일 390×844] 러시 부스트 버튼 클릭",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[모바일 390×844] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
+      "ok": true,
+      "detail": {
+        "rushUntil": 460.5,
+        "toast": "30분간 러시 부스트가 적용됩니다."
+      }
+    },
+    {
+      "name": "[모바일 390×844] GA4 ad_reward_click · ad_reward_granted",
+      "ok": true,
+      "detail": [
+        "ad_reward_click",
+        "ad_reward_granted"
+      ]
+    },
+    {
+      "name": "[모바일 390×844] 재방문 시 저장 복원(이름·프롤로그)",
+      "ok": true,
+      "detail": {
+        "name": "검증카페",
+        "modals": ""
+      }
+    },
+    {
+      "name": "[모바일 390×844] 재방문 시 이름 모달 반복 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[모바일 390×844] GA4 config G-NTSP6HP2P4",
+      "ok": true,
+      "detail": [
+        "G-NTSP6HP2P4"
+      ]
+    },
+    {
+      "name": "[모바일 390×844] GA4 game_start 이벤트",
+      "ok": true,
+      "detail": [
+        "game_start"
+      ]
+    },
+    {
+      "name": "[모바일 390×844] 서비스워커 등록",
+      "ok": true,
+      "detail": "active:https://mkkplus1-star.github.io/cafe-owner-game/sw.js"
+    },
+    {
+      "name": "[모바일 390×844] 콘솔 에러 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[모바일 390×844] 페이지 예외 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[모바일 390×844] 실패 네트워크 요청 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[데스크톱 1920×1080] 첫 방문 모달 = 카페 이름 정하기",
+      "ok": true,
+      "detail": "카페 이름 정하기 카페 사장 키우기 · 첫 영업일 아침  간판에 걸 카페"
+    },
+    {
+      "name": "[데스크톱 1920×1080] 첫 방문 저장 모달 오탐 없음",
+      "ok": true,
+      "detail": "카페 이름 정하기 카페 사장 키우기 · 첫 영업일 아침  간판에 걸 카페 이름을 정해 주세요. 나중에 경영 "
+    },
+    {
+      "name": "[데스크톱 1920×1080] 상단 광고 자리 플레이스홀더",
+      "ok": true,
+      "detail": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시"
+    },
+    {
+      "name": "[데스크톱 1920×1080] 하단 광고 자리 플레이스홀더",
+      "ok": true,
+      "detail": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시"
+    },
+    {
+      "name": "[데스크톱 1920×1080] 가로 넘침 0 (첫 화면)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[데스크톱 1920×1080] manifest 링크",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/manifest.webmanifest"
+    },
+    {
+      "name": "[데스크톱 1920×1080] canonical",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/"
+    },
+    {
+      "name": "[데스크톱 1920×1080] 이름 확정 후 프롤로그 모달",
+      "ok": true,
+      "detail": "카페 사장 키우기 골목 카페, 첫 영업일 아침  한빛정밀화학에서 엔지니어로 일하다 그만두고"
+    },
+    {
+      "name": "[데스크톱 1920×1080] HUD 표시 (동네 카페 · Day 1)",
+      "ok": true,
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일"
+    },
+    {
+      "name": "[데스크톱 1920×1080] 탭 7개 · 운영 탭 활성",
+      "ok": true,
+      "detail": {
+        "tabs": 7,
+        "homeOn": true
+      }
+    },
+    {
+      "name": "[데스크톱 1920×1080] localStorage 저장(cafeSajangSaveV1)",
+      "ok": true,
+      "detail": {
+        "cafeName": "검증카페",
+        "v": 1
+      }
+    },
+    {
+      "name": "[데스크톱 1920×1080] 가로 넘침 0 (플레이 화면)",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "[데스크톱 1920×1080] 탭 전환(알바) 동작",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[데스크톱 1920×1080] 러시 부스트 버튼 클릭",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[데스크톱 1920×1080] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
+      "ok": true,
+      "detail": {
+        "rushUntil": 460.5,
+        "toast": "30분간 러시 부스트가 적용됩니다."
+      }
+    },
+    {
+      "name": "[데스크톱 1920×1080] GA4 ad_reward_click · ad_reward_granted",
+      "ok": true,
+      "detail": [
+        "ad_reward_click",
+        "ad_reward_granted"
+      ]
+    },
+    {
+      "name": "[데스크톱 1920×1080] 재방문 시 저장 복원(이름·프롤로그)",
+      "ok": true,
+      "detail": {
+        "name": "검증카페",
+        "modals": ""
+      }
+    },
+    {
+      "name": "[데스크톱 1920×1080] 재방문 시 이름 모달 반복 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[데스크톱 1920×1080] GA4 config G-NTSP6HP2P4",
+      "ok": true,
+      "detail": [
+        "G-NTSP6HP2P4"
+      ]
+    },
+    {
+      "name": "[데스크톱 1920×1080] GA4 game_start 이벤트",
+      "ok": true,
+      "detail": [
+        "game_start"
+      ]
+    },
+    {
+      "name": "[데스크톱 1920×1080] 서비스워커 등록",
+      "ok": true,
+      "detail": "active:https://mkkplus1-star.github.io/cafe-owner-game/sw.js"
+    },
+    {
+      "name": "[데스크톱 1920×1080] 콘솔 에러 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[데스크톱 1920×1080] 페이지 예외 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[데스크톱 1920×1080] 실패 네트워크 요청 0",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "mobile": {
+    "first": {
+      "modalOn": true,
+      "modalText": "카페 이름 정하기\n카페 사장 키우기 · 첫 영업일 아침\n\n간판에 걸 카페 이름을 정해 주세요. 나중에 경영 탭에서 바꿀 수 있어요.\n\n최대 16자 · 비워 두면 확정할 수 없어요\n\n랜덤으로 정하기\n이 이름으로 시작하기\n기본 이름으로 건너뛰기",
+      "hadSaveBefore": true,
+      "adTop": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시",
+      "adBottom": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시",
+      "adTopVisible": true,
+      "overflow": 0,
+      "manifest": "https://mkkplus1-star.github.io/cafe-owner-game/manifest.webmanifest",
+      "canonical": "https://mkkplus1-star.github.io/cafe-owner-game/",
+      "title": "카페 사장 키우기"
+    },
+    "hud": {
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 한파 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "tabs": 7,
+      "homeOn": true,
+      "modalOn": false,
+      "save": {
+        "v": 1,
+        "cash": 3000000,
+        "day": 1,
+        "clockMin": 420,
+        "openHour": 7,
+        "closeHour": 22,
+        "pendingOpen": 7,
+        "pendingClose": 22,
+        "price": 2614,
+        "bean": "normal",
+        "rep": 32,
+        "grade": 0,
+        "cumProfit": 0,
+        "cumRevenue": 0,
+        "staff": [
+          {
+            "id": "s_first",
+            "charId": "kim-seoyeon",
+            "name": "김서연",
+            "female": true,
+            "age": "20대 초반",
+            "exp": 1,
+            "speed": 56,
+            "kind": 78,
+            "diligence": 64,
+            "wage": 11000,
+            "desiredWage": 11000,
+            "pref": "open",
+            "tags": [
+              "활발",
+              "친절"
+            ],
+            "shifts": {
+              "open": true,
+              "mid": true,
+              "close": false
+            },
+            "stress": 3,
+            "fatigue": 0,
+            "loyalty": 58,
+            "tenureDays": 0,
+            "quitMeter": 0,
+            "trainingUntilDay": 0,
+            "startDay": 1,
+            "firstDayPending": false,
+            "contractFee": 0,
+            "workedToday": false,
+            "helpedToday": false,
+            "warned": 0,
+            "attendance": {
+              "open": {
+                "status": "ok",
+                "lateMin": 0
+              },
+              "mid": {
+                "status": "ok",
+                "lateMin": 0
+              }
+            },
+            "weekendWork": true,
+            "weekWorkMin": 0,
+            "forcedToday": false
+          }
+        ],
+        "candidates": [
+          {
+            "id": "c1_766954",
+            "charId": "choi-yuna",
+            "name": "최유나",
+            "female": true,
+            "age": "20대 중반",
+            "exp": 2,
+            "speed": 61,
+            "kind": 86,
+            "diligence": 71,
+            "wage": 12850,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "tags": [
+              "라떼아트 장인",
+              "섬세"
+            ],
+            "quote": "라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c2_203186",
+            "charId": "lee-jimin",
+            "name": "이지민",
+            "female": true,
+            "age": "30대 초반",
+            "exp": 2,
+            "speed": 60,
+            "kind": 67,
+            "diligence": 86,
+            "wage": 12400,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "tags": [
+              "꼼꼼함",
+              "예민"
+            ],
+            "quote": "주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c3_207118",
+            "charId": "kang-minho",
+            "name": "강민호",
+            "female": false,
+            "age": "50대 후반",
+            "exp": 1,
+            "speed": 43,
+            "kind": 92,
+            "diligence": 84,
+            "wage": 11560,
+            "pref": "open",
+            "shifts": {
+              "open": true,
+              "mid": false,
+              "close": false
+            },
+            "tags": [
+              "은퇴 후 소일거리",
+              "푸근함"
+            ],
+            "quote": "은퇴하고 소일거리 찾다가 왔어요. 젊은 사장님 가게, 단골들 얼굴 외우는 건 자신 있습니다.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          }
+        ],
+        "candFreeAt": 0,
+        "kiosks": 0,
+        "kioskBroken": 0,
+        "machine": 0,
+        "interior": 0,
+        "seats": 12,
+        "branches": 0,
+        "loan": 0,
+        "negDays": 0,
+        "ownerStamina": 100,
+        "helpUntil": 0,
+        "helpCooldownUntil": 0,
+        "rushUntil": 0,
+        "ownerShifts": {
+          "open": false,
+          "mid": false,
+          "close": true
+        },
+        "vacancyWarned": {
+          "day": 1,
+          "keys": {}
+        },
+        "trust": 100,
+        "tempClosed": false,
+        "cafeName": "검증카페",
+        "cafeNameSet": true,
+        "weather": "cold",
+        "today": {
+          "revenue": 0,
+          "dwell": 0,
+          "tips": 0,
+          "cogs": 0,
+          "wages": 0,
+          "served": 0,
+          "left": 0,
+          "arrived": 0,
+          "waitSum": 0,
+          "satSum": 0,
+          "purchase": 0,
+          "waste": 0,
+          "dessertRev": 0,
+          "deliveryRev": 0,
+          "deliveryCommission": 0,
+          "deliveryFeeShare": 0,
+          "deliveryOrders": 0,
+          "deliveryCancelled": 0,
+          "turnedAway": 0,
+          "stockoutMin": 0,
+          "promoDiscount": 0,
+          "promoCost": 0,
+          "couponCost": 0,
+          "eventCost": 0,
+          "stampFree": 0,
+          "longWait": 0,
+          "stockLeft": 0,
+          "deliveryLate": 0,
+          "reviewsMade": 0,
+          "bandRev": {
+            "morning": 0,
+            "lunch": 0,
+            "afternoon": 0,
+            "evening": 0
+          },
+          "weekendPremium": 0,
+          "holidayPremium": 0,
+          "weeklyHolidayPay": 0,
+          "weeklyHolidayDetails": [],
+          "ownerDutyMin": 0,
+          "closedMin": 0,
+          "closedPeakMin": 0,
+          "closedLeft": 0,
+          "trustDelta": 0,
+          "menuSales": {}
+        },
+        "queue": [],
+        "serveBudget": 0,
+        "arrivalAcc": 0,
+        "log": [
+          {
+            "t": "07:00",
+            "day": 1,
+            "msg": "카페 이름이 「검증카페」로 정해졌습니다.",
+            "cls": "imp"
+          },
+          {
+            "t": "07:00",
+            "day": 1,
+            "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘고, 근무 알바에게는 공휴일 수당 1.5배가 붙어요.",
+            "cls": "imp"
+          },
+          {
+            "t": "07:00",
+            "day": 1,
+            "msg": "첫 알바 김서연 님이 퇴근한 마감 시간대는 사장 상주가 켜져 있어요. 알바가 없는 시간은 사장이 직접 서야 합니다. 면접으로 알바를 늘리면 사장이 쉴 수 있어요.",
+            "cls": "imp"
+          }
+        ],
+        "achievements": {},
+        "guestsMet": {},
+        "guestCooldown": {},
+        "guestAtMin": -1,
+        "guestDoneToday": false,
+        "adDay": "",
+        "adCounts": {},
+        "dailyRewardDay": "",
+        "lastSeen": 1797393613024,
+        "pendingOffline": null,
+        "seenPrologue": true,
+        "totalServed": 0,
+        "totalLeft": 0,
+        "hireSeq": 4,
+        "lastReport": null,
+        "inv": {
+          "beans": {
+            "lots": [
+              {
+                "q": 1000,
+                "d": 1
+              }
+            ]
+          },
+          "milk": {
+            "lots": [
+              {
+                "q": 700,
+                "d": 1
+              }
+            ]
+          },
+          "syrup": {
+            "lots": [
+              {
+                "q": 500,
+                "d": 1
+              }
+            ]
+          },
+          "cup": {
+            "lots": [
+              {
+                "q": 1000,
+                "d": 1
+              }
+            ]
+          },
+          "dessert": {
+            "lots": [
+              {
+                "q": 60,
+                "d": 1
+              }
+            ]
+          }
+        },
+        "orders": [],
+        "orderSeq": 1,
+        "warehouse": 0,
+        "autoOrder": {
+          "beans": {
+            "on": true,
+            "threshold": 500,
+            "target": 1100
+          },
+          "milk": {
+            "on": true,
+            "threshold": 300,
+            "target": 600
+          },
+          "syrup": {
+            "on": true,
+            "threshold": 300,
+            "target": 600
+          },
+          "cup": {
+            "on": true,
+            "threshold": 500,
+            "target": 1100
+          },
+          "dessert": {
+            "on": true,
+            "threshold": 25,
+            "target": 50
+          }
+        },
+        "orderDelegate": "owner",
+        "orderPolicy": "staff",
+        "orderLimit": 12,
+        "nextAutoCheck": 420,
+        "orderStopBy": null,
+        "delivery": {
+          "unlocked": false,
+          "on": true,
+          "priceAdd": 300,
+          "autoStop": true,
+          "rating": 4.6,
+          "orders": 0,
+          "done": 0,
+          "cancelled": 0
+        },
+        "deliveryQueue": [],
+        "deliveryAcc": 0,
+        "deliveryPaused": false,
+        "reviews": [],
+        "reviewSeq": 1,
+        "reviewUnread": 0,
+        "reviewDelegate": "owner",
+        "nextReviewAt": 570,
+        "lastMaliciousDay": -99,
+        "lastGuestReviewDay": -99,
+        "returnBoostUntilDay": 0,
+        "promo": {
+          "stampOn": true,
+          "stamps": 0,
+          "stampTotalFree": 0,
+          "freeNext": false,
+          "coupon": null,
+          "timeSale": false,
+          "eventUntilDay": 0,
+          "eventCooldownUntilDay": 0,
+          "eventName": ""
+        },
+        "calendarStartDoy": 60,
+        "acMode": "comfort",
+        "ledLevel": 0,
+        "neighborRel": 50,
+        "smokingZone": false,
+        "opsCooldowns": {},
+        "lastOpsEventId": null,
+        "opsEventAtMin": -1,
+        "fixedMonthAcc": null,
+        "holidayBonusKeys": {},
+        "lastDrunkDay": -99,
+        "drunkEventAtMin": -1,
+        "demandBoostUntilDay": 0,
+        "demandBoostMult": 1,
+        "seatBlockUntilAbs": 0,
+        "staffBond": null,
+        "regularBond": null,
+        "examLeave": null,
+        "pendingOpsStaffId": null,
+        "pendingOpsStaffId2": null,
+        "powerOutUntilAbs": 0,
+        "acBrokenUntilDay": 0,
+        "closedEarlyDay": 0,
+        "menuPrices": {
+          "americano": 2000,
+          "latte": 3000,
+          "vanilla": 3500,
+          "dessert": 3500,
+          "matcha": 3500,
+          "coldbrew": 3000,
+          "lemonade": 3500,
+          "strawberry": 3800
+        },
+        "seasonDevUntilDay": 0,
+        "seasonDevCooldownUntilDay": 0,
+        "orderStopped": false,
+        "_staffEvents": []
+      },
+      "overflow": 0
+    },
+    "rush": {
+      "rushUntil": 460.5,
+      "absMin": 435,
+      "toast": "30분간 러시 부스트가 적용됩니다.",
+      "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
+    },
+    "sw": "active:https://mkkplus1-star.github.io/cafe-owner-game/sw.js",
+    "errs": [],
+    "perrs": [],
+    "failed": [],
+    "events": [
+      "game_start"
+    ]
+  },
+  "desktop": {
+    "first": {
+      "modalOn": true,
+      "modalText": "카페 이름 정하기\n카페 사장 키우기 · 첫 영업일 아침\n\n간판에 걸 카페 이름을 정해 주세요. 나중에 경영 탭에서 바꿀 수 있어요.\n\n최대 16자 · 비워 두면 확정할 수 없어요\n\n랜덤으로 정하기\n이 이름으로 시작하기\n기본 이름으로 건너뛰기",
+      "hadSaveBefore": true,
+      "adTop": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시",
+      "adBottom": "AD\n웹 · 광고 자리(승인 전) · 승인 후 자동 표시",
+      "adTopVisible": true,
+      "overflow": 0,
+      "manifest": "https://mkkplus1-star.github.io/cafe-owner-game/manifest.webmanifest",
+      "canonical": "https://mkkplus1-star.github.io/cafe-owner-game/",
+      "title": "카페 사장 키우기"
+    },
+    "hud": {
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 07:04 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "tabs": 7,
+      "homeOn": true,
+      "modalOn": false,
+      "save": {
+        "v": 1,
+        "cash": 3000000,
+        "day": 1,
+        "clockMin": 420,
+        "openHour": 7,
+        "closeHour": 22,
+        "pendingOpen": 7,
+        "pendingClose": 22,
+        "price": 2614,
+        "bean": "normal",
+        "rep": 32,
+        "grade": 0,
+        "cumProfit": 0,
+        "cumRevenue": 0,
+        "staff": [
+          {
+            "id": "s_first",
+            "charId": "kim-seoyeon",
+            "name": "김서연",
+            "female": true,
+            "age": "20대 초반",
+            "exp": 1,
+            "speed": 56,
+            "kind": 78,
+            "diligence": 64,
+            "wage": 11000,
+            "desiredWage": 11000,
+            "pref": "open",
+            "tags": [
+              "활발",
+              "친절"
+            ],
+            "shifts": {
+              "open": true,
+              "mid": true,
+              "close": false
+            },
+            "stress": 3,
+            "fatigue": 0,
+            "loyalty": 58,
+            "tenureDays": 0,
+            "quitMeter": 0,
+            "trainingUntilDay": 0,
+            "startDay": 1,
+            "firstDayPending": false,
+            "contractFee": 0,
+            "workedToday": false,
+            "helpedToday": false,
+            "warned": 0,
+            "attendance": {
+              "open": {
+                "status": "ok",
+                "lateMin": 0
+              },
+              "mid": {
+                "status": "ok",
+                "lateMin": 0
+              }
+            },
+            "weekendWork": true,
+            "weekWorkMin": 0,
+            "forcedToday": false
+          }
+        ],
+        "candidates": [
+          {
+            "id": "c1_124020",
+            "charId": "oh-youngja",
+            "name": "오영자",
+            "female": true,
+            "age": "50대 초반",
+            "exp": 3,
+            "speed": 54,
+            "kind": 88,
+            "diligence": 91,
+            "wage": 13650,
+            "pref": "open",
+            "shifts": {
+              "open": true,
+              "mid": false,
+              "close": false
+            },
+            "tags": [
+              "베테랑",
+              "푸근함"
+            ],
+            "quote": "동네 장사 오래 했어요. 단골 얼굴은 다 외웁니다.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
+            ]
+          },
+          {
+            "id": "c2_487246",
+            "charId": "kang-taemin",
+            "name": "강태민",
+            "female": false,
+            "age": "30대 중반",
+            "exp": 3,
+            "speed": 80,
+            "kind": 79,
+            "diligence": 91,
+            "wage": 14720,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "tags": [
+              "전직 매니저",
+              "책임감"
+            ],
+            "quote": "프랜차이즈 매니저 출신입니다. 피크 운영이랑 신입 교육 맡겨주세요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "speed"
+            ]
+          },
+          {
+            "id": "c3_779204",
+            "charId": "kim-minjae",
+            "name": "김민재",
+            "female": false,
+            "age": "20대 중반",
+            "exp": 1,
+            "speed": 75,
+            "kind": 60,
+            "diligence": 97,
+            "wage": 11790,
+            "pref": "open",
+            "shifts": {
+              "open": true,
+              "mid": false,
+              "close": false
+            },
+            "tags": [
+              "군 전역",
+              "성실"
+            ],
+            "quote": "전역한 지 얼마 안 됐습니다. 지시하시면 바로바로 움직일게요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          }
+        ],
+        "candFreeAt": 0,
+        "kiosks": 0,
+        "kioskBroken": 0,
+        "machine": 0,
+        "interior": 0,
+        "seats": 12,
+        "branches": 0,
+        "loan": 0,
+        "negDays": 0,
+        "ownerStamina": 100,
+        "helpUntil": 0,
+        "helpCooldownUntil": 0,
+        "rushUntil": 0,
+        "ownerShifts": {
+          "open": false,
+          "mid": false,
+          "close": true
+        },
+        "vacancyWarned": {
+          "day": 1,
+          "keys": {}
+        },
+        "trust": 100,
+        "tempClosed": false,
+        "cafeName": "검증카페",
+        "cafeNameSet": true,
+        "weather": "hot",
+        "today": {
+          "revenue": 0,
+          "dwell": 0,
+          "tips": 0,
+          "cogs": 0,
+          "wages": 0,
+          "served": 0,
+          "left": 0,
+          "arrived": 0,
+          "waitSum": 0,
+          "satSum": 0,
+          "purchase": 0,
+          "waste": 0,
+          "dessertRev": 0,
+          "deliveryRev": 0,
+          "deliveryCommission": 0,
+          "deliveryFeeShare": 0,
+          "deliveryOrders": 0,
+          "deliveryCancelled": 0,
+          "turnedAway": 0,
+          "stockoutMin": 0,
+          "promoDiscount": 0,
+          "promoCost": 0,
+          "couponCost": 0,
+          "eventCost": 0,
+          "stampFree": 0,
+          "longWait": 0,
+          "stockLeft": 0,
+          "deliveryLate": 0,
+          "reviewsMade": 0,
+          "bandRev": {
+            "morning": 0,
+            "lunch": 0,
+            "afternoon": 0,
+            "evening": 0
+          },
+          "weekendPremium": 0,
+          "holidayPremium": 0,
+          "weeklyHolidayPay": 0,
+          "weeklyHolidayDetails": [],
+          "ownerDutyMin": 0,
+          "closedMin": 0,
+          "closedPeakMin": 0,
+          "closedLeft": 0,
+          "trustDelta": 0,
+          "menuSales": {}
+        },
+        "queue": [],
+        "serveBudget": 0,
+        "arrivalAcc": 0,
+        "log": [
+          {
+            "t": "07:00",
+            "day": 1,
+            "msg": "카페 이름이 「검증카페」로 정해졌습니다.",
+            "cls": "imp"
+          },
+          {
+            "t": "07:00",
+            "day": 1,
+            "msg": "삼일절 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘고, 근무 알바에게는 공휴일 수당 1.5배가 붙어요.",
+            "cls": "imp"
+          },
+          {
+            "t": "07:00",
+            "day": 1,
+            "msg": "첫 알바 김서연 님이 퇴근한 마감 시간대는 사장 상주가 켜져 있어요. 알바가 없는 시간은 사장이 직접 서야 합니다. 면접으로 알바를 늘리면 사장이 쉴 수 있어요.",
+            "cls": "imp"
+          }
+        ],
+        "achievements": {},
+        "guestsMet": {},
+        "guestCooldown": {},
+        "guestAtMin": -1,
+        "guestDoneToday": false,
+        "adDay": "",
+        "adCounts": {},
+        "dailyRewardDay": "",
+        "lastSeen": 1797393622074,
+        "pendingOffline": null,
+        "seenPrologue": true,
+        "totalServed": 0,
+        "totalLeft": 0,
+        "hireSeq": 4,
+        "lastReport": null,
+        "inv": {
+          "beans": {
+            "lots": [
+              {
+                "q": 1000,
+                "d": 1
+              }
+            ]
+          },
+          "milk": {
+            "lots": [
+              {
+                "q": 700,
+                "d": 1
+              }
+            ]
+          },
+          "syrup": {
+            "lots": [
+              {
+                "q": 500,
+                "d": 1
+              }
+            ]
+          },
+          "cup": {
+            "lots": [
+              {
+                "q": 1000,
+                "d": 1
+              }
+            ]
+          },
+          "dessert": {
+            "lots": [
+              {
+                "q": 60,
+                "d": 1
+              }
+            ]
+          }
+        },
+        "orders": [],
+        "orderSeq": 1,
+        "warehouse": 0,
+        "autoOrder": {
+          "beans": {
+            "on": true,
+            "threshold": 500,
+            "target": 1100
+          },
+          "milk": {
+            "on": true,
+            "threshold": 300,
+            "target": 600
+          },
+          "syrup": {
+            "on": true,
+            "threshold": 300,
+            "target": 600
+          },
+          "cup": {
+            "on": true,
+            "threshold": 500,
+            "target": 1100
+          },
+          "dessert": {
+            "on": true,
+            "threshold": 25,
+            "target": 50
+          }
+        },
+        "orderDelegate": "owner",
+        "orderPolicy": "staff",
+        "orderLimit": 12,
+        "nextAutoCheck": 420,
+        "orderStopBy": null,
+        "delivery": {
+          "unlocked": false,
+          "on": true,
+          "priceAdd": 300,
+          "autoStop": true,
+          "rating": 4.6,
+          "orders": 0,
+          "done": 0,
+          "cancelled": 0
+        },
+        "deliveryQueue": [],
+        "deliveryAcc": 0,
+        "deliveryPaused": false,
+        "reviews": [],
+        "reviewSeq": 1,
+        "reviewUnread": 0,
+        "reviewDelegate": "owner",
+        "nextReviewAt": 570,
+        "lastMaliciousDay": -99,
+        "lastGuestReviewDay": -99,
+        "returnBoostUntilDay": 0,
+        "promo": {
+          "stampOn": true,
+          "stamps": 0,
+          "stampTotalFree": 0,
+          "freeNext": false,
+          "coupon": null,
+          "timeSale": false,
+          "eventUntilDay": 0,
+          "eventCooldownUntilDay": 0,
+          "eventName": ""
+        },
+        "calendarStartDoy": 60,
+        "acMode": "comfort",
+        "ledLevel": 0,
+        "neighborRel": 50,
+        "smokingZone": false,
+        "opsCooldowns": {},
+        "lastOpsEventId": null,
+        "opsEventAtMin": -1,
+        "fixedMonthAcc": null,
+        "holidayBonusKeys": {},
+        "lastDrunkDay": -99,
+        "drunkEventAtMin": -1,
+        "demandBoostUntilDay": 0,
+        "demandBoostMult": 1,
+        "seatBlockUntilAbs": 0,
+        "staffBond": null,
+        "regularBond": null,
+        "examLeave": null,
+        "pendingOpsStaffId": null,
+        "pendingOpsStaffId2": null,
+        "powerOutUntilAbs": 0,
+        "acBrokenUntilDay": 0,
+        "closedEarlyDay": 0,
+        "menuPrices": {
+          "americano": 2000,
+          "latte": 3000,
+          "vanilla": 3500,
+          "dessert": 3500,
+          "matcha": 3500,
+          "coldbrew": 3000,
+          "lemonade": 3500,
+          "strawberry": 3800
+        },
+        "seasonDevUntilDay": 0,
+        "seasonDevCooldownUntilDay": 0,
+        "orderStopped": false,
+        "_staffEvents": []
+      },
+      "overflow": 0
+    },
+    "rush": {
+      "rushUntil": 460.5,
+      "absMin": 436.5,
+      "toast": "30분간 러시 부스트가 적용됩니다.",
+      "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
+    },
+    "sw": "active:https://mkkplus1-star.github.io/cafe-owner-game/sw.js",
+    "errs": [],
+    "perrs": [],
+    "failed": [],
+    "events": [
+      "game_start"
+    ]
+  }
+}
