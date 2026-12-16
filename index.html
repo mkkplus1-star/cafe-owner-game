@@ -807,6 +807,33 @@ function pick(rng,arr){rng=rng||Math.random;return arr[Math.floor(rng()*arr.leng
 function fmt(n){n=Math.round(n);var s=Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (n<0?"-":"")+s;}
 function won(n){return fmt(n)+"원";}
 function fmtClock(min){var h=Math.floor(min/60)%24,m=Math.floor(min%60);return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+/* ---- 영업시간 모델: openHour/closeHour 는 30분 단위 소수 시간(7.5 = 07:30) ----
+   *60 이 그대로 분이 되므로 기존 정수 시간 세이브(7 = 07:00)는 그대로 이어진다. */
+var HOUR_OPEN_MIN=5*60, HOUR_OPEN_MAX=10*60, HOUR_CLOSE_MIN=18*60, HOUR_CLOSE_MAX=23*60,
+    HOUR_MIN_SPAN=6*60;
+function snapHalf(v,def){v=Number(v);if(!isFinite(v))v=def;return Math.round(v*2)/2;}
+function openMinOf(S){return Math.round((S.openHour||7)*60);}
+function closeMinOf(S){return Math.round((S.closeHour||22)*60);}
+function hourText(h){return fmtClock(Math.round((h||0)*60));}
+function hourSpanText(o,c){var m=Math.max(0,Math.round((c-o)*60)),h=Math.floor(m/60),r=m%60;
+  return h+"시간"+(r?" "+r+"분":"");}
+/* 세이브에서 읽은 영업시간을 30분 격자로 맞춘다(구 세이브 정수 시간은 그대로 통과) */
+function normalizeHours(S){
+  S.openHour=clamp(snapHalf(S.openHour,7),HOUR_OPEN_MIN/60,HOUR_OPEN_MAX/60);
+  S.closeHour=clamp(snapHalf(S.closeHour,22),HOUR_CLOSE_MIN/60,HOUR_CLOSE_MAX/60);
+  if((S.closeHour-S.openHour)*60<HOUR_MIN_SPAN)S.closeHour=Math.min(HOUR_CLOSE_MAX/60,S.openHour+HOUR_MIN_SPAN/60);
+  var po=(S.pendingOpen===undefined||S.pendingOpen===null)?S.openHour:S.pendingOpen;
+  var pc=(S.pendingClose===undefined||S.pendingClose===null)?S.closeHour:S.pendingClose;
+  S.pendingOpen=clamp(snapHalf(po,S.openHour),HOUR_OPEN_MIN/60,HOUR_OPEN_MAX/60);
+  S.pendingClose=clamp(snapHalf(pc,S.closeHour),HOUR_CLOSE_MIN/60,HOUR_CLOSE_MAX/60);
+  if((S.pendingClose-S.pendingOpen)*60<HOUR_MIN_SPAN)S.pendingClose=Math.min(HOUR_CLOSE_MAX/60,S.pendingOpen+HOUR_MIN_SPAN/60);
+  return S;
+}
+/* 다음 날 적용될 영업시간이 오늘과 다른지 */
+function hourChanged(S){
+  return Math.round((S.pendingOpen===undefined?S.openHour:S.pendingOpen)*60)!==openMinOf(S)||
+    Math.round((S.pendingClose===undefined?S.closeHour:S.pendingClose)*60)!==closeMinOf(S);
+}
 function absMin(S){return (S.day-1)*1440+S.clockMin;}
 function weatherOf(S){for(var i=0;i<WEATHERS.length;i++)if(WEATHERS[i].id===S.weather)return WEATHERS[i];return WEATHERS[0];}
 function rollWeather(rng){rng=rng||Math.random;var tot=0,i;for(i=0;i<WEATHERS.length;i++)tot+=WEATHERS[i].w;
@@ -1018,14 +1045,14 @@ function shiftCoverage(S){
       owner:owner,vacant:b>a&&staff.length===0&&!owner};
   }).filter(function(c){return c.end>c.start;});
 }
-/* 시간대별(1시간 단위) 근무 인원 타임라인 */
+/* 시간대별(1시간 단위) 근무 인원 타임라인 — 영업 시작 시각 기준으로 1시간씩(마지막 칸은 마감까지) */
 function coverageTimeline(S){
-  var out=[];
-  for(var h=S.openHour;h<S.closeHour;h++){
+  var out=[],start=openMinOf(S),end=closeMinOf(S);
+  for(var t=start;t<end;t+=60){
     var staffN=0;
-    S.staff.forEach(function(st){if(staffEligibleAt(S,st,h*60))staffN++;});
-    var owner=ownerDutyOn(S,h*60);
-    out.push({hour:h,start:h*60,end:(h+1)*60,staff:staffN,owner:owner,
+    S.staff.forEach(function(st){if(staffEligibleAt(S,st,t))staffN++;});
+    var owner=ownerDutyOn(S,t);
+    out.push({hour:Math.floor(t/60),start:t,end:Math.min(t+60,end),staff:staffN,owner:owner,
       count:staffN+(owner?1:0),vacant:staffN===0&&!owner});
   }
   return out;
@@ -1249,10 +1276,12 @@ function offlineEstimate(S,elapsedSec){
   if(hours<1/6)return null;
   var dutyShifts=ensureOwnerSched(S).length;
   if(!S.staff.length&&!dutyShifts)return null; /* 공석이면 휴업이라 오프라인 매출 없음 */
-  var openH=Math.max(1,S.closeHour-S.openHour);
-  var demSum=0,h;
-  for(h=S.openHour;h<S.closeHour;h++)
-    demSum+=demandPerHour(h,{rep:S.rep,price:avgMenuPrice(S),weather:"sunny",interior:S.interior,grade:S.grade,rush:false,dow:dateOfDay(S).dow,holidayType:dateOfDay(S).holidayType,holidayMain:dateOfDay(S).holidayMain});
+  var openMin=openMinOf(S), closeMin=closeMinOf(S);
+  var openH=Math.max(1,(closeMin-openMin)/60);
+  var demSum=0,t;
+  for(t=openMin;t<closeMin;t+=30) /* 30분 단위 영업시간도 그대로 반영(시간대 수요 × 구간 길이) */
+    demSum+=demandPerHour(Math.floor(t/60),{rep:S.rep,price:avgMenuPrice(S),weather:"sunny",interior:S.interior,grade:S.grade,rush:false,dow:dateOfDay(S).dow,holidayType:dateOfDay(S).holidayType,holidayMain:dateOfDay(S).holidayMain})*
+      (Math.min(30,closeMin-t)/60);
   var avgDemand=demSum/openH;
   var dutyHours=intervalsMinutes(ensureOwnerSched(S).map(function(iv){
     return {start:Math.max(iv.start,S.openHour*60),end:Math.min(iv.end,S.closeHour*60)};
@@ -1369,7 +1398,8 @@ function refreshCandidates(S,rng){
 function startDay(S,rng,first){
   rng=rng||Math.random;
   if(!first){S.openHour=S.pendingOpen;S.closeHour=S.pendingClose;}
-  S.clockMin=S.openHour*60;
+  normalizeHours(S); /* 30분 격자·허용 범위 보정 */
+  S.clockMin=openMinOf(S);
   S.weather=rollWeather(rng);
   S.today=emptyToday();S.queue=[];S.serveBudget=0;S.arrivalAcc=0;
   S.deliveryQueue=[];S.deliveryAcc=0;S.deliveryPaused=false;
@@ -3579,16 +3609,26 @@ function renderHome(){
        :helpCd>0?"휴식 중 (약 "+helpCd+"분)":S.ownerStamina<HELP_STAMINA_COST?"체력이 부족해요":"지금 도와주기 · 60분 (체력 20)")+'</button>'+
    '<button class="btn grow" onclick="act(\'rush\')">러시 부스트<br><span class="tiny mut">광고 · 오늘 '+adRemaining("rush_boost")+'회 남음</span></button></div></div>'+
    menuCardHtml()+
-   '<div class="card"><h3>운영 시간</h3>'+
-   '<p class="desc">길게 열수록 매출 기회는 늘지만 인건비와 피로도 함께 늘어납니다. 변경은 다음 날부터 적용돼요.</p>'+
-   '<div class="row" style="justify-content:space-between"><span class="small sub">오픈</span>'+
-   '<span class="stepper"><button onclick="act(\'openHour\',-1)" aria-label="오픈 시간 앞당기기">−</button>'+
-   '<span class="val">'+S.pendingOpen+'시</span>'+
-   '<button onclick="act(\'openHour\',1)" aria-label="오픈 시간 늦추기">+</button></span></div>'+
-   '<div class="row" style="justify-content:space-between;margin-top:6px"><span class="small sub">마감</span>'+
-   '<span class="stepper"><button onclick="act(\'closeHour\',-1)" aria-label="마감 시간 앞당기기">−</button>'+
-   '<span class="val">'+S.pendingClose+'시</span>'+
-   '<button onclick="act(\'closeHour\',1)" aria-label="마감 시간 늦추기">+</button></span></div>'+
+   '<div class="card" id="hoursCard"><h3>운영 시간</h3>'+
+   '<p class="desc">30분 단위로 조절할 수 있어요. 길게 열수록 매출 기회는 늘지만 인건비와 피로도 함께 늘어납니다. 변경은 다음 날부터 적용돼요.</p>'+
+   '<div class="schedrow"><span class="slab">오픈</span>'+
+   '<span class="schedgrp"><button class="stepbtn" onclick="act(\'openHour\',-1)" aria-label="오픈 30분 앞당기기">−</button>'+
+   '<span class="schedtime">'+hourText(S.pendingOpen)+'</span>'+
+   '<button class="stepbtn" onclick="act(\'openHour\',1)" aria-label="오픈 30분 늦추기">+</button></span>'+
+   '<span class="tiny mut">05:00~10:00</span></div>'+
+   '<div class="schedrow"><span class="slab">마감</span>'+
+   '<span class="schedgrp"><button class="stepbtn" onclick="act(\'closeHour\',-1)" aria-label="마감 30분 앞당기기">−</button>'+
+   '<span class="schedtime">'+hourText(S.pendingClose)+'</span>'+
+   '<button class="stepbtn" onclick="act(\'closeHour\',1)" aria-label="마감 30분 늦추기">+</button></span>'+
+   '<span class="tiny mut">18:00~23:00</span></div>'+
+   (hourChanged(S)
+     ? '<div class="schedrow"><span class="slab">다음 날</span><span class="small sub">'+
+         hourText(S.pendingOpen)+'~'+hourText(S.pendingClose)+' · '+hourSpanText(S.pendingOpen,S.pendingClose)+'</span></div>'+
+       '<div class="schedrow"><span class="slab">오늘</span><span class="small sub">'+
+         hourText(S.openHour)+'~'+hourText(S.closeHour)+' · '+hourSpanText(S.openHour,S.closeHour)+'</span></div>'
+     : '<div class="schedrow"><span class="slab">영업</span><span class="small sub">'+
+         hourText(S.openHour)+'~'+hourText(S.closeHour)+' · '+hourSpanText(S.openHour,S.closeHour)+'</span></div>')+
+   '<p class="tiny mut" style="margin:7px 0 0">영업시간 밖으로 잡힌 알바 근무는 계산에서 빠집니다. 최소 영업시간은 6시간이에요.</p>'+
    '<div style="margin-top:10px">'+
    '<div class="kv"><span class="k">예상 인건비 (오늘'+(isFivePlus(S)?' · 상시 5인 이상 가산 포함':(dateOfDay(S).isLaborDay?' · 근로자의 날 유급분 포함':''))+')</span><span class="v">'+won(wageEst)+'</span></div>'+
    '<div class="kv"><span class="k">고정비 (임대료·공과금 등 일할)</span><span class="v">'+won(fixedCostsDaily(S).total)+'</span></div>'+
@@ -3669,7 +3709,11 @@ function intervalEditorHtml(scope,id,ivs,label){
       '<span class="schedgrp"><span class="cap">퇴근</span>'+
       '<button class="stepbtn" aria-label="퇴근 30분 앞당기기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:-30\')">−</button>'+
       '<span class="schedtime">'+fmtClock(iv.end)+'</span>'+
-      '<button class="stepbtn" aria-label="퇴근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:30\')">+</button></span></div>';
+      '<button class="stepbtn" aria-label="퇴근 30분 늦추기" onclick="act(\'schedStep\',\''+scope+":"+id+'\',\''+i+':end:30\')">+</button></span></div>'+
+      ((iv.start<Math.round((S.pendingOpen||7)*60)||iv.end>Math.round((S.pendingClose||22)*60))
+        ?'<div class="schedrow"><span class="slab"></span><span class="tiny mut">'+
+           (hourChanged(S)?"다음 날 ":"")+'영업시간('+
+           hourText(S.pendingOpen)+'~'+hourText(S.pendingClose)+') 밖 구간은 근무·인건비로 계산되지 않아요.</span></div>':"");
   });
   if(ivs.length&&ivs.length<3)
     html+='<div class="schedrow addrow"><span class="slab"></span><div class="addwrap">'+
@@ -4330,6 +4374,8 @@ function doHire(cand,offerWage){
   if(S.cash<fee){toast("계약금이 부족해요.");return;}
   S.cash-=fee;
   var ns=makeStaffFromCandidate(cand,S.day+1,offerWage);
+  if(cand.shifts)ns.sched=shiftsToIntervals(cand.shifts,S.openHour,S.closeHour); /* 채용 시점 영업시간 기준(30분 단위) */
+  ensureSched(S,ns);
   ns.firstDayPending=true; ns.contractFee=fee;
   S.staff.push(ns);
   replaceCandidate(cand);
@@ -4368,10 +4414,18 @@ function act(name,a,b){
     toast("시즌 신메뉴 개발 완료");
   }
   if(name==="bean"){S.bean=a;pushLog(S,null,"원두를 "+BEANS[a].name+"로 바꿨습니다.");}
-  if(name==="openHour"){S.pendingOpen=clamp(S.pendingOpen+a,5,10);
-    if(S.pendingClose-S.pendingOpen<6)S.pendingClose=S.pendingOpen+6;}
-  if(name==="closeHour"){S.pendingClose=clamp(S.pendingClose+a,18,23);
-    if(S.pendingClose-S.pendingOpen<6)S.pendingOpen=S.pendingClose-6;}
+  if(name==="openHour"||name==="closeHour"){
+    var prevO=S.pendingOpen, prevC=S.pendingClose;
+    if(name==="openHour"){
+      S.pendingOpen=clamp(snapHalf(S.pendingOpen,S.openHour)+a*0.5,HOUR_OPEN_MIN/60,HOUR_OPEN_MAX/60);
+      if((S.pendingClose-S.pendingOpen)*60<HOUR_MIN_SPAN)S.pendingClose=Math.min(HOUR_CLOSE_MAX/60,S.pendingOpen+HOUR_MIN_SPAN/60);
+    }else{
+      S.pendingClose=clamp(snapHalf(S.pendingClose,S.closeHour)+a*0.5,HOUR_CLOSE_MIN/60,HOUR_CLOSE_MAX/60);
+      if((S.pendingClose-S.pendingOpen)*60<HOUR_MIN_SPAN)S.pendingOpen=Math.max(HOUR_OPEN_MIN/60,S.pendingClose-HOUR_MIN_SPAN/60);
+    }
+    if(Math.round(prevO*60)!==Math.round(S.pendingOpen*60)||Math.round(prevC*60)!==Math.round(S.pendingClose*60))
+      toast("영업시간 "+hourText(S.pendingOpen)+"~"+hourText(S.pendingClose)+" · 다음 날부터 적용");
+  }
   if(name==="help"){
     if(S.ownerStamina<HELP_STAMINA_COST){toast("사장 체력이 부족해요.");return;}
     if(now<S.helpUntil){
@@ -4828,7 +4882,7 @@ function init(){
   var saved=loadGame();
   if(saved&&saved.v===1){
     var hadInv=!!saved.inv;
-    var mergedSave=mergeSave(newGame(),saved);
+    var mergedSave=normalizeHours(mergeSave(newGame(),saved));
     if(!Array.isArray(saved.ownerSched)&&saved.ownerShifts)mergedSave.ownerSched=null; /* 구세이브 사장 상주 변환 */
     S=ensureFixedOps(ensureReviewPromo(migrateInventory(migrateStaffChars(mergedSave),hadInv)));
     var elapsed=(Date.now()-(saved.lastSeen||Date.now()))/1000;
@@ -4892,6 +4946,8 @@ if(typeof module!=="undefined"&&module.exports){
     bandOfHour:bandOfHour,timeBandLabel:timeBandLabel,isWorking:isWorking,
     ownerDutyOn:ownerDutyOn,ownerDutyRate:ownerDutyRate,vacancyIntervals:vacancyIntervals,
     normIntervals:normIntervals,shiftsToIntervals:shiftsToIntervals,presetIntervals:presetIntervals,
+    normalizeHours:normalizeHours,snapHalf:snapHalf,hourText:hourText,hourSpanText:hourSpanText,
+    hourChanged:hourChanged,openMinOf:openMinOf,closeMinOf:closeMinOf,HOUR_MIN_SPAN:HOUR_MIN_SPAN,
     ensureSched:ensureSched,ensureOwnerSched:ensureOwnerSched,schedIntervalsForDay:schedIntervalsForDay,
     intervalsMinutes:intervalsMinutes,attendanceOf:attendanceOf,coverageTimeline:coverageTimeline,
     shiftCoverage:shiftCoverage,vacancyWarnCheck:vacancyWarnCheck,delegateStaff:delegateStaff,
