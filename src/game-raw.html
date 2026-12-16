@@ -247,7 +247,8 @@ select{font-family:inherit;background:#1c1410;border:1px solid var(--line2);colo
    placement: 'offline_double' | 'hire_refresh' | 'rush_boost'
    일일 제한·쿨다운은 데모/실광고 모두 동일하게 적용됩니다.
    ================================================================ */
-var MIN_WAGE = 10320;
+var MIN_WAGE = 10320; /* 2026년 최저임금 시간급. 희망·제시 시급은 이 아래로 내려갈 수 없다 */
+var WAGE_CAP = 12200; /* 베테랑·매니저급 희망 시급 상한(최저임금 근처로 압축) */
 var GAME_MIN_PER_SEC = 6;
 var TICK_MS = 250;
 var START_CASH = 3000000;
@@ -268,8 +269,11 @@ var WEATHERS = [
 var HOURLY_DEMAND = {5:2,6:5,7:16,8:24,9:14,10:9,11:18,12:32,13:26,14:10,15:8,16:9,17:13,18:15,19:12,20:8,21:6,22:3,23:2};
 var HOURLY_DEMAND_WEEKEND = {5:1,6:2,7:5,8:8,9:12,10:18,11:24,12:28,13:27,14:25,15:23,16:20,17:16,18:14,19:11,20:8,21:6,22:3,23:2};
 var DOW_NAMES = ["일","월","화","수","목","금","토"];
-var WEEKEND_WAGE_MULT = 1.2; /* 주말 근무 수당 +20% */
-var HOLIDAY_WAGE_MULT = 1.5; /* 공휴일 근무 수당 1.5배 (주말과 겹치면 큰 쪽만 적용) */
+/* 가산수당 (근로기준법 제56조): 상시 5인 이상 사업장만 연장·야간·휴일근로 50% 가산.
+   상시근로자 수는 정규직 기준이 아니라 알바·단시간도 1인으로 세며,
+   최근 7일 일별 실제 근무 인원의 평균(연인원/가동일수)이 5.0 이상이면 적용된다.
+   주말 근무 자체는 가산 사유가 아니다(주휴일 근무는 5인 이상일 때 휴일근로 가산). */
+var PREMIUM_RATE = 0.5, FIVE_PLUS_THRESHOLD = 5, WORKER_AVG_DAYS = 7;
 /* 공휴일 달력: 음력 명절은 게임 달력상 고정 날짜로 단순화 (설날 2/16~18, 추석 9/24~26) */
 var HOLIDAYS = {
   "1-1":{name:"신정",type:"holiday"},
@@ -277,6 +281,7 @@ var HOLIDAYS = {
   "2-17":{name:"설날",type:"seollal",index:2,main:true},
   "2-18":{name:"설날 연휴",type:"seollal",index:3},
   "3-1":{name:"삼일절",type:"holiday"},
+  "5-1":{name:"근로자의 날",type:"labor"},
   "5-5":{name:"어린이날",type:"holiday"},
   "6-6":{name:"현충일",type:"holiday"},
   "8-15":{name:"광복절",type:"holiday"},
@@ -296,11 +301,11 @@ var SHIFTS = [
   {id:"mid",   name:"미들", desc:"12~17시"},
   {id:"close", name:"마감", desc:"17시~마감"}
 ];
-var EXP_TIERS = [
+var EXP_TIERS = [ /* 희망 시급은 최저임금(10,320원) 근처로 압축: 무경력 10,320~10,600, 경력자 10,800~11,500, 베테랑 12,000 안팎 */
   {id:0,name:"무경력",    stat:[34,52], wageAdd:0},
-  {id:1,name:"경력 6개월",stat:[46,64], wageAdd:650},
-  {id:2,name:"경력 1년",  stat:[56,76], wageAdd:1350},
-  {id:3,name:"경력 3년+", stat:[68,90], wageAdd:2300}
+  {id:1,name:"경력 6개월",stat:[46,64], wageAdd:250},
+  {id:2,name:"경력 1년",  stat:[56,76], wageAdd:600},
+  {id:3,name:"경력 3년+", stat:[68,90], wageAdd:1000}
 ];
 var GRADES = [
   {name:"동네 카페",      rep:0,  cum:0,        rentMonthly:3000000},
@@ -519,15 +524,15 @@ var STAFF_CHARS = [
   quote:"말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
   line:"정해진 시간에 오는 게 기본이라고 생각해요. 마감 정산도 꼼꼼히 맞추는 편입니다."},
  {id:"lee-jimin",name:"이지민",female:true,age:"30대 초반",exp:2,pref:"mid",tags:["꼼꼼함","예민"],
-  sp:[56,66],ki:[62,72],di:[78,88],wageAdd:100,iNo:0.02,fNo:0.01,stress:1.35,recover:0.9,fatigue:1.05,absentM:0.7,lateM:0.7,loyalty:56,helpLoy:1.2,
+  sp:[56,66],ki:[62,72],di:[78,88],wageAdd:50,iNo:0.02,fNo:0.01,stress:1.35,recover:0.9,fatigue:1.05,absentM:0.7,lateM:0.7,loyalty:56,helpLoy:1.2,
   quote:"주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
   line:"레시피랑 재고는 정확하게 관리해요. 다만 피크 때 혼자 두시면 금방 지칠 것 같아요."},
  {id:"choi-hyunwoo",name:"최현우",female:false,age:"20대 후반",exp:3,pref:"mid",tags:["경력 바리스타","자신감"],
-  sp:[78,90],ki:[72,84],di:[55,68],wageAdd:900,iNo:0.22,fNo:0.12,stress:0.95,recover:1,fatigue:1,absentM:1.1,lateM:1,loyalty:48,helpLoy:1,
+  sp:[78,90],ki:[72,84],di:[55,68],wageAdd:350,iNo:0.22,fNo:0.12,stress:0.95,recover:1,fatigue:1,absentM:1.1,lateM:1,loyalty:48,helpLoy:1,
   quote:"라떼아트 대회 입상 경력 있어요. 조건만 맞으면 오래 일하고 싶습니다.",
   line:"실력은 자신 있어요. 대신 시급이랑 근무 조건은 확실히 맞춰주셨으면 해요. 다른 곳 제안도 받고 있어서요."},
  {id:"jung-mikyung",name:"정미경",female:true,age:"40대 초반",exp:2,pref:"open",tags:["성실","책임감"],
-  sp:[54,64],ki:[68,80],di:[90,97],wageAdd:100,iNo:0.005,fNo:0.002,stress:0.95,recover:1,fatigue:1,absentM:0.25,lateM:0.35,loyalty:68,helpLoy:1,
+  sp:[54,64],ki:[68,80],di:[90,97],wageAdd:50,iNo:0.005,fNo:0.002,stress:0.95,recover:1,fatigue:1,absentM:0.25,lateM:0.35,loyalty:68,helpLoy:1,
   quote:"아이 키우면서 일해왔어요. 약속한 시간은 꼭 지킵니다.",
   line:"오픈 준비부터 마감까지, 맡은 시간대는 책임지고 해요. 오래 일할 곳을 찾고 있어요."},
  {id:"han-sora",name:"한소라",female:true,age:"20대 중반",exp:1,pref:"close",tags:["자유분방","분위기메이커"],
@@ -535,15 +540,15 @@ var STAFF_CHARS = [
   quote:"손님들이랑 금방 친해져요! 스케줄은 좀 유동적으로 부탁드려요.",
   line:"분위기 살리는 건 자신 있어요. 아, 근데 가끔 일정이 갑자기 바뀔 수도 있어요. 그건 감안해 주세요."},
  {id:"kang-taemin",name:"강태민",female:false,age:"30대 중반",exp:3,pref:"mid",tags:["전직 매니저","책임감"],
-  sp:[74,86],ki:[70,82],di:[82,92],wageAdd:1100,iNo:0.06,fNo:0.03,stress:0.85,recover:1.1,fatigue:0.95,absentM:0.5,lateM:0.5,loyalty:62,helpLoy:1,calm:true,
+  sp:[74,86],ki:[70,82],di:[82,92],wageAdd:450,iNo:0.06,fNo:0.03,stress:0.85,recover:1.1,fatigue:0.95,absentM:0.5,lateM:0.5,loyalty:62,helpLoy:1,calm:true,
   quote:"프랜차이즈 매니저 출신입니다. 피크 운영이랑 신입 교육 맡겨주세요.",
   line:"바쁠 때일수록 동선과 역할 분담이 중요해요. 같이 일하는 친구들 케어도 제가 할게요."},
  {id:"yoon-dohyun",name:"윤도현",female:false,age:"20대 중반",exp:0,pref:"close",tags:["느긋함","여유"],
-  sp:[34,46],ki:[52,64],di:[38,52],wageAdd:-300,iNo:0.15,fNo:0.10,stress:0.6,recover:1.2,fatigue:0.9,absentM:1.3,lateM:1.8,loyalty:50,helpLoy:1,
+  sp:[34,46],ki:[52,64],di:[38,52],wageAdd:-50,iNo:0.15,fNo:0.10,stress:0.6,recover:1.2,fatigue:0.9,absentM:1.3,lateM:1.8,loyalty:50,helpLoy:1,
   quote:"급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
   line:"속도는 솔직히 느린 편이에요. 대신 스트레스 받아서 그만두는 일은 없을 거예요."},
  {id:"oh-youngja",name:"오영자",female:true,age:"50대 초반",exp:3,pref:"open",tags:["베테랑","푸근함"],
-  sp:[44,56],ki:[86,96],di:[88,96],wageAdd:200,iNo:0.005,fNo:0.002,stress:0.8,recover:1,fatigue:1.05,absentM:0.25,lateM:0.35,loyalty:75,helpLoy:1,repBonus:true,
+  sp:[44,56],ki:[86,96],di:[88,96],wageAdd:100,iNo:0.005,fNo:0.002,stress:0.8,recover:1,fatigue:1.05,absentM:0.25,lateM:0.35,loyalty:75,helpLoy:1,repBonus:true,
   quote:"동네 장사 오래 했어요. 단골 얼굴은 다 외웁니다.",
   line:"손님 한 분 한 분 챙기는 게 제 일이에요. 느려도, 오시는 분들 기분 좋게 해드릴게요."},
  {id:"shin-chaewon",name:"신채원",female:true,age:"20대 중반",exp:1,pref:"mid",tags:["예민","섬세"],
@@ -555,19 +560,19 @@ var STAFF_CHARS = [
   quote:"낮에는 다른 일을 하고 저녁에 옵니다. 맡은 시간은 성실히 해요.",
   line:"투잡이라 긴 근무는 체력이 달려요. 시간대만 무리 없이 짜주시면 오래 일할게요."},
  {id:"moon-jihoon",name:"문지훈",female:false,age:"20대 초반",exp:1,pref:"open",tags:["운동부 출신","에너지"],
-  sp:[82,94],ki:[54,66],di:[60,74],wageAdd:100,iNo:0.04,fNo:0.03,stress:0.85,recover:1.4,fatigue:0.7,absentM:0.9,lateM:0.9,loyalty:54,helpLoy:1,
+  sp:[82,94],ki:[54,66],di:[60,74],wageAdd:50,iNo:0.04,fNo:0.03,stress:0.85,recover:1.4,fatigue:0.7,absentM:0.9,lateM:0.9,loyalty:54,helpLoy:1,
   quote:"체력 하나는 자신 있습니다. 피크 시간대 맡겨주세요!",
   line:"주문 밀려도 몸이 먼저 움직여요. 응대 멘트만 알려주시면 바로 적응할게요."},
  {id:"lee-harin",name:"이하린",female:true,age:"20대 중반",exp:1,pref:"mid",tags:["SNS 감성","친절"],
-  sp:[50,60],ki:[78,90],di:[55,68],wageAdd:100,iNo:0.10,fNo:0.07,stress:1.05,recover:1.2,fatigue:1,absentM:1,lateM:1.1,loyalty:52,helpLoy:1,sns:true,
+  sp:[50,60],ki:[78,90],di:[55,68],wageAdd:50,iNo:0.10,fNo:0.07,stress:1.05,recover:1.2,fatigue:1,absentM:1,lateM:1.1,loyalty:52,helpLoy:1,sns:true,
   quote:"카페 인스타 운영, 제가 맡으면 팔로워 늘릴 수 있어요. 사진 각도 좀 보거든요.",
   line:"손님 응대도 좋아하고, 매장 사진 찍어 올리는 것도 좋아해요. 대신 가끔 일정이 겹칠 수 있어요."},
  {id:"jung-woojin",name:"정우진",female:false,age:"30대 초반",exp:3,pref:"open",tags:["전직 호텔리어","격식 있는 응대"],
-  sp:[62,74],ki:[92,98],di:[85,94],wageAdd:1200,iNo:0.02,fNo:0.01,stress:0.8,recover:1,fatigue:0.95,absentM:0.4,lateM:0.4,loyalty:66,helpLoy:1,repBonus:true,
+  sp:[62,74],ki:[92,98],di:[85,94],wageAdd:500,iNo:0.02,fNo:0.01,stress:0.8,recover:1,fatigue:0.95,absentM:0.4,lateM:0.4,loyalty:66,helpLoy:1,repBonus:true,
   quote:"호텔에서 6년 일했습니다. 손님 한 분 한 분, 격식 있게 모시는 게 몸에 배었어요.",
   line:"진상 손님이 와도 표정 관리 하나는 자신 있습니다. 대신 시급은 경력만큼 맞춰주셨으면 해요."},
  {id:"choi-yuna",name:"최유나",female:true,age:"20대 중반",exp:2,pref:"mid",tags:["라떼아트 장인","섬세"],
-  sp:[58,70],ki:[80,90],di:[70,82],wageAdd:500,iNo:0.05,fNo:0.04,stress:1.2,recover:0.85,fatigue:1.6,absentM:0.9,lateM:0.8,loyalty:56,helpLoy:1.3,repBonus:true,longRisk:true,
+  sp:[58,70],ki:[80,90],di:[70,82],wageAdd:250,iNo:0.05,fNo:0.04,stress:1.2,recover:0.85,fatigue:1.6,absentM:0.9,lateM:0.8,loyalty:56,helpLoy:1.3,repBonus:true,longRisk:true,
   quote:"라떼아트 사진 찍어 가시는 손님이 많아요. 한 잔 한 잔 정성 들이는 편입니다.",
   line:"음료 퀄리티는 자신 있어요. 다만 체력이 약해서 긴 근무는 조금 힘들어요."},
  {id:"kim-minjae",name:"김민재",female:false,age:"20대 중반",exp:1,pref:"open",tags:["군 전역","성실"],
@@ -575,19 +580,19 @@ var STAFF_CHARS = [
   quote:"전역한 지 얼마 안 됐습니다. 지시하시면 바로바로 움직일게요.",
   line:"시간 약속은 칼같이 지킵니다. 응대 멘트만 알려주시면 그대로 외워서 할게요."},
  {id:"seo-jihye",name:"서지혜",female:true,age:"40대 초반",exp:2,pref:"open",tags:["전직 교사","꼼꼼함"],
-  sp:[52,62],ki:[66,78],di:[95,99],wageAdd:300,iNo:0.01,fNo:0.005,stress:0.9,recover:1,fatigue:1,absentM:0.3,lateM:0.3,loyalty:68,helpLoy:1,nag:true,
+  sp:[52,62],ki:[66,78],di:[95,99],wageAdd:150,iNo:0.01,fNo:0.005,stress:0.9,recover:1,fatigue:1,absentM:0.3,lateM:0.3,loyalty:68,helpLoy:1,nag:true,
   quote:"교사 출신이라 재고랑 장부 정리는 자신 있어요. 아이들 가르치던 버릇이 남아서 잔소리가 좀 많을 수 있어요.",
   line:"발주나 정산 맡기시면 오차 없이 해드릴게요. 대신 동료들한테 쓴소리를 가끔 합니다."},
  {id:"lim-jaehyun",name:"임재현",female:false,age:"20대 중반",exp:0,pref:"close",tags:["음악 전공","감성"],
-  sp:[40,52],ki:[72,84],di:[42,56],wageAdd:-200,iNo:0.12,fNo:0.08,stress:0.7,recover:1.2,fatigue:0.9,absentM:1.2,lateM:1.5,loyalty:50,helpLoy:1,repBonus:true,
+  sp:[40,52],ki:[72,84],di:[42,56],wageAdd:0,iNo:0.12,fNo:0.08,stress:0.7,recover:1.2,fatigue:0.9,absentM:1.2,lateM:1.5,loyalty:50,helpLoy:1,repBonus:true,
   quote:"음악 전공이에요. 매장 플레이리스트, 제가 짜면 분위기가 달라져요.",
   line:"속도는 느린 편이지만 손님들이 오래 머무는 분위기는 잘 만들어요. 지각은… 노력할게요."},
  {id:"jo-eunbi",name:"조은비",female:true,age:"30대 초반",exp:2,pref:"mid",tags:["배달라이더 출신","빠른 손"],
-  sp:[80,92],ki:[60,72],di:[78,90],wageAdd:300,iNo:0.02,fNo:0.01,stress:0.9,recover:1.1,fatigue:0.9,absentM:0.5,lateM:0.5,loyalty:60,helpLoy:1,deliveryPack:true,
+  sp:[80,92],ki:[60,72],di:[78,90],wageAdd:150,iNo:0.02,fNo:0.01,stress:0.9,recover:1.1,fatigue:0.9,absentM:0.5,lateM:0.5,loyalty:60,helpLoy:1,deliveryPack:true,
   quote:"배달 라이더 출신이라 포장이랑 동선은 몸이 기억해요. 배달 몰릴 때 맡겨주세요.",
   line:"주문 밀려도 손이 먼저 움직여요. 배달 포장 안 새게 하는 법도 다 알아요."},
  {id:"kang-minho",name:"강민호",female:false,age:"50대 후반",exp:1,pref:"open",tags:["은퇴 후 소일거리","푸근함"],
-  sp:[36,46],ki:[88,96],di:[84,94],wageAdd:-100,iNo:0,fNo:0,stress:0.65,recover:1,fatigue:1.1,absentM:0.2,lateM:0.2,loyalty:85,helpLoy:1,repBonus:true,
+  sp:[36,46],ki:[88,96],di:[84,94],wageAdd:-50,iNo:0,fNo:0,stress:0.65,recover:1,fatigue:1.1,absentM:0.2,lateM:0.2,loyalty:85,helpLoy:1,repBonus:true,
   quote:"은퇴하고 소일거리 찾다가 왔어요. 젊은 사장님 가게, 단골들 얼굴 외우는 건 자신 있습니다.",
   line:"속도는 젊은 친구들 못 따라가지만, 약속은 꼭 지킵니다. 오래오래 일하고 싶어요."}
 ];
@@ -679,6 +684,8 @@ function migrateStaffChars(S){
       if(!c.charId||used[c.charId]||seen[c.charId]){candOk=false;break;}
       seen[c.charId]=true;
       if(!c.tags){ch=charOf(c);c.tags=ch?ch.tags.slice():[];}
+      if(c.wage> WAGE_CAP||c.wage<MIN_WAGE){ch=charOf(c);
+        c.wage=clamp(Math.round((wageFor(c.exp,(c.speed+c.kind+c.diligence)/3)+(ch?ch.wageAdd:0))/10)*10,MIN_WAGE,WAGE_CAP);}
     }
   }
   if(!candOk)refreshCandidates(S,Math.random);
@@ -899,8 +906,8 @@ function updateQuitMeter(staff,dtMin){
   return staff.quitMeter>=limit;
 }
 function wageFor(exp,avgStat){
-  var w=MIN_WAGE+EXP_TIERS[exp].wageAdd+Math.max(0,avgStat-50)*30;
-  return clamp(Math.round(w/10)*10,MIN_WAGE,14200);
+  var w=MIN_WAGE+EXP_TIERS[exp].wageAdd+Math.max(0,avgStat-50)*12;
+  return clamp(Math.round(w/10)*10,MIN_WAGE,12000);
 }
 function attendanceRoll(diligence,rng,opts){
   rng=rng||Math.random; opts=opts||{};
@@ -928,7 +935,7 @@ function genCandidate(rng,usedNames,seq){
   var prefs=["open","mid","close"];
   var shifts={open:false,mid:false,close:false}; shifts[ch.pref]=true;
   if(rng()<0.45)shifts[pick(rng,prefs)]=true;
-  var wage=clamp(Math.round((wageFor(ch.exp,avg)+ch.wageAdd)/10)*10,MIN_WAGE,15500);
+  var wage=clamp(Math.round((wageFor(ch.exp,avg)+ch.wageAdd)/10)*10,MIN_WAGE,WAGE_CAP);
   return {id:"c"+seq+"_"+Math.floor(rng()*1e6),charId:ch.id,name:ch.name,female:ch.female,
     age:ch.age,exp:ch.exp,speed:speed,kind:kind,diligence:diligence,
     wage:wage,pref:ch.pref,shifts:shifts,tags:ch.tags.slice(),
@@ -984,7 +991,9 @@ function settleReport(S){
     month:dtR.month,date:dtR.date,dow:dtR.dow,dowName:dtR.dowName,isWeekend:dtR.isWeekend,
     dateLabel:dtR.month+"월 "+dtR.date+"일 "+dtR.dowName+"요일"+(dtR.holidayName?" · "+dtR.holidayName:(dtR.isWeekend?" (주말)":"")),
     bandRev:bandRev,bandShare:bandShare,peakBand:peakBand,
-    weekendPremium:Math.round(t.weekendPremium||0),holidayPremium:Math.round(t.holidayPremium||0),
+    holidayPremium:Math.round(t.holidayPremium||0),nightPremium:Math.round(t.nightPremium||0),
+    overtimePremium:Math.round(t.overtimePremium||0),laborDayPay:Math.round(t.laborDayPay||0),
+    workerAvg:Math.round(regularWorkerAvg(S)*10)/10,fivePlus:isFivePlus(S),
     weeklyHolidayPay:Math.round(t.weeklyHolidayPay||0),
     weeklyHolidayDetails:t.weeklyHolidayDetails||[],
     holidayName:dtR.holidayName||null,isHoliday:!!dtR.isHoliday,
@@ -1028,7 +1037,7 @@ function offlineEstimate(S,elapsedSec){
   for(var i=0;i<S.staff.length;i++){
     var sh=scheduledHours(S.staff[i],S.openHour,S.closeHour);
     capPerHour+=staffRate(S.staff[i],MACHINES[S.machine].mult)*60*(sh/openH);
-    wagePerHour+=S.staff[i].wage*wageMultForDay(S)*(S.staff[i].weekendWork===false&&dateOfDay(S).isWeekend?0:1)*(sh/openH);
+    wagePerHour+=staffDayWageEstimate(S,S.staff[i],S.day)/openH;
   }
   var served=Math.min(avgDemand*trustDemandMult(S),capPerHour)*0.92;
   var stockCups=Infinity, avgUse=avgMenuUse(S);
@@ -1070,15 +1079,15 @@ function emptyToday(){return {revenue:0,dwell:0,tips:0,cogs:0,wages:0,served:0,l
   purchase:0,waste:0,dessertRev:0,deliveryRev:0,deliveryCommission:0,deliveryFeeShare:0,
   deliveryOrders:0,deliveryCancelled:0,turnedAway:0,stockoutMin:0,
   promoDiscount:0,promoCost:0,couponCost:0,eventCost:0,stampFree:0,longWait:0,stockLeft:0,deliveryLate:0,reviewsMade:0,
-  bandRev:{morning:0,lunch:0,afternoon:0,evening:0},weekendPremium:0,holidayPremium:0,weeklyHolidayPay:0,weeklyHolidayDetails:[],ownerDutyMin:0,
+  bandRev:{morning:0,lunch:0,afternoon:0,evening:0},holidayPremium:0,nightPremium:0,overtimePremium:0,laborDayPay:0,weeklyHolidayPay:0,weeklyHolidayDetails:[],ownerDutyMin:0,
   closedMin:0,closedPeakMin:0,closedLeft:0,trustDelta:0,menuSales:{}};}
 function makeStaffFromCandidate(c,day,offerWage){
   var ch=charOf(c);
-  var wage=offerWage||c.wage;
+  var wage=Math.max(MIN_WAGE,offerWage||c.wage); /* 최저임금 미만 제시는 법 위반이라 하한 고정 */
   var ratio=c.wage?wage/c.wage:1;
   var loyalty=(ch?ch.loyalty:52)+(ratio>1.03?8:(ratio<0.97?-6:0));
   return {id:c.id,charId:c.charId||(ch?ch.id:null),name:c.name,female:c.female,age:c.age,exp:c.exp,
-    speed:c.speed,kind:c.kind,diligence:c.diligence,wage:wage,desiredWage:c.wage,pref:c.pref,
+    speed:c.speed,kind:c.kind,diligence:c.diligence,wage:wage,desiredWage:Math.max(MIN_WAGE,c.wage),pref:c.pref,
     tags:(c.tags||(ch?ch.tags:[])).slice(),
     shifts:{open:!!c.shifts.open,mid:!!c.shifts.mid,close:!!c.shifts.close},
     stress:8,fatigue:0,loyalty:clamp(loyalty,0,100),tenureDays:0,quitMeter:0,
@@ -1111,9 +1120,9 @@ function newGame(keep){
       timeSale:false,eventUntilDay:0,eventCooldownUntilDay:0,eventName:""},
     calendarStartDoy:60,acMode:"comfort",ledLevel:0,neighborRel:50,smokingZone:false,
     opsCooldowns:{},lastOpsEventId:null,opsEventAtMin:-1,fixedMonthAcc:null,holidayBonusKeys:{},lastDrunkDay:-99,drunkEventAtMin:-1,demandBoostUntilDay:0,demandBoostMult:1,seatBlockUntilAbs:0,staffBond:null,regularBond:null,examLeave:null,pendingOpsStaffId:null,pendingOpsStaffId2:null,
-    powerOutUntilAbs:0,acBrokenUntilDay:0,closedEarlyDay:0};
+    powerOutUntilAbs:0,acBrokenUntilDay:0,closedEarlyDay:0,workerCountHistory:[],fivePlusState:false};
   var first=makeStaffFromCandidate({id:"s_first",charId:"kim-seoyeon",name:"김서연",female:true,age:"20대 초반",exp:1,
-    speed:56,kind:78,diligence:64,wage:11000,pref:"open",tags:["활발","친절"],
+    speed:56,kind:78,diligence:64,wage:10700,pref:"open",tags:["활발","친절"],
     shifts:{open:true,mid:true,close:false}},1);
   first.loyalty=58; first.trainingUntilDay=0;
   S.staff.push(first);
@@ -1148,11 +1157,16 @@ function startDay(S,rng,first){
     pushLog(S,null,"할인 쿠폰 행사가 끝났습니다.","imp");S.promo.coupon=null;}
   ensureFixedOps(S);
   var dt0=dateOfDay(S), dtTomorrow=dateOfDay(S,S.day+1);
-  if(dt0.isMajorHoliday)pushLog(S,null,dt0.holidayName+"입니다. 배달 주문이 폭증할 수 있으니 재고와 인원을 확인하세요. 근무 알바에게는 공휴일 수당 1.5배가 붙어요.","imp");
-  else if(dt0.isHoliday)pushLog(S,null,dt0.holidayName+" 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘고, 근무 알바에게는 공휴일 수당 1.5배가 붙어요.","imp");
+  checkFivePlusTransition(S);
+  if(dt0.isLaborDay){
+    var laborPay=applyLaborDayPay(S);
+    pushLog(S,null,"근로자의 날입니다. 인원수와 무관한 유급휴일이라 소정근로시간만큼 유급 처리되고"+(laborPay?" (총 "+won(laborPay)+")":"")+", 근무하면 근로분이 추가로 지급돼요"+(isFivePlus(S)?". 상시 5인 이상이라 휴일근로 가산 50%도 붙습니다.":"."),"imp");
+  }
+  else if(dt0.isMajorHoliday)pushLog(S,null,dt0.holidayName+"입니다. 배달 주문이 폭증할 수 있으니 재고와 인원을 확인하세요."+(isFivePlus(S)?" 상시 5인 이상이라 휴일근로 가산 50%가 붙어요.":""),"imp");
+  else if(dt0.isHoliday)pushLog(S,null,dt0.holidayName+" 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘어요."+(isFivePlus(S)?" 상시 5인 이상이라 휴일근로 가산 50%가 붙어요.":""),"imp");
   else if(dtTomorrow.isMajorHoliday)pushLog(S,null,"내일은 "+dtTomorrow.holidayName+"입니다. 배달 주문이 몰릴 수 있어요. 재고를 미리 채워 두세요.","imp");
   else if(dtTomorrow.isHoliday)pushLog(S,null,"내일은 "+dtTomorrow.holidayName+" 공휴일입니다. 주말 패턴으로 손님이 늘 수 있어요.","imp");
-  if(dt0.isWeekend&&!dt0.isHoliday)pushLog(S,null,"주말 영업입니다. 브런치~오후 매장과 배달 주문이 몰리고, 근무 알바에게는 주말 수당 +20%가 붙어요.","imp");
+  if(dt0.isWeekend&&!dt0.isHoliday)pushLog(S,null,"주말 영업입니다. 브런치~오후 매장과 배달 주문이 몰려요."+(dt0.dow===0&&isFivePlus(S)?" 일요일은 주휴일이라 근무 시 휴일근로 가산 50%가 붙습니다.":""),"imp");
   else if(dt0.dow===1&&!dt0.isHoliday)pushLog(S,null,"월요일은 전체적으로 한산한 편입니다. 재고와 스케줄을 점검하기 좋은 날이에요.","");
   else if(dt0.dow===5)pushLog(S,null,"금요일입니다. 저녁 시간대 손님이 늘어날 수 있어요.","imp");
   S.opsEventAtMin=(S.day>=2&&rng()<0.45)?rndi(rng,(S.openHour+2)*60,Math.max((S.openHour+3)*60,(S.closeHour-2)*60)):-1;
@@ -1777,14 +1791,15 @@ function stepGame(S,dtMin,rng,events){
     var st=S.staff[i];
     if(ws.indexOf(st)>=0){
       st.workedToday=true;
-      var wageMult=wageMultForDay(S);
-      var baseWageMin=st.wage/60*dtMin;
-      S.today.wages+=baseWageMin*wageMult;
+      var dtW=dateOfDay(S);
+      var prem=premiumBreakdown({wage:st.wage,minutes:dtMin,clockMin:S.clockMin,
+        fivePlus:isFivePlus(S),holidayWork:(dtW.isHoliday||dtW.dow===0),
+        weekWorkMinBefore:st.weekWorkMin||0});
+      S.today.wages+=prem.total;
+      S.today.holidayPremium=(S.today.holidayPremium||0)+prem.holiday;
+      S.today.nightPremium=(S.today.nightPremium||0)+prem.night;
+      S.today.overtimePremium=(S.today.overtimePremium||0)+prem.overtime;
       st.weekWorkMin=(st.weekWorkMin||0)+dtMin;
-      if(dateOfDay(S).isWeekend)S.today.weekendPremium=(S.today.weekendPremium||0)+baseWageMin*(WEEKEND_WAGE_MULT-1);
-      if(dateOfDay(S).isHoliday)
-        S.today.holidayPremium=(S.today.holidayPremium||0)+
-          baseWageMin*(wageMult-1-(dateOfDay(S).isWeekend?(WEEKEND_WAGE_MULT-1):0));
       var ch=charOf(st);
       st.fatigue=clamp(st.fatigue+dtMin*0.09*(1+Math.max(0,load-3)*0.08)*(ch?ch.fatigue:1)*(weekendNow?1.1:1),0,100);
       var sd=stressDelta(load,dtMin);
@@ -1874,6 +1889,7 @@ function endDay(S,rng,events){
     if(S.today.weeklyHolidayPay>0)
       pushLog(S,events,"주휴수당 "+won(S.today.weeklyHolidayPay)+"이 인건비에 합산됐습니다. (주 15시간 이상 근무자)","imp");
   }
+  recordWorkerCount(S); /* 상시근로자 산정: 오늘 실제 근무 인원 기록 */
   var report=settleReport(S);
   ensureFixedOps(S);
   var fx=report.fixed;
@@ -1920,7 +1936,7 @@ function endDay(S,rng,events){
       st.exp++;st.speed=clamp(st.speed+3,0,97);st.kind=clamp(st.kind+3,0,97);
       pushLog(S,events,st.name+" 님의 경력이 쌓였습니다. ("+EXP_TIERS[st.exp].name+")","good");
     }
-    if(!raiseReq&&((st.tenureDays>=7&&st.loyalty<72&&st.wage<market+400)||
+    if(!raiseReq&&((st.tenureDays>=7&&st.loyalty<72&&st.wage<market+200)||
        (st.charId==="choi-hyunwoo"&&st.tenureDays>=3&&st.wage<(st.desiredWage||st.wage)))&&rng()<0.3)
       raiseReq=st.id;
   }
@@ -1952,8 +1968,8 @@ function endDay(S,rng,events){
     var s2=S.staff[j];
     for(var m=0;m<SHIFTS.length;m++){
       var att=s2.attendance[SHIFTS[m].id];
-      if(att&&att.status==="absent")
-        pushLog(S,events,s2.name+" 님이 "+SHIFTS[m].name+" 시간대에 무단 결근했습니다.","bad");
+      if(att&&att.status==="absent"){s2.weekAbsent=true; /* 개근 요건: 결근한 주는 주휴수당 미지급 */
+        pushLog(S,events,s2.name+" 님이 "+SHIFTS[m].name+" 시간대에 무단 결근했습니다. 이번 주 주휴수당은 지급되지 않아요.","bad");}
       else if(att&&att.status==="late")
         pushLog(S,events,s2.name+" 님이 "+SHIFTS[m].name+" 시간대에 "+att.lateMin+"분 지각 예정입니다.","imp");
     }
@@ -2272,14 +2288,110 @@ function dateOfDay(S,day){
     isWeekend:(dow===0||dow===6),
     holiday:hol,holidayName:hol?hol.name:null,holidayType:hol?hol.type:null,
     holidayIndex:hol?(hol.index||0):0,holidayMain:!!(hol&&hol.main),
-    isHoliday:!!hol,isMajorHoliday:!!(hol&&(hol.type==="seollal"||hol.type==="chuseok")),
+    isHoliday:!!hol,isLaborDay:!!(hol&&hol.type==="labor"),isMajorHoliday:!!(hol&&(hol.type==="seollal"||hol.type==="chuseok")),
     season:(d.getUTCMonth()+1>=6&&d.getUTCMonth()+1<=8)?"summer":
       (d.getUTCMonth()+1===12||d.getUTCMonth()+1<=2)?"winter":
       (d.getUTCMonth()+1>=3&&d.getUTCMonth()+1<=5)?"spring":"autumn"};
 }
-function wageMultForDay(S,day){
+/* ---- 가산수당 엔진 (근로기준법 제56조) ---- */
+/* 오늘 실제로 근무하는(예정 포함) 인원: 단시간 근무자도 1인, 사장은 제외 */
+function todayWorkerCount(S){
+  var dt=dateOfDay(S), n=0;
+  S.staff.forEach(function(st){
+    if(st.startDay&&st.startDay>S.day)return;
+    if(st.weekendWork===false&&dt.isWeekend)return;
+    var scheduled=SHIFTS.filter(function(sh){return st.shifts[sh.id];});
+    if(S.examLeave&&S.examLeave.staffId===st.id&&S.day<=S.examLeave.untilDay)
+      scheduled=scheduled.filter(function(sh){return sh.id!==S.examLeave.shiftOff;});
+    if(!scheduled.length)return;
+    var allAbsent=scheduled.every(function(sh){
+      var att=st.attendance&&st.attendance[sh.id];return att&&att.status==="absent";});
+    if(!allAbsent)n++;
+  });
+  return n;
+}
+/* 상시근로자 평균: 최근 7일(완료된 날 + 오늘) 일별 실제 근무 인원의 평균 */
+function regularWorkerAvg(S){
+  var hist=(S.workerCountHistory||[]).slice(-(WORKER_AVG_DAYS-1));
+  var counts=hist.map(function(h){return h.count;});
+  counts.push(todayWorkerCount(S));
+  var sum=counts.reduce(function(a,b){return a+b;},0);
+  return counts.length?sum/counts.length:0;
+}
+function isFivePlus(S){return regularWorkerAvg(S)>=FIVE_PLUS_THRESHOLD-1e-9;}
+function recordWorkerCount(S){
+  if(!Array.isArray(S.workerCountHistory))S.workerCountHistory=[];
+  var count=S.staff.filter(function(st){return st.workedToday;}).length;
+  S.workerCountHistory=S.workerCountHistory.filter(function(h){return h.day!==S.day;});
+  S.workerCountHistory.push({day:S.day,count:count});
+  S.workerCountHistory=S.workerCountHistory.slice(-14);
+  return count;
+}
+function checkFivePlusTransition(S){
+  var now=isFivePlus(S);
+  if(S.fivePlusState===undefined){S.fivePlusState=now;return now;}
+  if(now&&!S.fivePlusState)
+    pushLog(S,null,"상시근로자 평균이 "+regularWorkerAvg(S).toFixed(1)+"명이 되어 상시 5인 이상 사업장이 됐습니다. 이제 연장·야간·휴일근로에 50% 가산수당이 붙어요.","imp");
+  else if(!now&&S.fivePlusState)
+    pushLog(S,null,"상시근로자 평균이 "+regularWorkerAvg(S).toFixed(1)+"명으로 내려가 5인 미만 사업장이 됐습니다. 연장·야간·휴일 가산수당은 적용되지 않아요.","imp");
+  S.fivePlusState=now;
+  return now;
+}
+/* 야간근로(22:00~06:00)에 겹치는 분 */
+function nightMinutes(clockMin,minutes){
+  var end=clockMin+minutes,total=0;
+  [[0,360],[1320,1440],[1440,1800]].forEach(function(w){
+    total+=Math.max(0,Math.min(end,w[1])-Math.max(clockMin,w[0]));});
+  return total;
+}
+/* 분 단위 임금 계산: 기본급 + (5인 이상일 때만) 휴일·야간·연장 각 50% 가산, 중복 가산 각각 적용 */
+function premiumBreakdown(o){
+  var perMin=o.wage/60, base=perMin*o.minutes;
+  var holiday=0,night=0,overtime=0;
+  if(o.fivePlus){
+    if(o.holidayWork)holiday=base*PREMIUM_RATE;
+    night=perMin*nightMinutes(o.clockMin,o.minutes)*PREMIUM_RATE;
+    var otMin=clamp((o.weekWorkMinBefore||0)+o.minutes-40*60,0,o.minutes);
+    overtime=perMin*otMin*PREMIUM_RATE;
+  }
+  return {base:base,holiday:holiday,night:night,overtime:overtime,
+    total:base+holiday+night+overtime};
+}
+/* 근로자의 날 유급휴일분: 소정근로시간만큼 인원수와 무관하게 지급 (근무분은 별도) */
+function laborDayPayFor(S,st,day){
   var dt=dateOfDay(S,day);
-  return Math.max(dt.isWeekend?WEEKEND_WAGE_MULT:1,dt.isHoliday?HOLIDAY_WAGE_MULT:1);
+  if(!dt.isLaborDay)return 0;
+  return Math.round(st.wage*scheduledDayHours(S,st,day||S.day));
+}
+function applyLaborDayPay(S){
+  var total=0;
+  S.staff.forEach(function(st){
+    var pay=laborDayPayFor(S,st,S.day);
+    if(pay>0){total+=pay;S.today.wages+=pay;
+      S.today.laborDayPay=(S.today.laborDayPay||0)+pay;}
+  });
+  return total;
+}
+/* 알바 1명의 하루 예상 인건비 (가산·근로자의 날 유급분 포함, weekHoursBefore=그 주 이전 누적시간) */
+function staffDayWageEstimate(S,st,day,weekHoursBefore){
+  day=day||S.day;
+  var dt=dateOfDay(S,day);
+  if(st.startDay&&st.startDay>day)return 0;
+  if(st.weekendWork===false&&dt.isWeekend)return laborDayPayFor(S,st,day);
+  var openH=(day===S.day?S.openHour:(S.pendingOpen||S.openHour));
+  var closeH=(day===S.day?S.closeHour:(S.pendingClose||S.closeHour));
+  var total=laborDayPayFor(S,st,day), workedMin=(weekHoursBefore||0)*60;
+  SHIFTS.forEach(function(sh){
+    if(!st.shifts[sh.id])return;
+    if(S.examLeave&&S.examLeave.staffId===st.id&&day<=S.examLeave.untilDay&&S.examLeave.shiftOff===sh.id)return;
+    var w=shiftWindow(sh.id,openH,closeH), mins=Math.max(0,w[1]-w[0]);
+    if(!mins)return;
+    var prem=premiumBreakdown({wage:st.wage,minutes:mins,clockMin:w[0],
+      fivePlus:isFivePlus(S),holidayWork:(dt.isHoliday||dt.dow===0),
+      weekWorkMinBefore:workedMin});
+    total+=prem.total; workedMin+=mins;
+  });
+  return Math.round(total);
 }
 function deliveryWeekendMult(S,hour){
   var dt=dateOfDay(S), peak=(hour>=11&&hour<14)||(hour>=17&&hour<20);
@@ -2299,7 +2411,7 @@ function setDemandBoost(S,mult,days){
     S.demandBoostMult=mult;S.demandBoostUntilDay=S.day+days-1;
   }else S.demandBoostUntilDay=Math.max(S.demandBoostUntilDay,S.day+days-1);
 }
-/* ---- 주휴수당: 주 15시간 이상 근무 시 (주간시간/40)x8시간x시급, 상한 8시간분 ---- */
+/* ---- 주휴수당 (근로기준법 제55조·제18조): 1주 소정근로일 개근 + 주 15시간 이상 시 (주간시간/40)x8시간x시급, 상한 8시간분. 결근한 주는 미지급, 지각은 개근 인정 ---- */
 function weeklyHolidayPayForHours(hours,wage){
   if(hours<15)return 0;
   return Math.round(Math.min(hours,40)/40*8*wage);
@@ -2332,17 +2444,21 @@ function expectedWeeklyHours(S,st){
   return Math.round(hours*10)/10;
 }
 function expectedWeeklyPay(S,st){
-  var total=0,wkStart=weekStartDay(S.day);
+  var total=0,wkStart=weekStartDay(S.day),weekHours=0;
   for(var d=wkStart;d<=wkStart+6;d++){
-    var h=scheduledDayHours(S,st,d);
-    if(h>0)total+=st.wage*h*wageMultForDay(S,d);
+    total+=staffDayWageEstimate(S,st,d,weekHours);
+    weekHours+=scheduledDayHours(S,st,d);
   }
-  total+=weeklyHolidayPayForHours(expectedWeeklyHours(S,st),st.wage);
+  if(!st.weekAbsent)total+=weeklyHolidayPayForHours(expectedWeeklyHours(S,st),st.wage);
   return Math.round(total);
 }
 function settleWeeklyHolidayForStaff(S,st,events,reason){
   var hours=Math.round(((st.weekWorkMin||0)/60)*10)/10;
-  var pay=weeklyHolidayPayForHours(hours,st.wage);
+  var absentThisWeek=!!st.weekAbsent||SHIFTS.some(function(sh){
+    var att=st.attendance&&st.attendance[sh.id];return att&&att.status==="absent";});
+  var pay=absentThisWeek?0:weeklyHolidayPayForHours(hours,st.wage);
+  if(absentThisWeek&&hours>=15&&reason==="week")
+    pushLog(S,events,st.name+" 님은 이번 주 결근이 있어 주휴수당이 지급되지 않았습니다. (개근 요건)","imp");
   if(pay>0){
     S.today.wages+=pay;
     S.today.weeklyHolidayPay=(S.today.weeklyHolidayPay||0)+pay;
@@ -2353,7 +2469,7 @@ function settleWeeklyHolidayForStaff(S,st,events,reason){
     st.loyalty=clamp(st.loyalty-3,0,100);
     pushLog(S,events,st.name+" 님은 주 "+hours+"시간 근무로 주휴수당 대상에서 빠졌습니다. 스케줄에 대한 불만이 쌓이고 있어요.","imp");
   }
-  st.weekWorkMin=0;
+  st.weekWorkMin=0;st.weekAbsent=false;
   return {hours:hours,pay:pay};
 }
 function applyHolidayBonus(S,perStaff,events){
@@ -3238,8 +3354,7 @@ function renderHome(){
   var helpRemain=helping?Math.max(0,Math.ceil(S.helpUntil-now)):0;
   var canHelp=S.ownerStamina>=HELP_STAMINA_COST&&(helping||helpCd<=0);
   var wageEst=S.staff.reduce(function(s,st){
-    return s+((st.weekendWork===false&&dateOfDay(S).isWeekend)?0:
-      dailyWageEstimate(st,S.pendingOpen,S.pendingClose,wageMultForDay(S)));},0);
+    return s+staffDayWageEstimate(S,st,S.day,(st.weekWorkMin||0)/60);},0);
   var todayNet=S.today.revenue+S.today.deliveryRev-S.today.cogs-S.today.waste-S.today.wages
     -S.today.deliveryCommission-S.today.deliveryFeeShare-(S.today.promoCost||0)-(S.today.couponCost||0)
     -(S.today.eventCost||0)-fixedCostsDaily(S).total-S.kiosks*KIOSK_MAINT;
@@ -3264,7 +3379,7 @@ function renderHome(){
    '<span class="val">'+S.pendingClose+'시</span>'+
    '<button onclick="act(\'closeHour\',1)" aria-label="마감 시간 늦추기">+</button></span></div>'+
    '<div style="margin-top:10px">'+
-   '<div class="kv"><span class="k">예상 인건비 (오늘'+(dateOfDay(S).isHoliday?', 공휴일 수당 1.5배 포함':(dateOfDay(S).isWeekend?', 주말 수당 +20% 포함':''))+')</span><span class="v">'+won(wageEst)+'</span></div>'+
+   '<div class="kv"><span class="k">예상 인건비 (오늘'+(isFivePlus(S)?' · 상시 5인 이상 가산 포함':(dateOfDay(S).isLaborDay?' · 근로자의 날 유급분 포함':''))+')</span><span class="v">'+won(wageEst)+'</span></div>'+
    '<div class="kv"><span class="k">고정비 (임대료·공과금 등 일할)</span><span class="v">'+won(fixedCostsDaily(S).total)+'</span></div>'+
    '<div class="kv"><span class="k">키오스크 유지비</span><span class="v">'+won(S.kiosks*KIOSK_MAINT)+'</span></div></div></div>'+
    deliveryCardHtml()+orderPolicyCardHtml()+
@@ -3306,15 +3421,17 @@ function staffStatusTag(st){
   return '<span class="tag">대기</span>';
 }
 function renderStaff(){
-  var wknd=dateOfDay(S).isWeekend, wMult=wageMultForDay(S);
+  var wknd=dateOfDay(S).isWeekend;
   var totalDay=S.staff.reduce(function(s,st){
-    return s+((st.weekendWork===false&&wknd)?0:dailyWageEstimate(st,S.pendingOpen,S.pendingClose,wMult));},0);
+    return s+staffDayWageEstimate(S,st,S.day,(st.weekWorkMin||0)/60);},0);
   var totalWeek=S.staff.reduce(function(s,st){return s+expectedWeeklyPay(S,st);},0);
   var html='<div class="sec-title">알바 관리<small>평일 피크는 아침 출근·점심, 주말 피크는 브런치~오후와 배달입니다. 피크에 인원이 부족하면 대기열이 폭발하고, 한산한 시간 과잉 배치는 인건비 낭비가 됩니다.</small></div>'+
    '<div class="card"><div class="kv"><span class="k">현재 인원</span><span class="v">'+S.staff.length+' / '+MAX_STAFF+'명</span></div>'+
-   '<div class="kv"><span class="k">예상 인건비 (오늘 · '+dateOfDay(S).dowName+'요일'+(dateOfDay(S).isHoliday?', 공휴일 수당 1.5배':(wknd?', 주말 수당 +20%':''))+')</span><span class="v">'+won(totalDay)+'</span></div>'+
-   '<div class="kv"><span class="k">예상 인건비 (주, 주말·공휴일 수당+주휴수당 반영)</span><span class="v">'+won(totalWeek)+'</span></div>'+
-   '<p class="tiny mut" style="margin:6px 0 0">주말은 브런치~오후 매장과 배달이 몰려요. 공휴일 시급은 1.5배(주말과 겹치면 큰 쪽만), 주 15시간 이상 근무하면 주휴수당이 붙습니다. 15시간 미만으로 쪼개면 아끼는 대신 알바 불만이 쌓여요.</p></div>';
+   '<div class="kv"><span class="k">상시근로자 평균 (최근 7일)</span><span class="v">'+regularWorkerAvg(S).toFixed(1)+'명 · '+(isFivePlus(S)?'상시 5인 이상 사업장':'5인 미만 사업장')+'</span></div>'+
+   '<div class="kv"><span class="k">적용 가산수당</span><span class="v">'+(isFivePlus(S)?'연장·야간·휴일근로 각 +50%':'없음 (근로자의 날 유급휴일만)')+'</span></div>'+
+   '<div class="kv"><span class="k">예상 인건비 (오늘 · '+dateOfDay(S).dowName+'요일'+(dateOfDay(S).isLaborDay?', 근로자의 날 유급분 포함':'')+')</span><span class="v">'+won(totalDay)+'</span></div>'+
+   '<div class="kv"><span class="k">예상 인건비 (주, 가산수당+주휴수당 반영)</span><span class="v">'+won(totalWeek)+'</span></div>'+
+   '<p class="tiny mut" style="margin:6px 0 0">상시근로자 수는 알바·단시간도 1인으로 세고, 최근 7일 일별 실제 근무 인원의 평균이 5.0명 이상이면 연장(주 40시간 초과)·야간(22~06시)·휴일근로(공휴일·근로자의 날·주휴일 일요일)에 각 50% 가산이 붙어요. 주말 근무 자체는 가산이 없습니다. 주 15시간 이상 개근하면 주휴수당이 붙고, 15시간 미만으로 쪼개면 아끼는 대신 알바 불만이 쌓여요.</p></div>';
   var cov=shiftCoverage(S);
   html+='<div class="card"><h3>오늘 시간대별 근무 인원</h3>'+
    cov.map(function(c){
@@ -3336,10 +3453,10 @@ function renderStaff(){
   if(!S.staff.length)
     html+='<div class="card empty">함께 일할 알바가 없습니다.<br>면접 탭에서 새 알바를 채용해 보세요.</div>';
   html+=S.staff.map(function(st){
-    var dayWage=(st.weekendWork===false&&wknd)?0:dailyWageEstimate(st,S.pendingOpen,S.pendingClose,wMult);
+    var dayWage=staffDayWageEstimate(S,st,S.day,(st.weekWorkMin||0)/60);
     var weekWage=expectedWeeklyPay(S,st);
     var expHours=expectedWeeklyHours(S,st);
-    var weeklyPay=weeklyHolidayPayForHours(expHours,st.wage);
+    var weeklyPay=st.weekAbsent?0:weeklyHolidayPayForHours(expHours,st.wage);
     var holToday=dateOfDay(S).isHoliday;
     var toggles=SHIFTS.map(function(sh){
       var on=st.shifts[sh.id];
@@ -3351,7 +3468,7 @@ function renderStaff(){
      '<div class="ptags"><span class="tag amber">'+EXP_TIERS[st.exp].name+'</span>'+tagHtml(st)+staffStatusTag(st)+
      (st.trainingUntilDay>=S.day?'<span class="tag">교육 중</span>':"")+
      '<span class="tag">근무 '+st.tenureDays+'일째</span></div></div>'+
-     '<div style="text-align:right"><div class="small mut">시급'+(holToday?' (공휴일 1.5배)':(wknd&&st.weekendWork!==false?' (주말 적용)':''))+'</div><b class="num">'+won(st.wage*wMult)+'</b>'+
+     '<div style="text-align:right"><div class="small mut">시급'+(holToday&&isFivePlus(S)?' (휴일근로 +50%)':'')+'</div><b class="num">'+won(st.wage)+'</b>'+
      (st.desiredWage&&st.wage!==st.desiredWage?'<div class="tiny mut">희망 '+won(st.desiredWage)+'</div>':"")+'</div></div>'+
      '<div class="statgrid">'+
      '<div class="stat"><div class="k">속도</div><div class="v">'+st.speed+'</div></div>'+
@@ -3363,10 +3480,10 @@ function renderStaff(){
      '<span>충성도</span><div class="gauge g-loyal"><i style="width:'+st.loyalty+'%"></i></div><span class="bv">'+Math.round(st.loyalty)+'</span></div>'+
      '<div class="shiftrow">'+toggles+
      '<button class="toggle'+(st.weekendWork!==false?" on":"")+'" onclick="act(\'weekendWork\',\''+st.id+'\')">'+
-     '<span class="dot">'+(st.weekendWork!==false?"✓":"")+'</span>주말 근무 (수당 +20%)</button></div>'+
+     '<span class="dot">'+(st.weekendWork!==false?"✓":"")+'</span>주말 근무</button></div>'+
      '<div class="kv" style="margin-top:8px"><span class="k">예상 일급(오늘) / 주급(수당·주휴 포함)</span><span class="v">'+won(dayWage)+' / '+won(weekWage)+'</span></div>'+
      '<div class="kv"><span class="k">예상 주간 근무시간</span><span class="v">'+expHours.toFixed(1)+'시간'+
-       (weeklyPay>0?' · 주휴수당 '+won(weeklyPay)+' 발생':' · 주휴수당 없음 (15시간까지 '+(15-expHours).toFixed(1)+'시간 부족)')+'</span></div>'+
+       (st.weekAbsent?' · 결근으로 이번 주 주휴수당 미지급':weeklyPay>0?' · 주휴수당 '+won(weeklyPay)+' 발생':' · 주휴수당 없음 (15시간까지 '+(15-expHours).toFixed(1)+'시간 부족)')+'</span></div>'+
      '<button class="btn danger sm block" style="margin-top:8px" onclick="act(\'fire\',\''+st.id+'\')">해고하기</button></div>';
   }).join("");
   $("tab-staff").innerHTML=html;
@@ -3379,7 +3496,7 @@ function statBox(label,c,key){
 }
 function renderHire(){
   var now=absMin(S), freeIn=Math.max(0,Math.ceil(S.candFreeAt-now));
-  var html='<div class="sec-title">알바 면접<small>경력이 높을수록 능력치와 희망 시급이 함께 높습니다. 면접을 보면 숨겨진 능력치를 확인할 수 있어요. 성격에 따라 면접이나 첫 출근을 펑크낼 수도 있으니 태그를 잘 보세요.</small></div>'+
+  var html='<div class="sec-title">알바 면접<small>경력이 높을수록 능력치와 희망 시급이 함께 높습니다. 2026년 최저임금은 시간급 10,320원이라 희망·제시 시급은 그 아래로 내려가지 않아요. 면접을 보면 숨겨진 능력치를 확인할 수 있어요. 성격에 따라 면접이나 첫 출근을 펑크낼 수도 있으니 태그를 잘 보세요.</small></div>'+
    '<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">면접 후보 '+S.candidates.length+'명</h3>'+
    '<p class="desc" style="margin:2px 0 0">현재 인원 '+S.staff.length+' / '+MAX_STAFF+'명 · 채용 시 계약금(시급×4)과 첫날 교육 기간이 있습니다.</p></div>'+
    '<button class="btn" onclick="act(\'refreshCand\')">'+(freeIn>0?"새 후보 보기<br><span class='tiny mut'>광고 · 무료까지 "+freeIn+"분</span>":"새 후보 보기 (무료)")+'</button></div></div>';
@@ -3751,8 +3868,10 @@ function reportModal(report,gradeUp,ach,raiseStaffId,debtCrisis,brokeKiosks){
   if(report.purchase)rows.push(["재료 구매비 (현금 지출, 순이익 미반영)","-"+won(report.purchase)]);
   rows.push(["인건비","-"+won(report.wages)]);
   if(report.ownerDutyMin)rows.push(["사장 상주 근무","약 "+(report.ownerDutyMin/60).toFixed(1)+"시간 (인건비 0원)"]);
-  if(report.weekendPremium)rows.push(["　주말 수당 (인건비 포함)","-"+won(report.weekendPremium)]);
-  if(report.holidayPremium)rows.push(["　공휴일 수당 (인건비 포함)","-"+won(report.holidayPremium)]);
+  if(report.laborDayPay)rows.push(["　근로자의 날 유급휴일분 (인건비 포함)","-"+won(report.laborDayPay)]);
+  if(report.holidayPremium)rows.push(["　휴일근로 가산 +50% (인건비 포함)","-"+won(report.holidayPremium)]);
+  if(report.nightPremium)rows.push(["　야간근로 가산 +50% (인건비 포함)","-"+won(report.nightPremium)]);
+  if(report.overtimePremium)rows.push(["　연장근로 가산 +50% (인건비 포함)","-"+won(report.overtimePremium)]);
   if(report.weeklyHolidayPay)rows.push(["　주휴수당 (인건비 포함)","-"+won(report.weeklyHolidayPay)]);
   if(report.weeklyHolidayDetails&&report.weeklyHolidayDetails.length)
     report.weeklyHolidayDetails.forEach(function(d){
@@ -3858,9 +3977,9 @@ function raiseModal(staffId){
   if(!st)return;
   queueModal('<h2>시급 인상 요청</h2><div class="msub">'+esc(st.name)+' · 근무 '+st.tenureDays+'일째</div>'+
    '<div class="mbody"><div class="dlg"><div class="who">'+esc(st.name)+'</div>사장님, 저도 이제 일이 손에 익었는데… 시급을 조금 올려주실 수 있을까요?</div>'+
-   '<p class="small sub">현재 시급 '+won(st.wage)+' → '+won(st.wage+600)+' 제안. 거절하면 충성도가 떨어집니다.</p></div>'+
-   choiceBtns(["600원 올려준다","지금은 어렵다고 한다"]),
-   [function(){st.wage+=600;st.loyalty=clamp(st.loyalty+10,0,100);st.stress=clamp(st.stress-8,0,100);
+   '<p class="small sub">현재 시급 '+won(st.wage)+' → '+won(st.wage+300)+' 제안. 거절하면 충성도가 떨어집니다.</p></div>'+
+   choiceBtns(["300원 올려준다","지금은 어렵다고 한다"]),
+   [function(){st.wage+=300;st.desiredWage=Math.max(st.desiredWage||0,st.wage);st.loyalty=clamp(st.loyalty+10,0,100);st.stress=clamp(st.stress-8,0,100);
       pushLog(S,null,st.name+" 님의 시급을 "+won(st.wage)+"으로 올렸습니다.","good");saveNow();},
     function(){st.loyalty=clamp(st.loyalty-12,0,100);st.stress=clamp(st.stress+8,0,100);
       pushLog(S,null,st.name+" 님이 시급 인상 거절에 실망한 눈치입니다.","bad");saveNow();}]);
@@ -3939,6 +4058,7 @@ function replaceCandidate(c){
   S.candidates.push(genCandidate(Math.random,used,S.hireSeq++));
 }
 function doHire(cand,offerWage){
+  offerWage=Math.max(MIN_WAGE,offerWage); /* 최저임금 하한 */
   var fee=offerWage*4;
   if(S.staff.length>=MAX_STAFF){toast("정원이 찼어요.");return;}
   if(S.cash<fee){toast("계약금이 부족해요.");return;}
@@ -4032,7 +4152,7 @@ function act(name,a,b){
   if(name==="weekendWork"){
     var wst=S.staff.filter(function(s){return s.id===a;})[0];if(!wst)return;
     wst.weekendWork=(wst.weekendWork===false)?true:false;
-    toast(wst.weekendWork?wst.name+" 님은 주말에도 근무합니다. (주말 수당 +20%)"
+    toast(wst.weekendWork?wst.name+" 님은 주말에도 근무합니다."
       :wst.name+" 님은 주말에 쉽니다. 주말 피크 인원을 확인하세요.");
   }
   if(name==="fire"){
@@ -4063,13 +4183,24 @@ function act(name,a,b){
   if(name==="hire"){
     var cand=S.candidates.filter(function(x){return x.id===a;})[0];if(!cand)return;
     if(S.staff.length>=MAX_STAFF){toast("정원이 찼어요.");return;}
+    if(S.staff.length===4&&!isFivePlus(S)){
+      confirmModal("상시 5인 이상 사업장 안내",
+        "알바가 5명이 됩니다. 상시근로자 수는 알바·단시간도 1인으로 세며, 최근 7일 일별 실제 근무 인원의 평균이 5.0명 이상이 되면(매일 5명 이상 근무하게 되면) 상시 5인 이상 사업장이 되어 연장·야간·휴일근로에 50% 가산수당이 적용됩니다. 번갈아 근무해 일평균이 5명 미만이면 적용되지 않아요.",
+        "알고 채용하기",function(){act("hireConfirmed",cand.id);});
+      return;
+    }
+    act("hireConfirmed",cand.id);
+    return;
+  }
+  if(name==="hireConfirmed"){
+    var cand=S.candidates.filter(function(x){return x.id===a;})[0];if(!cand)return;
     var low=Math.max(MIN_WAGE,Math.round(cand.wage*0.9/10)*10);
     var high=Math.round(cand.wage*1.1/10)*10;
     queueModal((charImg(cand)?'<img class="mimg" src="'+charImg(cand)+'" alt="'+esc(cand.name)+'">':"")+
      '<h2>'+esc(cand.name)+' 시급 협상</h2><div class="msub">'+EXP_TIERS[cand.exp].name+
      (cand.tags&&cand.tags.length?' · '+cand.tags.join(" · "):"")+' · 희망 시급 '+won(cand.wage)+'</div>'+
      '<div class="mbody"><p>제시 시급을 정해 주세요. 계약금은 제시 시급×4이고, 첫 출근은 내일입니다.</p>'+
-     '<p class="small sub">희망보다 낮게 제시하면 인건비는 아끼지만 첫 출근 노쇼와 조기 퇴사 위험이 커져요. 넉넉히 제시하면 충성도가 오르고 노쇼 위험이 줄어요.</p></div>'+
+     '<p class="small sub">희망보다 낮게 제시하면 인건비는 아끼지만 첫 출근 노쇼와 조기 퇴사 위험이 커져요. 넉넉히 제시하면 충성도가 오르고 노쇼 위험이 줄어요. 최저임금(시간급 10,320원) 미만으로는 제시할 수 없어요.'+(low>=cand.wage?' 이 후보는 희망 시급이 최저임금 수준이라 더 낮출 수 없습니다.':'')+'</p></div>'+
      choiceBtns([
        "낮게 제시 · 시급 "+won(low)+" (계약금 "+won(low*4)+")",
        "희망대로 · 시급 "+won(cand.wage)+" (계약금 "+won(cand.wage*4)+")",
@@ -4413,7 +4544,7 @@ if(typeof module!=="undefined"&&module.exports){
     updateQuitMeter:updateQuitMeter,dailyWageEstimate:dailyWageEstimate,
     scheduledHours:scheduledHours,genCandidate:genCandidate,wageFor:wageFor,
     attendanceRoll:attendanceRoll,gradeFor:gradeFor,makeStaffFromCandidate:makeStaffFromCandidate,
-    refreshCandidates:refreshCandidates,GRADES:GRADES,EXP_TIERS:EXP_TIERS,BEANS:BEANS,
+    refreshCandidates:refreshCandidates,GRADES:GRADES,EXP_TIERS:EXP_TIERS,BEANS:BEANS,MIN_WAGE:MIN_WAGE,WAGE_CAP:WAGE_CAP,
     STAFF_CHARS:STAFF_CHARS,charOf:charOf,interviewNoShowP:interviewNoShowP,
     firstNoShowP:firstNoShowP,migrateStaffChars:migrateStaffChars,startDay:startDay,
     ITEMS:ITEMS,invQty:invQty,placeOrder:placeOrder,checkAutoOrders:checkAutoOrders,
@@ -4429,8 +4560,12 @@ if(typeof module!=="undefined"&&module.exports){
     dateOfDay:dateOfDay,fixedCostsDaily:fixedCostsDaily,ensureFixedOps:ensureFixedOps,
     hygieneScore:hygieneScore,chooseOpsEvent:chooseOpsEvent,applyOpsChoice:applyOpsChoice,
     OPS_EVENTS:OPS_EVENTS,HOURLY_DEMAND:HOURLY_DEMAND,HOURLY_DEMAND_WEEKEND:HOURLY_DEMAND_WEEKEND,
-    DELIVERY_HOURLY:DELIVERY_HOURLY,WEEKEND_WAGE_MULT:WEEKEND_WAGE_MULT,
-    wageMultForDay:wageMultForDay,deliveryWeekendMult:deliveryWeekendMult,
+    DELIVERY_HOURLY:DELIVERY_HOURLY,PREMIUM_RATE:PREMIUM_RATE,
+    premiumBreakdown:premiumBreakdown,nightMinutes:nightMinutes,regularWorkerAvg:regularWorkerAvg,
+    isFivePlus:isFivePlus,todayWorkerCount:todayWorkerCount,recordWorkerCount:recordWorkerCount,
+    checkFivePlusTransition:checkFivePlusTransition,laborDayPayFor:laborDayPayFor,
+    applyLaborDayPay:applyLaborDayPay,staffDayWageEstimate:staffDayWageEstimate,
+    deliveryWeekendMult:deliveryWeekendMult,
     bandOfHour:bandOfHour,timeBandLabel:timeBandLabel,isWorking:isWorking,
     ownerDutyOn:ownerDutyOn,ownerDutyRate:ownerDutyRate,vacancyIntervals:vacancyIntervals,
     shiftCoverage:shiftCoverage,vacancyWarnCheck:vacancyWarnCheck,delegateStaff:delegateStaff,
@@ -4440,7 +4575,7 @@ if(typeof module!=="undefined"&&module.exports){
     trustDemandMult:trustDemandMult,isTemporarilyClosed:isTemporarilyClosed,isPeakHour:isPeakHour,
     CAFE_NAME_POOL:CAFE_NAME_POOL,DEFAULT_CAFE_NAME:DEFAULT_CAFE_NAME,CAFE_RENAME_COST:CAFE_RENAME_COST,
     cafeNameOf:cafeNameOf,validateCafeName:validateCafeName,randomCafeName:randomCafeName,
-    setCafeName:setCafeName,HOLIDAYS:HOLIDAYS,HOLIDAY_WAGE_MULT:HOLIDAY_WAGE_MULT,
+    setCafeName:setCafeName,HOLIDAYS:HOLIDAYS,
     weeklyHolidayPayForHours:weeklyHolidayPayForHours,weekStartDay:weekStartDay,
     scheduledDayHours:scheduledDayHours,expectedWeeklyHours:expectedWeeklyHours,
     expectedWeeklyPay:expectedWeeklyPay,settleWeeklyHolidayForStaff:settleWeeklyHolidayForStaff,
