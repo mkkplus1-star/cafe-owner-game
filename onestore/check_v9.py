@@ -287,6 +287,10 @@ with sync_playwright() as p:
     rec("[공석] 팝업에 원인·영향 안내(무단 결근·고정비·신뢰도)",
         "무단 결근" in vac2 and "고정비" in vac2 and "신뢰도" in vac2, vac2.replace("\n", " | ")[:180])
     pg.screenshot(path=str(EVID / "v9-09-mobile-vacancy-popup-390x844.png"))
+    pg.click("#modalBox .choices button")
+    pg.wait_for_timeout(500)
+    opened = pg.evaluate("() => ({tab: window.uiTab || 'home', active: !!document.querySelector('#tabs button.on') && (document.querySelector('#tabs button.on').innerText || '').includes('알바'), modal: document.getElementById('modalWrap').classList.contains('on')})")
+    rec("[공석] '알바 탭 열기' → 알바 탭으로 이동", opened["active"] and not opened["modal"], opened)
     dismiss(pg, 8)
     pg.evaluate("() => { const b=document.getElementById('speedBtn1'); if(b) b.click(); }")
     back = pg.evaluate("""() => {

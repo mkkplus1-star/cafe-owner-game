@@ -1625,11 +1625,12 @@ function pushLog(S,events,msg,cls){
 }
 /* 돌발 상황 팝업 — 로그만 남기고 지나가면 놓치기 쉬운 사건을 모달로 알린다.
    같은 날 같은 사유(key)로는 한 번만 띄운다(중복 폭주 방지). S._incidentSeen 은 startDay 에서 비운다. */
-function notifyIncident(S,events,key,title,msub,body,okLabel){
+function notifyIncident(S,events,key,title,msub,body,okLabel,tab){
   if(!S._incidentSeen)S._incidentSeen={};
   if(S._incidentSeen[key])return false;
   S._incidentSeen[key]=S.day;
-  events.push({type:"incident",key:key,title:title,msub:msub,body:body,okLabel:okLabel||"확인했어요"});
+  events.push({type:"incident",key:key,title:title,msub:msub,body:body,
+    okLabel:okLabel||"확인했어요",tab:tab||null});
   return true;
 }
 function checkAchievements(S){
@@ -2035,7 +2036,7 @@ function stepGame(S,dtMin,rng,events){
       '<p class="small sub">· 무단 결근·퇴사·스케줄 공백이 원인일 수 있어요. 알바 탭에서 오늘 시간표를 확인하세요.<br>'+
       '· 닫혀 있는 동안 매출은 0인데 고정비는 그대로 나가고, 오래 닫으면 영업 신뢰도·평판이 떨어집니다.<br>'+
       '· 사장 상주·도와주기를 켜거나 다른 알바로 메우면 바로 다시 열립니다.</p>',
-      "알바 탭 열기");
+      "알바 탭 열기","staff");
   }else if(!closedNow&&S.tempClosed){
     S.tempClosed=false;
     pushLog(S,events,"직원이 출근했거나 사장이 서서 영업을 다시 시작했습니다.","good");
@@ -5304,7 +5305,8 @@ function incidentModal(ev){
   queueModal('<h2>'+ev.title+'</h2>'+
    (ev.msub?'<div class="msub">'+ev.msub+'</div>':"")+
    '<div class="mbody">'+ev.body+'</div>'+
-   choiceBtns([ev.okLabel||"확인했어요"]),[function(){}]);
+   choiceBtns([ev.okLabel||"확인했어요"]),
+   [function(){ if(ev.tab){uiTab=ev.tab;renderAll();window.scrollTo(0,0);} }]);
 }
 function handleEvents(events){
   events.forEach(function(ev){
