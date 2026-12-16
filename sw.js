@@ -4,8 +4,8 @@
  *       같은 출처 정적 파일은 캐시 우선 + 백그라운드 갱신.
  * 게임 상태는 localStorage(cafeSajangSaveV1)에 있으므로 캐시 갱신이 저장 데이터를 지우지 않는다.
  */
-/* 캐시 버전은 게임 HTML을 새로 배포할 때마다 올린다(2026-12-16 v7: 일시정지(시간 멈추기)·재개 추가본). */
-const CACHE = 'cafe-owner-pwa-v7';
+/* 캐시 버전은 게임 HTML을 새로 배포할 때마다 올린다(2026-12-17 v8: 2배속·돌발 팝업·요일별 알바 시간표·평일/주말 영업시간·시간대별 매출). */
+const CACHE = 'cafe-owner-pwa-v8';
 const CORE = [
   './',
   './index.html',

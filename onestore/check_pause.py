@@ -203,9 +203,9 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
       if (!card) return { ok: false, why: 'hoursCard 없음' };
       const btn = Array.from(card.querySelectorAll('button')).find(b => (b.getAttribute('aria-label') || '') === '오픈 30분 늦추기');
       if (!btn) return { ok: false, why: '오픈 스테퍼 없음' };
-      const before = S.pendingOpen;
+      const before = hoursOfType(S, 'wd').open;
       btn.click();
-      return { ok: true, before: before, after: S.pendingOpen, label: (card.innerText || '').match(/\\d\\d:\\d\\d/g) };
+      return { ok: true, before: before, after: hoursOfType(S, 'wd').open, label: (card.innerText || '').match(/\\d\\d:\\d\\d/g) };
     }""")
     pg.wait_for_timeout(350)
     after_hours = pg.evaluate(SNAP_JS)
@@ -221,11 +221,14 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
       return { ok: true };
     }""")
     pg.wait_for_timeout(500)
+    # 알바 시간표는 [시간표 편집]을 눌러야 요일별 편집 폼이 펼쳐진다
+    pg.evaluate("() => { const b=document.querySelector('#tab-staff .schedhead button'); if(b) b.click(); }")
+    pg.wait_for_timeout(400)
     sched2 = pg.evaluate("""() => {
-      const snap = () => JSON.stringify({ staff: S.staff.map(s => ({ id: s.id, sched: s.sched, schedWk: s.schedWk })), owner: S.ownerSched });
-      const all = Array.from(document.querySelectorAll('#tab-staff button')).filter(b => (b.getAttribute('aria-label') || '') === '출근 30분 늦추기');
-      // 알바(평일, scope 'wd') 스케줄 스테퍼를 우선 선택 — 사장 상주(owner) 편집기와 구분
-      const btn = all.find(b => (b.getAttribute('onclick') || '').includes("schedStep") && (b.getAttribute('onclick') || '').includes("'wd:")) || all[0];
+      const snap = () => JSON.stringify({ staff: S.staff.map(s => ({ id: s.id, d: s.schedD })), owner: S.ownerSched });
+      const boxes = Array.from(document.querySelectorAll('#tab-staff .schedbox'));
+      const staffBox = boxes[1] || boxes[0];   // 0=사장 상주, 1=첫 알바
+      const btn = Array.from(staffBox.querySelectorAll('button')).find(b => (b.getAttribute('aria-label') || '') === '출근 30분 늦추기');
       if (!btn) return { ok: false, why: '출근 스테퍼 없음', staffHtml: (document.getElementById('tab-staff').innerText || '').slice(0, 80) };
       const before = snap();
       btn.click();
@@ -236,8 +239,7 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
     }""")
     pg.wait_for_timeout(400)
     after_sched = pg.evaluate(SNAP_JS)
-    rec(f"[{label}] ② 알바 스케줄(출근 +30분) 조작 동작", sched2.get("ok") and sched2.get("changed")
-        and '\"sched\":[{\"start\":420' not in (sched2.get("after") or ''),
+    rec(f"[{label}] ② 알바 스케줄(출근 +30분) 조작 동작", bool(sched2.get("ok")) and bool(sched2.get("changed")),
         {"before": sched2.get("before"), "after": sched2.get("after"), "why": sched2.get("why"),
          "target": sched2.get("target"), "row": sched2.get("text")})
     rec(f"[{label}] ② 스케줄 조작 중에도 시간 정지 유지", after_sched["paused"] and abs(after_sched["clockMin"] - paused_at) < 1e-9,

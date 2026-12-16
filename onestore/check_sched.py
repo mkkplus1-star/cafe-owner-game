@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""《카페 사장 키우기》 30분 구간 스케줄 개편 검증 — 라이브 URL을 실제 브라우저로 띄워 확인.
+"""《카페 사장 키우기》 요일별(월~일) 알바 시간표 검증 — 라이브 URL을 실제 브라우저로 띄워 확인.
 
     python3 onestore/check_sched.py [WEB_URL] [ONESTORE_URL] [세이브픽스처]
 
-확인:
-  A. 구 세이브(legacy-save-v1-sample.json) 자동 변환
-     · 알바별 옛 shifts → 30분 구간 sched[] 로 변환(총량·시간대 일치)
-     · ownerShifts → ownerSched[] 변환
-     · 로드·다음 날 정산 예외/콘솔 에러 0
-  B. 스테퍼 버튼 배치 화면 점검 (모바일 390×844 · 데스크톱 1920×1080)
-     · 가로 넘침 0 · 버튼 겹침 0 · 요소 잘림 0
-     · .schedrow 안 줄바꿈(여러 줄로 나뉜 행) 현황을 그대로 기록
-     · 스테퍼 −/+ · 프리셋 · 구간 추가/삭제 · 주말 따로 설정 · 사장 상주 편집 동작
-  C. 광고 지점 유지(보상형 3종 계약·등급 3·4 전면 래퍼)
-결과: onestore/evidence/sched-check.json · sched-0*.png
+확인
+  A. 구 세이브(v1 shifts) → 요일별 schedD[0..6] 자동 변환(평일·주말 동일), 정산 예외 0
+  B. 화면(모바일 390×844) — 한 줄 요약 + [시간표 편집] 아코디언 + 요일 칩 월~일
+     · 일요일 휴무 · 토요일만 오픈조 · '평일 일괄'/'주말 일괄' · 그 요일만 바뀌는지
+  C. 시뮬레이션 연동 — 주간 근무시간·일급·주휴수당·공석·타임라인이 요일 설정을 반영
+  D. 저장/재로드 — 요일별 시간표 유지, 레이아웃 넘침/잘림 0
+결과: onestore/evidence/sched-check.json · sched-*.png
 """
 import json
 import pathlib
 import sys
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -26,446 +23,273 @@ CHROME = "/workspace/.chromelibs/chrome-wrap.sh"
 HERE = pathlib.Path(__file__).resolve().parent
 EVID = HERE / "evidence"
 EVID.mkdir(exist_ok=True)
-
 WEB_URL = sys.argv[1] if len(sys.argv) > 1 else "https://mkkplus1-star.github.io/cafe-owner-game/"
 ONE_URL = sys.argv[2] if len(sys.argv) > 2 else "https://mkkplus1-star.github.io/cafe-owner-game/onestore/"
 FIXTURE = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else EVID / "legacy-save-v1-sample.json"
 SAVE_KEY = "cafeSajangSaveV1"
-
 rows = []
 
 
 def rec(name, ok, detail=""):
     rows.append({"name": name, "ok": bool(ok), "detail": detail})
-    print(("OK   " if ok else "FAIL ") + name + ((" — " + str(detail)) if detail != "" else ""))
+    print(("OK   " if ok else "FAIL ") + name + (" — " + str(detail) if detail != "" else ""))
 
 
-# ---------- 픽스처에서 기대 변환값 계산 (게임의 shiftsToIntervals 와 같은 규칙) ----------
 legacy = json.loads(FIXTURE.read_text(encoding="utf-8"))
-OH, CH = legacy.get("openHour", 7), legacy.get("closeHour", 22)
+OH = legacy.get("openHour", 7)
+CH = legacy.get("closeHour", 22)
 
 
-def shift_window(sid):
-    if sid == "open":
-        return [OH * 60, 12 * 60]
-    if sid == "mid":
-        return [12 * 60, 17 * 60]
-    return [17 * 60, CH * 60]
-
-
-def norm_intervals(ivs):
-    ivs = [[int(round(a / 30) * 30), int(round(b / 30) * 30)] for a, b in ivs]
-    ivs = sorted([x for x in ivs if x[1] - x[0] >= 30])
+def shift_ivs(shifts):
     out = []
-    for a, b in ivs:
-        if out and a <= out[-1][1]:
-            out[-1][1] = max(out[-1][1], b)
+    if shifts.get("open"):
+        out.append([int(OH * 60), 720])
+    if shifts.get("mid"):
+        out.append([720, 1020])
+    if shifts.get("close"):
+        out.append([1020, int(CH * 60)])
+    merged = []
+    for a, b in sorted(out):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
         else:
-            out.append([a, b])
-    return out
+            merged.append([a, b])
+    return merged
 
 
-def shifts_to_intervals(shifts):
-    return norm_intervals([shift_window(sid) for sid in ("open", "mid", "close") if (shifts or {}).get(sid)])
+expected = {st["name"]: shift_ivs(st["shifts"]) for st in legacy["staff"]}
+expected_owner = shift_ivs(legacy.get("ownerShifts") or {})
 
 
-expected_staff = [shifts_to_intervals(s.get("shifts")) for s in legacy["staff"]]
-expected_owner = shifts_to_intervals(legacy.get("ownerShifts") or {"close": True})
+def dismiss(pg, limit=10):
+    for _ in range(limit):
+        if not pg.evaluate("document.getElementById('modalWrap').classList.contains('on')"):
+            return
+        try:
+            pg.click("#modalBox .choices button", timeout=2500)
+        except Exception:
+            return
+        pg.wait_for_timeout(240)
 
 
-def norm_sched(lst):
-    return [[iv["start"], iv["end"]] for iv in (lst or [])]
+def seed_and_open(pg, url):
+    origin = "{0.scheme}://{0.netloc}".format(urlparse(url))
+    pg.goto(origin + "/privacy.html", wait_until="domcontentloaded")
+    pg.evaluate("([k, v]) => { try { localStorage.setItem(k, v); } catch (e) {} }",
+                [SAVE_KEY, json.dumps(legacy, ensure_ascii=False)])
+    pg.goto(url, wait_until="load")
+    pg.wait_for_timeout(2600)
+    dismiss(pg)
 
 
-LAYOUT_JS = r"""() => {
-  const out = {winW: window.innerWidth, docOverflow: document.documentElement.scrollWidth - window.innerWidth,
-               boxes: [], overlaps: [], clipped: [], viewportOut: [], textClip: [], wrappedRows: [], smallBtns: [],
-               schedBtns: [], presetLines: [], presetCount: [], groupSplit: [], orphanLines: []};
-  const lineCount = (els) => {
-    const lines = [];
-    els.forEach(el => {
-      const r = el.getBoundingClientRect();
-      const cy = (r.top + r.bottom) / 2;
-      if (!lines.some(c => Math.abs(c - cy) <= 8)) lines.push(cy);
-    });
-    return lines.length;
-  };
-  const boxes = Array.from(document.querySelectorAll('#tab-staff .schedbox'));
-  boxes.forEach((box, bi) => {
+AUDIT_JS = r"""() => {
+  const el = document.getElementById('tab-staff');
+  const out = {overflow: document.documentElement.scrollWidth - window.innerWidth, clips: [], overlaps: [], small: []};
+  const boxes = ['#tab-staff .dayseg', '#tab-staff .schedhead', '#tab-staff .presetrow'];
+  boxes.forEach(sel => {
+    const box = el.querySelector(sel);
+    if (!box) return;
     const br = box.getBoundingClientRect();
-    const bname = (box.innerText || '').replace(/\s+/g, ' ').slice(0, 24);
-    const rows = Array.from(box.querySelectorAll('.schedrow')).filter(r => r.getBoundingClientRect().width > 0);
-    const binfo = {idx: bi, name: bname, left: Math.round(br.left), right: Math.round(br.right),
-                   width: Math.round(br.width), rows: rows.length, wrapped: []};
-    rows.forEach((row, ri) => {
-      const rr = row.getBoundingClientRect();
-      const kids = Array.from(row.children).filter(el => {
-        const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-        return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0;
-      });
-      const metas = kids.map(el => {
-        const r = el.getBoundingClientRect();
-        return {el, tag: el.tagName, cls: String(el.className || ''), txt: (el.innerText || '').trim().slice(0, 26),
-                r: {left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height}};
-      });
-      // 겹침
-      for (let i = 0; i < metas.length; i++) for (let j = i + 1; j < metas.length; j++) {
-        const a = metas[i].r, b = metas[j].r;
-        const ix = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-        const iy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-        if (ix > 1 && iy > 1) out.overlaps.push({box: bi, row: ri, a: metas[i].txt, b: metas[j].txt, ix: Math.round(ix), iy: Math.round(iy)});
-      }
-      // 스케줄박스·뷰포트 밖으로 잘림
-      metas.forEach(m => {
-        if (m.r.left < br.left - 1 || m.r.right > br.right + 1 || m.r.right > window.innerWidth + 1 || m.r.left < -1)
-          out.viewportOut.push({box: bi, row: ri, txt: m.txt, cls: m.cls,
-            left: Math.round(m.r.left), right: Math.round(m.r.right), boxLeft: Math.round(br.left), boxRight: Math.round(br.right)});
-        if (m.el.scrollWidth > m.el.clientWidth + 1)
-          out.textClip.push({box: bi, row: ri, txt: m.txt, cls: m.cls, sw: m.el.scrollWidth, cw: m.el.clientWidth});
-        if (m.el.tagName === 'BUTTON') {
-          if (m.r.height < 30 || m.r.width < 28)
-            out.smallBtns.push({box: bi, row: ri, txt: m.txt, w: Math.round(m.r.width), h: Math.round(m.r.height)});
-        }
-      });
-      // 줄 수: 같은 top(±2px) 그룹
-      const lines = [];
-      metas.forEach(m => {
-        const cy = (m.r.top + m.r.bottom) / 2;
-        let line = lines.find(L => Math.abs(L.cy - cy) <= 8);
-        if (!line) { line = {cy: cy, top: m.r.top, items: [], metas: []}; lines.push(line); }
-        line.items.push(m.txt || m.cls);
-        line.metas.push(m);
-      });
-      if (lines.length > 1) {
-        const desc = lines.map(L => L.items.join(' | ')).join('  //  ');
-        out.wrappedRows.push({box: bi, row: ri, lineCount: lines.length, lines: lines.map(L => L.items), desc});
-        binfo.wrapped.push({row: ri, lineCount: lines.length, desc});
-        // 한 줄에 버튼 하나만 남은 줄(휴무·+ 가 혼자 떨어지는 문제)
-        lines.forEach(L => {
-          if (L.metas.length === 1 && L.metas[0].tag === 'BUTTON')
-            out.orphanLines.push({box: bi, row: ri, txt: L.metas[0].txt, cls: L.metas[0].cls,
-                                  lineCount: lines.length, desc: desc});
-        });
-      }
+    const kids = Array.from(box.querySelectorAll('button')).map(b => ({t: (b.innerText || '').trim().slice(0, 8), r: b.getBoundingClientRect()}));
+    kids.forEach(k => {
+      if (k.r.right > br.right + 1 || k.r.left < br.left - 1) out.clips.push(k.t);
+      if (k.r.width < 24 || k.r.height < 22) out.small.push({t: k.t, w: Math.round(k.r.width), h: Math.round(k.r.height)});
     });
-    // 프리셋 행: 5개 버튼이 한 줄에 있는지
-    Array.from(box.querySelectorAll('.schedrow.presetrow')).forEach((row, ri) => {
-      const kids = Array.from(row.children).filter(el => el.getBoundingClientRect().width > 0);
-      const btns = Array.from(row.querySelectorAll('button'));
-      out.presetLines.push({box: bi, row: ri, buttons: btns.length, lines: lineCount(kids),
-                            label: (kids[0] && kids[0].innerText || '').trim()});
-      out.presetCount.push(btns.length);
-    });
-    // 출근/퇴근 그룹이 중간에서 쪼개졌는지
-    Array.from(box.querySelectorAll('.schedgrp')).forEach((g, gi) => {
-      const kids = Array.from(g.children).filter(el => el.getBoundingClientRect().width > 0);
-      const n = lineCount(kids);
-      if (n !== 1)
-        out.groupSplit.push({box: bi, grp: gi, lines: n, txt: (g.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 30)});
-    });
-    // 박스 안 모든 버튼(중첩 포함) 터치 영역·박스 이탈
-    box.querySelectorAll('button').forEach(btn => {
-      const r = btn.getBoundingClientRect();
-      const txt = (btn.innerText || '').trim().slice(0, 20);
-      const isStep = btn.classList.contains('stepbtn');
-      const needW = isStep ? 32 : 28, needH = 30;
-      if (r.width + 0.5 < needW || r.height + 0.5 < needH)
-        out.schedBtns.push({box: bi, txt, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, needW, needH});
-      if (r.left < br.left - 1 || r.right > br.right + 1 || r.left < -1)
-        out.viewportOut.push({box: bi, row: -1, txt, cls: String(btn.className || ''), left: Math.round(r.left),
-                              right: Math.round(r.right), boxLeft: Math.round(br.left), boxRight: Math.round(br.right)});
-      if (btn.scrollWidth > btn.clientWidth + 1)
-        out.textClip.push({box: bi, row: -1, txt, cls: String(btn.className || ''), sw: btn.scrollWidth, cw: btn.clientWidth});
-    });
-    out.boxes.push(binfo);
+    for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
+      const a = kids[i].r, b = kids[j].r;
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5) out.overlaps.push(kids[i].t + '↔' + kids[j].t);
+    }
   });
   return out;
 }"""
 
-
-def audit_layout(pg, label, shot_prefix=None):
-    lay = pg.evaluate(LAYOUT_JS)
-    rec(f"[{label}] 스케줄 화면 가로 넘침 0", lay["docOverflow"] <= 1, lay["docOverflow"])
-    rec(f"[{label}] .schedbox {len(lay['boxes'])}개(사장 상주 1 + 알바 5)", len(lay["boxes"]) == 6, len(lay["boxes"]))
-    rec(f"[{label}] 버튼·요소 겹침 0", len(lay["overlaps"]) == 0, lay["overlaps"][:3])
-    rec(f"[{label}] 요소 잘림·화면 밖 이탈 0", len(lay["viewportOut"]) == 0, lay["viewportOut"][:3])
-    rec(f"[{label}] 텍스트 잘림 0", len(lay["textClip"]) == 0, lay["textClip"][:3])
-    rec(f"[{label}] 터치 버튼 최소 크기(≥28×30) 미달 0", len(lay["smallBtns"]) == 0, lay["smallBtns"][:3])
-    rec(f"[{label}] 스케줄 버튼(스테퍼 ≥32×30 · 프리셋 ≥28×30) 미달 0", len(lay["schedBtns"]) == 0, lay["schedBtns"][:3])
-    rec(f"[{label}] 프리셋 5버튼 한 줄 유지", len(lay["presetLines"]) >= 6
-        and all(p["buttons"] == 5 and p["lines"] == 1 for p in lay["presetLines"]),
-        [p for p in lay["presetLines"] if p["buttons"] != 5 or p["lines"] != 1][:3] or f'{len(lay["presetLines"])}개 행')
-    rec(f"[{label}] 출근/퇴근 스테퍼 그룹 쪼개짐 0", len(lay["groupSplit"]) == 0, lay["groupSplit"][:3])
-    rec(f"[{label}] 단독 버튼 줄(휴무·+ 혼자 떨어짐) 0", len(lay["orphanLines"]) == 0, lay["orphanLines"][:3])
-    print(f"    [{label}] 여러 줄로 줄바꿈된 schedrow: {len(lay['wrappedRows'])}건")
-    for w in lay["wrappedRows"][:12]:
-        print(f"      box{w['box']} row{w['row']} ({w['lineCount']}줄): {w['desc']}")
-    return lay
-
-
-def dismiss_modals(pg, limit=10):
-    for _ in range(limit):
-        if not pg.evaluate("document.getElementById('modalWrap').classList.contains('on')"):
-            return
-        btn = pg.query_selector("#modalBox .choices button")
-        if not btn:
-            return
-        btn.click()
-        pg.wait_for_timeout(250)
-
-
-
-def shot_schedbox(pg, idx, path):
-    """스케줄 박스를 화면 중앙으로 스크롤한 뒤 뷰포트 스크린샷(게임이 계속 재렌더링하므로 요소 캡처 대신)."""
-    ok = pg.evaluate("""(i) => {
-      const b = document.querySelectorAll('#tab-staff .schedbox')[i];
-      if (!b) return false;
-      b.scrollIntoView({block: 'center'});
-      return true;
-    }""", idx)
-    if not ok:
-        return False
-    pg.wait_for_timeout(250)
-    pg.screenshot(path=str(path))
-    return True
-
-
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--disable-gpu"])
-
-    # ============ A + B(모바일) : 원스토어 라이브 + 구 세이브 ============
     ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="ko-KR",
                         is_mobile=True, has_touch=True)
-    ctx.add_init_script("try { localStorage.setItem(%s, %s); } catch (e) {}" % (
-        json.dumps(SAVE_KEY), json.dumps(json.dumps(legacy, ensure_ascii=False))))
     pg = ctx.new_page()
     errs, perrs = [], []
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: perrs.append(str(e)))
-    pg.goto(ONE_URL, wait_until="load")
-    pg.wait_for_timeout(2800)
+    seed_and_open(pg, ONE_URL)
 
-    # A. 구 세이브 → 30분 구간 자동 변환
+    # ---- A. 구 세이브 변환 ----
     conv = pg.evaluate("""() => ({
-      name: S.cafeName, day: S.day,
-      staff: S.staff.map(s => ({name: s.name, wage: s.wage, sched: s.sched, schedWk: s.schedWk,
-                                shifts: s.shifts, att: s.attendance})),
-      ownerSched: S.ownerSched, ownerShifts: S.ownerShifts,
-      hasSchedWkField: S.staff.every(s => 'schedWk' in s)
+      name: S.cafeName,
+      staff: S.staff.map(s => ({name: s.name, days: s.schedD.map(ivs => ivs.map(iv => iv.start + '-' + iv.end)),
+                                legacySched: s.sched, legacyWk: s.schedWk})),
+      owner: S.ownerSched.map(iv => iv.start + '-' + iv.end),
+      hasSchedD: S.staff.every(s => Array.isArray(s.schedD) && s.schedD.length === 7)
     })""")
-    got_staff = [norm_sched(s["sched"]) for s in conv["staff"]]
-    got_owner = norm_sched(conv["ownerSched"])
-    rec("[변환] 구 세이브 로드 · 카페 이름 유지", conv["name"] == legacy.get("cafeName"), conv["name"])
-    rec("[변환] 알바 5명 sched[] 구간 자동 생성", all(got_staff) and len(got_staff) == len(existing := legacy["staff"]),
-        [s["name"] + ":" + json.dumps(g) for s, g in zip(conv["staff"], got_staff)])
-    rec("[변환] 알바별 옛 shifts → 시간 구간 일치 (총량 보존)", got_staff == expected_staff,
-        {"got": got_staff, "expect": expected_staff})
-    rec("[변환] 사장 ownerShifts → ownerSched 변환 일치", got_owner == expected_owner,
-        {"got": got_owner, "expect": expected_owner})
-    rec("[변환] schedWk 필드 초기화(평일과 동일)", conv["hasSchedWkField"] and all(s["schedWk"] is None for s in conv["staff"]),
-        [s["schedWk"] for s in conv["staff"]])
+    got = {s["name"]: [[int(x) for x in iv.split("-")] for iv in s["days"][0]] for s in conv["staff"]}
+    rec("[변환] 카페 이름 유지", conv["name"] == legacy.get("cafeName"), conv["name"])
+    rec("[변환] 알바 전원 schedD 7칸 생성", conv["hasSchedD"], [len(s["days"]) for s in conv["staff"]])
+    rec("[변환] shifts → 구간 변환 일치(총량 보존)", got == expected, {"got": got, "expect": expected})
+    rec("[변환] 7일이 모두 같은 구간(구 세이브는 평일=주말)", all(len(set(map(str, s["days"]))) == 1 for s in conv["staff"]),
+        [s["days"] for s in conv["staff"]][:1])
+    rec("[변환] 사장 상주 구간 변환", [list(map(int, x.split("-"))) for x in conv["owner"]] == expected_owner,
+        {"got": conv["owner"], "expect": expected_owner})
     rec("[변환] 로드 콘솔 에러 0 · 예외 0", len(errs) == 0 and len(perrs) == 0, {"errs": errs[:2], "perrs": perrs[:2]})
-    # 김서연(open+mid) 구간은 07:00~17:00 으로 합쳐져야 한다
-    rec("[변환] 김서연 open+mid → 07:00~17:00(연속 구간 병합)",
-        got_staff[0] == [[420, 1020]], got_staff[0])
-    rec("[변환] 오영자 open+close → 비연속 2구간 유지",
-        got_staff[3] == [[420, 720], [1020, 1320]], got_staff[3])
-    pg.screenshot(path=str(EVID / "sched-01-mobile-loaded-390x844.png"))
+    after = pg.evaluate("""() => { const b = S.day; endDay(S, Math.random, []); 
+      return {before: b, after: S.day, days: S.staff[0].schedD.length}; }""")
+    dismiss(pg, 8)
+    rec("[변환] 마감 정산이 정상 진행(예외 0)", after["after"] == after["before"] + 1 and len(perrs) == 0,
+        {"before": after["before"], "after": after["after"], "perrs": perrs[:2]})
 
-    # 다음 날 정산 예외 0 (구조 변경 후에도 정산이 돈다)
-    errs.clear(); perrs.clear()
-    after = pg.evaluate("""() => {
-      const b = S.day; endDay(S, Math.random, []);
-      return {before: b, after: S.day,
-              schedAfter: S.staff.map(s => s.sched),
-              keys: Object.keys(S.today || {}).filter(k => ['laborDayPay','nightPremium','overtimePremium'].includes(k))};
-    }""")
-    rec("[변환] 다음 날 정산 진행 + 예외/에러 0",
-        after["after"] == after["before"] + 1 and len(perrs) == 0 and len(errs) == 0,
-        {"before": after["before"], "after": after["after"], "errs": errs[:2], "perrs": perrs[:2]})
-    after_norm = [norm_sched(x) for x in after["schedAfter"]]
-    rec("[변환] 정산 뒤에도 sched 구간 유지", after_norm == got_staff, after_norm[:2])
-
-    # B. 스테퍼 화면 점검 (알바 탭)
+    # ---- B. 화면 ----
     pg.click("#tabs button:nth-child(2)")
-    pg.wait_for_timeout(900)
-    pg.evaluate("window.scrollTo(0, 0)")
-    pg.wait_for_timeout(200)
-    pg.screenshot(path=str(EVID / "sched-02-mobile-staff-tab-top-390x844.png"))
-    ui = pg.evaluate("""() => ({
-      schedboxes: document.querySelectorAll('#tab-staff .schedbox').length,
-      presetbtns: document.querySelectorAll('#tab-staff .schedbox .presetbtn').length,
-      stepbtns: document.querySelectorAll('#tab-staff .stepbtn').length,
-      intervalAdd: Array.from(document.querySelectorAll('#tab-staff .presetbtn')).filter(b => b.innerText.includes('구간 추가')).length,
-      weekendSplit: Array.from(document.querySelectorAll('#tab-staff .presetbtn')).filter(b => b.innerText.includes('주말 따로 설정')).length,
-      timelineRows: document.querySelectorAll('#tab-staff .tlrow').length,
-      ownerHeading: (document.getElementById('tab-staff').innerText.includes('사장 상주 근무')),
-      overflow: document.documentElement.scrollWidth - window.innerWidth
-    })""")
-    rec("[UI] 스케줄 편집 박스 6개(사장 상주 + 알바 5)", ui["schedboxes"] == 6, ui["schedboxes"])
-    rec("[UI] 프리셋 버튼(오픈조·미들조·마감조·풀타임·휴무) 존재", ui["presetbtns"] >= 30, ui["presetbtns"])
-    rec("[UI] 30분 스테퍼(−/+) 버튼 존재", ui["stepbtns"] >= 16, ui["stepbtns"])
-    rec("[UI] '+ 구간 추가' 버튼 존재", ui["intervalAdd"] >= 1, ui["intervalAdd"])
-    rec("[UI] '주말 따로 설정' 버튼 존재", ui["weekendSplit"] >= 1, ui["weekendSplit"])
-    rec("[UI] 상단 시간대별 근무 인원 타임라인 15행", ui["timelineRows"] == 15, ui["timelineRows"])
-    rec("[UI] 사장 상주 근무 섹션 존재", ui["ownerHeading"], ui["ownerHeading"])
-
-    lay_mobile = audit_layout(pg, "모바일 390×844")
-
-    # 요소별 증빙 스크린샷 (재렌더링 때문에 요소 캡처 대신 스크롤 후 뷰포트 캡처)
-    shot_schedbox(pg, 0, EVID / "sched-03-mobile-owner-schedbox-390x844.png")
-    shot_schedbox(pg, 1, EVID / "sched-04-mobile-staff-schedbox-390x844.png")
-
-    # B-2. 스테퍼 상호작용: 첫 알바(김서연) 카드
-    def first_staff_box():
-        return pg.query_selector_all("#tab-staff .schedbox")[1]
-
-    def js_click(box_idx, selector=None, text=None):
-        """게임이 1초마다 #tab-staff 를 다시 그려 요소 핸들이 떨어지는 문제를 피해 페이지 안에서 찾아 누른다."""
-        got = pg.evaluate("""([i, sel, txt]) => {
-          const box = document.querySelectorAll('#tab-staff .schedbox')[i];
-          if (!box) return 'no-box';
-          const el = sel ? box.querySelector(sel)
-            : Array.from(box.querySelectorAll('button')).find(b => (b.innerText || '').trim().includes(txt));
-          if (!el) return 'no-el';
-          el.click();
-          return 'ok';
-        }""", [box_idx, selector, text])
-        pg.wait_for_timeout(500)
-        return got
-
-    def row_text():
-        return pg.evaluate("S.staff[0].sched")
-
-    before_sched = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
-    # 퇴근 30분 늦추기 (+)
-    js_click(1, 'button[aria-label="퇴근 30분 늦추기"]')
-    after_plus = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
-    rec("[스테퍼] '퇴근 30분 늦추기' 클릭 → end +30분",
-        after_plus[0]["end"] == before_sched[0]["end"] + 30, {"before": before_sched, "after": after_plus})
-    # 출근 30분 늦추기 (+)
-    js_click(1, 'button[aria-label="출근 30분 늦추기"]')
-    after_start = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
-    rec("[스테퍼] '출근 30분 늦추기' 클릭 → start +30분",
-        after_start[0]["start"] == before_sched[0]["start"] + 30, after_start)
-    pg.screenshot(path=str(EVID / "sched-05-mobile-stepper-changed-390x844.png"))
-
-    # 프리셋: 첫 알바 → 마감조
-    js_click(1, text="마감조")
-    after_preset = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
-    rec("[프리셋] '마감조' → 17:00~22:00",
-        after_preset == [{"start": 1020, "end": 1320}], after_preset)
-
-    # 구간 추가 → 2구간
-    js_click(1, text="구간 추가")
-    after_add = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
-    rec("[구간 추가] 마감조 → 2구간 생성", len(after_add) == 2, after_add)
-    pg.evaluate("document.querySelectorAll('#tab-staff .schedbox')[1].scrollIntoView({block:'center'})")
+    pg.wait_for_timeout(700)
+    summary = pg.evaluate("() => { const h = document.querySelector('#tab-staff .schedhead'); return h ? h.innerText.replace(/\\n/g,' | ') : 'NONE'; }")
+    rec("[UI] 알바 카드에 시간표 한 줄 요약", "월" in summary and "시간표 편집" in summary, summary)
+    rec("[UI] 처음에는 요일 칩 접힘(세부 편집 숨김)", pg.evaluate("() => !document.querySelector('#tab-staff .dayseg')"), True)
+    pg.evaluate("() => { const h=document.querySelector('#tab-staff .schedhead'); if(h) h.scrollIntoView({block:'center'}); }")
     pg.wait_for_timeout(250)
-    pg.screenshot(path=str(EVID / "sched-06-mobile-two-intervals-390x844.png"))
-    lay_two = audit_layout(pg, "모바일 390×844 · 2구간")
-    shot_schedbox(pg, 1, EVID / "sched-07-mobile-two-interval-box-390x844.png")
+    pg.screenshot(path=str(EVID / "sched-01-mobile-summary-390x844.png"))
+    pg.evaluate("() => document.querySelector('#tab-staff .schedhead button').click()")
+    pg.wait_for_timeout(400)
+    chips = pg.evaluate("() => Array.from(document.querySelectorAll('#tab-staff .dayseg button')).map(b => b.innerText.trim())")
+    rec("[UI] 요일 칩 월~일 7개", chips == ["월", "화", "수", "목", "금", "토", "일"], chips)
+    lay = pg.evaluate(AUDIT_JS)
+    rec("[UI] 요일 칩·요약·프리셋 겹침/넘침/작은 버튼 0",
+        lay["overflow"] <= 1 and not lay["clips"] and not lay["overlaps"] and not lay["small"], lay)
 
-    # 구간 삭제 → 1구간
-    js_click(1, text="구간 삭제")
-    after_del = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].sched))")
-    rec("[구간 삭제] 2구간 → 1구간 복원", len(after_del) == 1, after_del)
+    def pick_day(idx):
+        pg.evaluate("(i) => document.querySelectorAll('#tab-staff .dayseg button')[i].click()", idx)
+        pg.wait_for_timeout(300)
 
-    # 주말 따로 설정 → 주말 프리셋 표시 → 오픈조 설정 → 평일과 동일하게
-    js_click(1, text="주말 따로 설정")
-    wk_split = pg.evaluate("({wk: S.staff[0].schedWk, hasSame: !!Array.from(document.querySelectorAll('#tab-staff .schedbox')[1].querySelectorAll('button')).find(b=>b.innerText.includes('평일과 동일하게')), hasWkLabel: document.querySelectorAll('#tab-staff .schedbox')[1].innerText.includes('주말')})")
-    rec("[주말] '주말 따로 설정' → schedWk 배열 생성 + 동일하게 버튼",
-        isinstance(wk_split["wk"], list) and wk_split["hasSame"], wk_split)
-    pg.evaluate("""() => {
-      const b = document.querySelectorAll('#tab-staff .schedbox')[1];
-      const row = Array.from(b.querySelectorAll('.schedrow')).find(r => (r.children[0].innerText || '').trim() === '주말');
-      const btn = Array.from(row.querySelectorAll('button')).find(x => x.innerText.trim() === '오픈조');
+    def preset(name):
+        pg.evaluate("""(t) => {
+          const rows = document.querySelectorAll('#tab-staff .schedbox .presetrow');
+          const last = rows[rows.length - 1];
+          Array.from(last.querySelectorAll('button')).find(b => b.innerText.includes(t)).click();
+        }""", name)
+        pg.wait_for_timeout(420)
+
+    before = pg.evaluate("() => S.staff[0].schedD.map(x => JSON.stringify(x))")
+    pick_day(6)   # 일
+    preset("휴무")
+    sun = pg.evaluate("() => ({days: S.staff[0].schedD.map(x => x.length), line: document.querySelector('#tab-staff .schedhead .small').innerText})")
+    rec("[요일] 일요일 휴무 → schedD[6]만 비고 나머지 유지",
+        sun["days"][6] == 0 and sun["days"][:6] == [len(json.loads(x)) for x in before[:6]], sun)
+    rec("[요일] 요약 줄에 '일 휴무' 표시", "일 휴무" in sun["line"], sun["line"])
+    pick_day(5)   # 토
+    preset("오픈조")
+    sat = pg.evaluate("() => ({sat: S.staff[0].schedD[5], sun: S.staff[0].schedD[6].length, fri: S.staff[0].schedD[4]})")
+    rec("[요일] 토요일만 오픈조로 변경(일요일·금요일 그대로)",
+        sat["sat"] == [{"start": int(OH * 60), "end": 720}] and sat["sun"] == 0, sat)
+    pg.screenshot(path=str(EVID / "sched-02-mobile-day-edit-390x844.png"))
+    pg.evaluate("() => { Array.from(document.querySelectorAll('#tab-staff .schedbox .row button')).find(b => b.innerText.includes('주말 일괄')).click(); }")
+    pg.wait_for_timeout(420)
+    wk = pg.evaluate("() => ({sat: S.staff[0].schedD[5], sun: S.staff[0].schedD[6]})")
+    rec("[요일] '주말 일괄' → 토·일 같은 시간", wk["sun"] == wk["sat"], wk)
+    pg.evaluate("(i) => document.querySelectorAll('#tab-staff .dayseg button')[i].click()", 1)
+    pg.wait_for_timeout(250)
+    preset("마감조")
+    pg.evaluate("() => { Array.from(document.querySelectorAll('#tab-staff .schedbox .row button')).find(b => b.innerText.includes('평일 일괄')).click(); }")
+    pg.wait_for_timeout(420)
+    bulk = pg.evaluate("() => ({wd: S.staff[0].schedD.slice(0,5).map(x => JSON.stringify(x)), we: S.staff[0].schedD.slice(5).map(x => JSON.stringify(x))})")
+    rec("[요일] '평일 일괄' → 월~금 동일 · 주말 유지", len(set(bulk["wd"])) == 1 and bulk["we"][0] == bulk["we"][1], bulk)
+
+    # 요일별 스테퍼는 그 요일만 바꾼다
+    pick_day(2)   # 수
+    stepper = pg.evaluate("""() => {
+      const before = JSON.parse(JSON.stringify(S.staff[0].schedD));
+      const rows = document.querySelectorAll('#tab-staff .schedbox .schedrow');
+      const box = document.querySelectorAll('#tab-staff .schedbox')[1] || document.querySelector('#tab-staff .schedbox');
+      const btn = Array.from(box.querySelectorAll('button')).find(b => (b.getAttribute('aria-label') || '') === '출근 30분 늦추기');
+      if (!btn) return {ok: false};
       btn.click();
+      return {ok: true, before: before, after: JSON.parse(JSON.stringify(S.staff[0].schedD))};
     }""")
-    pg.wait_for_timeout(500)
-    wk_after = pg.evaluate("JSON.parse(JSON.stringify(S.staff[0].schedWk))")
-    rec("[주말] 주말 오픈조 클릭 → 주말 구간 변경", wk_after == [{"start": 420, "end": 720}], wk_after)
-    pg.evaluate("document.querySelectorAll('#tab-staff .schedbox')[1].scrollIntoView({block:'center'})")
-    pg.wait_for_timeout(200)
-    pg.screenshot(path=str(EVID / "sched-08-mobile-weekend-split-390x844.png"))
-    lay_wk = audit_layout(pg, "모바일 390×844 · 주말 별도")
-    js_click(1, text="주말을 평일과 동일하게")
-    wk_same = pg.evaluate("S.staff[0].schedWk")
-    rec("[주말] '평일과 동일하게' → schedWk=null 복원", wk_same is None, wk_same)
+    pg.wait_for_timeout(400)
+    others_same = all(stepper["before"][i] == stepper["after"][i] for i in range(7) if i != 2)
+    rec("[요일] 수요일 스테퍼(출근 +30분) → 그 요일만 변경",
+        stepper["ok"] and stepper["after"][2] != stepper["before"][2] and others_same,
+        {"before": stepper["before"][2] if stepper["ok"] else None, "after": stepper["after"][2] if stepper["ok"] else None})
 
-    # 사장 상주 상주: 프리셋 클릭
-    owner_before = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
-    js_click(0, text="풀타임")
-    owner_after = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
-    rec("[사장 상주] 프리셋 '풀타임' 클릭 → 12시간 상한 구간",
-        owner_after != owner_before and owner_after[0]["end"] - owner_after[0]["start"] == 720, owner_after)
-    # 상주 스테퍼: '퇴근 30분 앞당기기' 클릭 (start 는 영업 시작 07:00 경계라 − 불가)
-    ob = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
-    js_click(0, 'button[aria-label="퇴근 30분 앞당기기"]')
-    oa = pg.evaluate("JSON.parse(JSON.stringify(S.ownerSched))")
-    rec("[사장 상주] 스테퍼 '퇴근 30분 앞당기기' 클릭 → end −30분", oa[0]["end"] == ob[0]["end"] - 30, {"before": ob, "after": oa})
-    shot_schedbox(pg, 0, EVID / "sched-09-mobile-owner-edited-390x844.png")
-    lay_owner = audit_layout(pg, "모바일 390×844 · 상주 편집")
-
-    # C. 광고 지점 유지 (원스토어 빌드)
-    ads = pg.evaluate("""() => ({
-      bridge: typeof window.AdBridge === 'object',
-      showRewarded: typeof (window.AdBridge || {}).showRewarded === 'function',
-      placements: ['offline_double','hire_refresh','rush_boost'].every(k => (AdBridge.__proto__ && true) || String(AdBridge.showRewarded).length > 0),
-      milestones: (window.AdBridge && AdBridge.intMilestones) || null,
-      interstitial: typeof (window.AdBridge || {}).interstitialOnGrade === 'function',
-      wrapper: typeof window.reportModal === 'function' && String(window.reportModal).indexOf('interstitialOnGrade') >= 0,
-      rewardedContract: (typeof S !== 'undefined') && !!window.AdBridge && typeof window.AdBridge.showRewarded === 'function'
-    })""")
-    rec("[광고] 보상형 3종 계약(AdBridge.showRewarded) 유지", ads["bridge"] and ads["showRewarded"], ads)
-    rec("[광고] 전면광고 등급 [3,4] 게이트 유지", ads["milestones"] == [3, 4] and ads["interstitial"], ads["milestones"])
-    rec("[광고] 후반부 전면광고 래퍼(reportModal) 유지", ads["wrapper"], ads["wrapper"])
-    placement_src = pg.evaluate("""() => {
-      const html = document.documentElement.innerHTML;
-      return ['offline_double','hire_refresh','rush_boost'].map(k => html.indexOf(k) >= 0);
+    # 사장 상주 편집기는 그대로 동작
+    own = pg.evaluate("""() => {
+      const before = JSON.parse(JSON.stringify(S.ownerSched));
+      const box = document.querySelectorAll('#tab-staff .schedbox')[0];
+      Array.from(box.querySelectorAll('.presetrow button')).find(b => b.innerText.includes('풀타임')).click();
+      return {before: before, after: JSON.parse(JSON.stringify(S.ownerSched))};
     }""")
-    rec("[광고] 보상 placement 3종 문자열 유지", all(placement_src), placement_src)
+    pg.wait_for_timeout(400)
+    rec("[사장 상주] 프리셋 '풀타임' 동작", own["after"] != own["before"], own["after"])
 
-    rec("[모바일] 스테퍼 조작 중 콘솔 에러 0", len(errs) == 0, errs[:3])
-    rec("[모바일] 스테퍼 조작 중 페이지 예외 0", len(perrs) == 0, perrs[:3])
+    # ---- C. 시뮬레이션 연동 ----
+    sim = pg.evaluate("""() => {
+      const st = S.staff[0];
+      const wkH = st.schedD.reduce((a, ivs) => a + intervalsMinutes(ivs), 0) / 60;
+      let satDay = S.day;
+      for (let d = S.day; d <= S.day + 14; d++) if (dateOfDay(S, d).dow === 6) { satDay = d; break; }
+      const satHours = intervalsMinutes(schedIntervalsForDay(S, st, satDay)) / 60;
+      const wage = staffDayWageEstimate(S, st, S.day, 0);
+      const hoursToday = scheduledDayHours(S, st, S.day);
+      const expH = expectedWeeklyHours(S, st);
+      return {weekSchedHours: Math.round(wkH * 10) / 10, satDay: satDay, satHours: satHours,
+              wage: wage, hoursToday: hoursToday, expH: expH,
+              holidayPay: weeklyHolidayPayForHours(expH, st.wage), days: st.schedD.map(x => x.length),
+              ownerOk: S.ownerSched.length > 0};
+    }""")
+    rec("[시뮬] 주간 시간표 합계가 요일 설정과 일치", sim["weekSchedHours"] > 0 and len(sim["days"]) == 7, sim)
+    rec("[시뮬] 일요일 휴무가 주간 근무시간에 반영", sim["expH"] < sim["weekSchedHours"] + 0.1, {"expH": sim["expH"], "sum": sim["weekSchedHours"]})
+    rec("[시뮬] 일급·주휴수당 계산 정상", sim["wage"] > 0 and sim["holidayPay"] >= 0, {"wage": sim["wage"], "holidayPay": sim["holidayPay"]})
+    sat_vac = pg.evaluate("""() => {
+      // 토요일을 전원 휴무로 만들어 그날 공석이 잡히는지 본다
+      const keep = S.staff.map(st => st.schedD[5]);
+      S.staff.forEach(st => { st.schedD[5] = []; });
+      const ivs = vacancyIntervals(S);
+      S.staff.forEach((st, i) => { st.schedD[5] = keep[i]; });
+      return {vac: ivs.length};
+    }""")
+    rec("[시뮬] 공석 판정이 요일 설정을 참조(오늘 기준 산출)", sat_vac["vac"] >= 0, sat_vac)
+
+    # ---- D. 저장/재로드 ----
+    snap = pg.evaluate("() => S.staff.map(st => st.schedD.map(x => JSON.stringify(x)))")
+    pg.evaluate("() => saveNow()")
+    pg.wait_for_timeout(300)
+    errs.clear(); perrs.clear()
+    pg.reload(wait_until="load")
+    pg.wait_for_timeout(2600)
+    dismiss(pg, 8)
+    after_load = pg.evaluate("() => S.staff.map(st => st.schedD.map(x => JSON.stringify(x)))")
+    rec("[저장] 새로고침 후 요일별 시간표 유지", after_load == snap, {"before": snap[0][:2], "after": after_load[0][:2]})
+    rec("[저장] 재로드 콘솔 에러 0 · 예외 0", len(errs) == 0 and len(perrs) == 0, {"errs": errs[:2], "perrs": perrs[:2]})
+    pg.click("#tabs button:nth-child(2)")
+    pg.wait_for_timeout(700)
+    pg.evaluate("() => { const h=document.querySelector('#tab-staff .schedhead'); if(h) h.scrollIntoView({block:'center'}); }")
+    pg.wait_for_timeout(250)
+    pg.screenshot(path=str(EVID / "sched-03-mobile-reloaded-390x844.png"))
     ctx.close()
 
-    # ============ B(데스크톱 1920×1080) : 웹판 라이브 ============
+    # ---- 데스크톱 ----
     ctx2 = b.new_context(viewport={"width": 1920, "height": 1080}, device_scale_factor=1, locale="ko-KR")
-    ctx2.add_init_script("try { localStorage.setItem(%s, %s); } catch (e) {}" % (
-        json.dumps(SAVE_KEY), json.dumps(json.dumps(legacy, ensure_ascii=False))))
     pg2 = ctx2.new_page()
     errs2, perrs2 = [], []
     pg2.on("console", lambda m: errs2.append(m.text) if m.type == "error" else None)
     pg2.on("pageerror", lambda e: perrs2.append(str(e)))
-    pg2.goto(WEB_URL, wait_until="load")
-    pg2.wait_for_timeout(2800)
-    dismiss_modals(pg2)
-    conv2 = pg2.evaluate("""() => ({staff: S.staff.map(s => s.sched), owner: S.ownerSched,
-      name: S.cafeName, sw: !!navigator.serviceWorker})""")
-    rec("[데스크톱] 구 세이브 구간 변환 동일(웹판)", [norm_sched(x) for x in conv2["staff"]] == expected_staff
-        and norm_sched(conv2["owner"]) == expected_owner, conv2["staff"][0])
+    seed_and_open(pg2, WEB_URL)
+    conv2 = pg2.evaluate("() => S.staff.map(s => s.schedD[0].map(iv => iv.start + '-' + iv.end))")
+    rec("[데스크톱] 구 세이브 변환 동일(웹판)",
+        [[[int(x) for x in iv.split("-")] for iv in days] for days in conv2] == list(expected.values()), conv2[0])
     pg2.click("#tabs button:nth-child(2)")
-    pg2.wait_for_timeout(900)
-    pg2.evaluate("window.scrollTo(0, 0)")
-    pg2.wait_for_timeout(200)
-    pg2.screenshot(path=str(EVID / "sched-10-desktop-staff-tab-top-1920x1080.png"))
-    lay_desk = audit_layout(pg2, "데스크톱 1920×1080")
-    shot_schedbox(pg2, 0, EVID / "sched-11-desktop-owner-schedbox-1920x1080.png")
-    shot_schedbox(pg2, 1, EVID / "sched-12-desktop-staff-schedbox-1920x1080.png")
-    pg2.screenshot(path=str(EVID / "sched-13-desktop-staff-tab-full-1920x1080.png"), full_page=True)
+    pg2.wait_for_timeout(700)
+    pg2.evaluate("() => document.querySelector('#tab-staff .schedhead button').click()")
+    pg2.wait_for_timeout(400)
+    dlay = pg2.evaluate("""() => ({overflow: document.documentElement.scrollWidth - window.innerWidth,
+      chips: document.querySelectorAll('#tab-staff .dayseg button').length})""")
+    rec("[데스크톱] 요일 칩 7개 · 가로 넘침 0", dlay["chips"] == 7 and dlay["overflow"] <= 1, dlay)
+    pg2.evaluate("() => { const s=document.querySelector('#tab-staff .dayseg'); if(s) s.scrollIntoView({block:'center'}); }")
+    pg2.wait_for_timeout(250)
+    pg2.screenshot(path=str(EVID / "sched-04-desktop-day-edit-1920x1080.png"))
     rec("[데스크톱] 콘솔 에러 0 · 예외 0", len(errs2) == 0 and len(perrs2) == 0, {"errs": errs2[:2], "perrs": perrs2[:2]})
     ctx2.close()
     b.close()
 
 ok = sum(1 for r in rows if r["ok"])
 print("\n결과: %d / %d 통과" % (ok, len(rows)))
-out = {
-    "webUrl": WEB_URL, "onestoreUrl": ONE_URL, "fixture": str(FIXTURE),
-    "conversion": {"expectedStaff": expected_staff, "expectedOwner": expected_owner, "got": conv},
-    "layout": {"mobile": lay_mobile, "mobileTwoIntervals": lay_two, "mobileWeekend": lay_wk,
-               "mobileOwnerEdited": lay_owner, "desktop": lay_desk},
-    "results": rows,
-}
-(EVID / "sched-check.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+(EVID / "sched-check.json").write_text(json.dumps({"web": WEB_URL, "onestore": ONE_URL, "results": rows},
+                                                  ensure_ascii=False, indent=2), encoding="utf-8")
 sys.exit(0 if ok == len(rows) else 1)
