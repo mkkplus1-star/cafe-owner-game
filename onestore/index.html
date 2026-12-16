@@ -237,6 +237,18 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
 .banner.warn{background:#33230f;border:1px solid #92400e;color:#fde68a}
 .chip.alert{border-color:#9f3a3a;color:#fecaca;background:#3d1a22}
 .chip.alert b{color:#fff}
+/* 일시정지(시간 멈추기) 버튼 — 상단 상태 칩 영역, 손가락으로 누르기 쉽게 */
+.chip.pausebtn{font-weight:800;color:var(--cream);background:var(--panel3);border-color:var(--line2);
+  cursor:pointer;padding:3px 11px;min-height:28px;touch-action:manipulation;white-space:nowrap}
+.chip.pausebtn svg{width:13px;height:13px}
+.chip.pausebtn:active{transform:translateY(1px)}
+.chip.pausebtn.on{background:linear-gradient(180deg,#d97706,#b45309);border-color:#92400e;color:#fff7e6}
+.chip.pauseon{background:#33230f;border-color:#92400e;color:#fde68a;font-weight:800;white-space:nowrap}
+.chip.pauseon b{color:#fff}
+.banner.pause{background:#33230f;border:1px solid #92400e;color:#fde68a}
+.banner.pause b{color:#fff}
+.clockbar.paused i{background:repeating-linear-gradient(45deg,#7c6a58 0 6px,#4a3a30 6px 12px)}
+#hud.paused{border-bottom-color:#92400e}
 .nameinput{font-family:inherit;width:100%;background:#1c1410;border:1px solid var(--line2);
   color:var(--ink);border-radius:12px;padding:13px 12px;font-size:16px;font-weight:800;text-align:center}
 select{font-family:inherit;background:#1c1410;border:1px solid var(--line2);color:var(--ink);
@@ -3252,6 +3264,8 @@ function maybeOpsEvent(S,rng,events){
 /* ---------------- UI ---------------- */
 var S=null, uiTab="home", modalQueue=[], modalOpen=false, modalCallbacks=[];
 var sliderActive=false, lastServedSeen=0, saveTimer=0, renderTimer=0;
+/* 일시정지(시간 멈추기) — 세션 한정 상태. 저장하지 않으므로 새로고침하면 항상 재개 상태로 시작한다. */
+var paused=false;
 var formHoldUntil=0;
 function isFormInteracting(){
   if(Date.now()<formHoldUntil)return true;
@@ -3289,7 +3303,9 @@ var ICON={
  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
- clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>'
 };
 function weatherIcon(id){return ICON[id]||ICON.sun;}
 function stressLabel(v){return v>=92?"한계":v>=75?"과부하":v>=55?"바쁨":v>=40?"보통":"안정";}
@@ -3408,6 +3424,23 @@ var TABS=[
  {id:"review",name:"리뷰",icon:"star"}
 ];
 var _lastTabsHtml="",_lastHudHtml="";
+/* ---------- 일시정지(시간 멈추기) ---------- */
+function pauseBtnHtml(){
+  return '<button type="button" id="pauseBtn" class="chip pausebtn'+(paused?" on":"")+'" '+
+    'onclick="togglePause()" aria-pressed="'+(paused?"true":"false")+'" '+
+    'aria-label="'+(paused?"시간 재개":"일시정지 — 시간 멈추기")+'" '+
+    'title="'+(paused?"시간을 다시 흐르게 합니다":"시간을 멈추고 알바 스케줄·영업시간·발주·설비를 정비합니다")+'">'+
+    (paused?ICON.play+"재개":ICON.pause+"일시정지")+'</button>';
+}
+function setPaused(on){
+  paused=!!on;
+  _lastHudHtml="";
+  renderHud();
+  if(uiTab==="home"&&!sliderActive&&!isFormInteracting()){var fb=$("floorBox");if(fb)fb.innerHTML=floorHtml();}
+  if(!paused&&!modalOpen)renderAll();
+  toast(paused?"시간을 멈췄어요. 스케줄·발주·영업시간을 정비한 뒤 ▶ 재개로 이어가세요.":"시간이 다시 흐릅니다.");
+}
+function togglePause(){setPaused(!paused);}
 function renderTabs(){
   var stressBadge=S.staff.some(function(s){return s.stress>=75;})?'<span class="badge">!</span>':"";
   var stockBadge=(S.inv&&lowStockItems(S).length)?'<span class="badge">!</span>':"";
@@ -3428,6 +3461,8 @@ function renderHud(){
    '<div class="hud-cash"><span class="amt'+(S.cash<0?" neg":"")+'">'+won(S.cash)+'</span>'+
    '<small>'+(S.loan>0?"대출 "+won(S.loan):"보유 자금")+'</small></div></div>'+
    '<div class="hud-row">'+
+   pauseBtnHtml()+
+   (paused?'<span class="chip pauseon" id="pauseFlag" role="status">'+ICON.pause+'<b>일시정지 중</b></span>':"")+
    '<span class="chip">'+ICON.clock+'<b>'+fmtClock(S.clockMin)+'</b>'+timeBandLabel(Math.floor(S.clockMin/60),dateOfDay(S).dow)+' · '+timeBandMultText(Math.floor(S.clockMin/60),dateOfDay(S).dow)+'</span>'+
    '<span class="chip">'+weatherIcon(w.id)+'<b>'+w.name+'</b></span>'+
    '<span class="chip">'+dateOfDay(S).month+'월 '+dateOfDay(S).date+'일 '+dateOfDay(S).dowName+'요일'+(dateOfDay(S).holidayName?' · <b>'+dateOfDay(S).holidayName+'</b>':(dateOfDay(S).isWeekend?' · 주말':''))+' · '+seasonName(dateOfDay(S).season)+'</span>'+
@@ -3449,8 +3484,11 @@ function renderHud(){
    (promoEventActive(S)?'<span class="chip alert">기념 행사 중</span>':
     promoCouponActive(S)?'<span class="chip">쿠폰 '+Math.round(S.promo.coupon.rate*100)+'% 할인 중</span>':"")+
    '</div>'+
-   '<div class="clockbar"><i style="width:'+prog+'%"></i></div>';
-  if(html!==_lastHudHtml){_lastHudHtml=html;$("hud").innerHTML=html;}
+   '<div class="clockbar'+(paused?' paused':'')+'"><i style="width:'+prog+'%"></i></div>';
+  if(html!==_lastHudHtml){
+    _lastHudHtml=html;$("hud").innerHTML=html;
+    $("hud").classList.toggle("paused",paused);
+  }
 }
 /* ---------- 렌더: 운영 탭 ---------- */
 function workingKiosksBanner(){return Math.max(0,S.kiosks-S.kioskBroken)>0;}
@@ -3479,6 +3517,7 @@ function floorHtml(){
    '<span class="t">'+fmtClock(S.clockMin)+' · '+timeBandLabel(Math.floor(S.clockMin/60),dateOfDay(S).dow)+' · '+timeBandMultText(Math.floor(S.clockMin/60),dateOfDay(S).dow)+'</span>'+
    (rushing?'<span class="tag amber">러시 아워 부스트 중</span>':"")+
    '<span class="grow"></span><span class="small mut">'+weatherOf(S).desc+'</span></div>'+
+   (paused?'<div class="banner pause">⏸ 일시정지 중 — 시간이 멈춰 있어요. 알바 스케줄·영업시간·발주·설비를 여유 있게 조정한 뒤 상단 <b>▶ 재개</b>를 누르면 멈춘 시각에서 이어집니다.</div>':"")+
    (isTemporarilyClosed(S)?'<div class="banner bad">임시 휴업 중 — 근무 중인 직원도 사장 상주도 없어 손님과 배달을 받지 않습니다. 고정비는 그대로 나가고, 오래 닫을수록 영업 신뢰도가 떨어져요.</div>':"")+
    (function(){var ivs=vacancyIntervals(S).filter(function(iv){return iv.end>S.clockMin&&iv.start-S.clockMin<=30;});
      if(!ivs.length)return "";
@@ -4853,7 +4892,17 @@ function handleEvents(events){
   });
 }
 function tick(){
-  if(!S||modalOpen)return;
+  if(!S)return;
+  if(paused){
+    /* 일시정지: 시간(clockMin)·손님·서빙·이탈·피로/스트레스·정산 등 시뮬레이션을 완전히 멈춘다.
+       화면(시계·일시정지 배지)만 다시 그리고, 관리 조작은 act()가 그대로 처리한다.
+       저장 주기(5초)는 유지해 정비한 내용이 그대로 남게 한다. */
+    renderHud();
+    saveTimer+=TICK_MS;
+    if(saveTimer>=5000){saveTimer=0;saveNow();}
+    return;
+  }
+  if(modalOpen)return;
   var dtMin=GAME_MIN_PER_SEC*TICK_MS/1000;
   var events=stepGame(S,dtMin,Math.random,[]);
   var servedDelta=S.today.served-lastServedSeen;
