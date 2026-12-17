@@ -1,0 +1,66 @@
+{
+  "base": "https://mkkplus1-star.github.io/cafe-owner-game",
+  "ok": true,
+  "rows": [
+    {
+      "name": "[mobile] Rush Boost(보상형) 즉시 지급",
+      "ok": true,
+      "detail": "{'rushUntil': 460.5, 'toast': ''}"
+    },
+    {
+      "name": "[en] 하단 한국어 링크",
+      "ok": true,
+      "detail": "../"
+    },
+    {
+      "name": "[en→ko] 한국판 이동",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/ | 카페 사장 키우기 — 카페 창업 운영 시뮬레이션 | 무료 웹게임"
+    },
+    {
+      "name": "[ko] 하단 English 링크",
+      "ok": true,
+      "detail": "./en/"
+    },
+    {
+      "name": "[ko→en] 영문판 이동",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/en/ | Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game"
+    },
+    {
+      "name": "[en] canonical /en/",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/cafe-owner-game/en/"
+    },
+    {
+      "name": "[en] hreflang 3종",
+      "ok": true,
+      "detail": "['en=https://mkkplus1-star.github.io/cafe-owner-game/en/', 'ko=https://mkkplus1-star.github.io/cafe-owner-game/', 'x-default=https://mkkplus1-star.github.io/cafe-owner-game/en/']"
+    },
+    {
+      "name": "[en] 애드센스 대기 슬롯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[en] Playgama 비활성(CLID 빈 값)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[en] 콘솔 에러 0(광고 경로)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[en] 영문판 저장 키(_en)",
+      "ok": true,
+      "detail": "['cafeSajangSaveV1_en', 'cafeSajangSaveV1'] · en.cafeName=English Save"
+    },
+    {
+      "name": "[en] 한국판 세이브 덮어쓰지 않음",
+      "ok": true,
+      "detail": "ko.cafeName=Korean Save (5951 bytes → 6023 bytes)"
+    }
+  ]
+}

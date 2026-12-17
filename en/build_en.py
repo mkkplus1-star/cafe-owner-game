@@ -174,7 +174,15 @@ def main() -> int:
         "showRewarded",
     )
 
-    # 7) 하단 언어 전환 링크 (한국어판)
+    # 7) 개인정보처리방침은 저장소 루트의 privacy.html
+    html = must_replace(
+        html,
+        '<a href="./privacy.html">Privacy Policy</a>',
+        '<a href="../privacy.html">Privacy Policy</a>',
+        "privacy-link",
+    )
+
+    # 7-1) 하단 언어 전환 링크 (한국어판)
     html = must_replace(
         html,
         'rel="noopener">Web Game Collection</a></p>',
@@ -201,6 +209,7 @@ def main() -> int:
         ("SW ../sw.js", "register('../sw.js')" in html),
         ("원스토어 분기 보존", "__ONESTORE_ADS__" in html and "isOnestore" in html),
         ("한국어판 링크", 'hreflang="ko">한국어</a>' in html),
+        ("개인정보처리방침 ../", 'href="../privacy.html"' in html and 'href="./privacy.html"' not in html),
         ("한글 잔여: 한국어 링크·별칭뿐",
          not any("\uac00" <= ch <= "\ud7a3" for ch in html.replace("카페 사장 키우기", "").replace("한국어", ""))),
     ]
