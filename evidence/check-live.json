@@ -44,7 +44,7 @@
     {
       "name": "[모바일 390×844] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 "
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 "
     },
     {
       "name": "[모바일 390×844] 탭 7개 · 운영 탭 활성",
@@ -183,7 +183,7 @@
     {
       "name": "[데스크톱 1920×1080] HUD 표시 (동네 카페 · Day 1)",
       "ok": true,
-      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 "
+      "detail": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 "
     },
     {
       "name": "[데스크톱 1920×1080] 탭 7개 · 운영 탭 활성",
@@ -220,7 +220,7 @@
       "name": "[데스크톱 1920×1080] 보상 지급(대기 경로 즉시 지급 · rushUntil 설정)",
       "ok": true,
       "detail": {
-        "rushUntil": 459,
+        "rushUntil": 460.5,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
     },
@@ -291,10 +291,10 @@
       "overflow": 0,
       "manifest": "https://mkkplus1-star.github.io/cafe-owner-game/manifest.webmanifest",
       "canonical": "https://mkkplus1-star.github.io/cafe-owner-game/",
-      "title": "카페 사장 키우기"
+      "title": "카페 사장 키우기 — 카페 창업 운영 시뮬레이션 | 무료 웹게임"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -421,15 +421,15 @@
         ],
         "candidates": [
           {
-            "id": "c1_54345",
+            "id": "c1_353933",
             "charId": "jo-eunbi",
             "name": "조은비",
             "female": true,
             "age": "30대 초반",
             "exp": 2,
-            "speed": 87,
-            "kind": 64,
-            "diligence": 83,
+            "speed": 83,
+            "kind": 63,
+            "diligence": 90,
             "wage": 11410,
             "pref": "mid",
             "shifts": {
@@ -451,37 +451,37 @@
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           },
           {
-            "id": "c2_139426",
-            "charId": "shin-chaewon",
-            "name": "신채원",
-            "female": true,
+            "id": "c2_991533",
+            "charId": "lim-jaehyun",
+            "name": "임재현",
+            "female": false,
             "age": "20대 중반",
-            "exp": 1,
-            "speed": 64,
-            "kind": 85,
-            "diligence": 72,
-            "wage": 10850,
-            "pref": "mid",
+            "exp": 0,
+            "speed": 47,
+            "kind": 80,
+            "diligence": 54,
+            "wage": 10440,
+            "pref": "close",
             "shifts": {
               "open": false,
-              "mid": true,
-              "close": false
+              "mid": false,
+              "close": true
             },
             "sched": [
               {
-                "start": 720,
-                "end": 1020
+                "start": 1020,
+                "end": 1320
               }
             ],
             "tags": [
-              "예민",
-              "섬세"
+              "음악 전공",
+              "감성"
             ],
-            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
+            "quote": "음악 전공이에요. 매장 플레이리스트, 제가 짜면 분위기가 달라져요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -489,33 +489,33 @@
             ]
           },
           {
-            "id": "c3_921888",
-            "charId": "yoon-dohyun",
-            "name": "윤도현",
+            "id": "c3_92429",
+            "charId": "park-junho",
+            "name": "박준호",
             "female": false,
-            "age": "20대 중반",
-            "exp": 0,
-            "speed": 45,
-            "kind": 52,
-            "diligence": 42,
-            "wage": 10320,
-            "pref": "close",
+            "age": "20대 초반",
+            "exp": 1,
+            "speed": 54,
+            "kind": 57,
+            "diligence": 93,
+            "wage": 10790,
+            "pref": "open",
             "shifts": {
-              "open": false,
-              "mid": true,
-              "close": true
+              "open": true,
+              "mid": false,
+              "close": false
             },
             "sched": [
               {
-                "start": 720,
-                "end": 1320
+                "start": 420,
+                "end": 720
               }
             ],
             "tags": [
-              "느긋함",
-              "여유"
+              "조용함",
+              "성실"
             ],
-            "quote": "급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
+            "quote": "말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -555,7 +555,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "sunny",
+        "weather": "hot",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -639,7 +639,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797459711158,
+        "lastSeen": 1797480643964,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -869,10 +869,10 @@
       "overflow": 0,
       "manifest": "https://mkkplus1-star.github.io/cafe-owner-game/manifest.webmanifest",
       "canonical": "https://mkkplus1-star.github.io/cafe-owner-game/",
-      "title": "카페 사장 키우기"
+      "title": "카페 사장 키우기 — 카페 창업 운영 시뮬레이션 | 무료 웹게임"
     },
     "hud": {
-      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 폭염 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
+      "hud": "검증카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 일시정지 1× 2× 07:03 아침 출근 피크 · 유입 ×1.4 맑음 3월 1일 월요일 · 삼일절 · 봄 평판 32 영업 신뢰도 100 대기 0명 근무 중 1명",
       "tabs": 7,
       "homeOn": true,
       "modalOn": false,
@@ -999,101 +999,105 @@
         ],
         "candidates": [
           {
-            "id": "c1_752883",
-            "charId": "kang-taemin",
-            "name": "강태민",
-            "female": false,
-            "age": "30대 중반",
-            "exp": 3,
-            "speed": 79,
-            "kind": 79,
-            "diligence": 92,
-            "wage": 12170,
+            "id": "c1_5634",
+            "charId": "shin-chaewon",
+            "name": "신채원",
+            "female": true,
+            "age": "20대 중반",
+            "exp": 1,
+            "speed": 58,
+            "kind": 80,
+            "diligence": 75,
+            "wage": 10820,
             "pref": "mid",
             "shifts": {
-              "open": true,
+              "open": false,
               "mid": true,
-              "close": false
+              "close": true
             },
             "sched": [
               {
-                "start": 420,
-                "end": 1020
+                "start": 720,
+                "end": 1320
               }
             ],
             "tags": [
-              "전직 매니저",
-              "책임감"
+              "예민",
+              "섬세"
             ],
-            "quote": "프랜차이즈 매니저 출신입니다. 피크 운영이랑 신입 교육 맡겨주세요.",
+            "quote": "손님 표정 변화까지 잘 봐요. 대신 혼자 몰리면 금방 지쳐요.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "kind"
+              "speed"
             ]
           },
           {
-            "id": "c2_746130",
-            "charId": "park-junho",
-            "name": "박준호",
+            "id": "c2_510062",
+            "charId": "kang-minho",
+            "name": "강민호",
             "female": false,
-            "age": "20대 초반",
+            "age": "50대 후반",
             "exp": 1,
-            "speed": 50,
-            "kind": 59,
-            "diligence": 94,
-            "wage": 10780,
+            "speed": 43,
+            "kind": 92,
+            "diligence": 84,
+            "wage": 10800,
             "pref": "open",
             "shifts": {
               "open": true,
               "mid": false,
-              "close": false
+              "close": true
             },
             "sched": [
               {
                 "start": 420,
                 "end": 720
+              },
+              {
+                "start": 1020,
+                "end": 1320
               }
             ],
             "tags": [
-              "조용함",
-              "성실"
+              "은퇴 후 소일거리",
+              "푸근함"
             ],
-            "quote": "말수는 적지만, 맡은 일은 끝까지 합니다. 지각한 적은 없어요.",
+            "quote": "은퇴하고 소일거리 찾다가 왔어요. 젊은 사장님 가게, 단골들 얼굴 외우는 건 자신 있습니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "kind"
+              "speed"
             ]
           },
           {
-            "id": "c3_685459",
-            "charId": "lee-jimin",
-            "name": "이지민",
+            "id": "c3_840052",
+            "charId": "han-sora",
+            "name": "한소라",
             "female": true,
-            "age": "30대 초반",
-            "exp": 2,
-            "speed": 59,
-            "kind": 64,
-            "diligence": 86,
-            "wage": 11210,
-            "pref": "mid",
+            "age": "20대 중반",
+            "exp": 1,
+            "speed": 64,
+            "kind": 79,
+            "diligence": 36,
+            "wage": 10690,
+            "pref": "close",
             "shifts": {
               "open": false,
-              "mid": true,
-              "close": false
+              "mid": false,
+              "close": true
             },
             "sched": [
               {
-                "start": 720,
-                "end": 1020
+                "start": 1020,
+                "end": 1320
               }
             ],
             "tags": [
-              "꼼꼼함",
-              "예민"
+              "자유분방",
+              "분위기메이커"
             ],
-            "quote": "주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
+            "quote": "손님들이랑 금방 친해져요! 스케줄은 좀 유동적으로 부탁드려요.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -1133,7 +1137,7 @@
         "tempClosed": false,
         "cafeName": "검증카페",
         "cafeNameSet": true,
-        "weather": "hot",
+        "weather": "sunny",
         "today": {
           "revenue": 0,
           "dwell": 0,
@@ -1217,7 +1221,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797459719424,
+        "lastSeen": 1797480652661,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -1423,8 +1427,8 @@
       "overflow": 0
     },
     "rush": {
-      "rushUntil": 459,
-      "absMin": 435,
+      "rushUntil": 460.5,
+      "absMin": 436.5,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
     },
