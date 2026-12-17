@@ -875,7 +875,8 @@ function rndi(rng,a,b){return Math.floor(rnd(rng,a,b+1));}
 function pick(rng,arr){rng=rng||Math.random;return arr[Math.floor(rng()*arr.length)];}
 function fmt(n){n=Math.round(n);var s=Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (n<0?"-":"")+s;}
 function won(n){var d=n/400,neg=d<0;d=Math.abs(d);var t=d>=1000?Math.round(d).toLocaleString("en-US"):(Math.round(d*100)/100).toFixed(2);return (neg?"-$":"$")+t;} /* internal unit: $1 = 400 */
-function fmtClock(min){var h=Math.floor(min/60)%24,m=Math.floor(min%60);return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+function fmtClock(min){var h=Math.floor(min/60)%24,m=Math.floor(min%60);var ap=h<12?"AM":"PM";var h12=h%12;if(h12===0)h12=12;return h12+":"+(m<10?"0":"")+m+" "+ap;}
+function fmtHourShort(h){h=((h%24)+24)%24;var h12=h%12;if(h12===0)h12=12;return h12+(h<12?"a":"p");}
 /* ---- Business-hours model (weekday/weekend split, 2026-12 v9) ----
    S.hoursWd / S.hoursWe = settings for Mon-Fri and Sat-Sun respectively (decimal hours in 30-min steps, 7.5 = 07:30)
    S.openHour / S.closeHour = the values actually in effect today — startDay sets them from that day type's settings.
@@ -4011,11 +4012,11 @@ function hourlyRevCardHtml(){
   var bars=hours.map(function(h,i){
     var v=vals[i], hpx=Math.max(2,Math.round(v/max*44));
     return '<button type="button" class="rb'+(h===peakH&&v>0?" peak":"")+(h===pick?" sel":"")+'" '+
-      'onclick="act(\'revPick\','+h+')" aria-label="'+h+':00 sales '+won(v)+'" title="'+h+':00 · '+won(v)+'">'+
-      '<i style="height:'+hpx+'px"></i><b>'+((h%2===0||h===hours[hours.length-1])?h:"")+'</b></button>';
+      'onclick="act(\'revPick\','+h+')" aria-label="'+fmtClock(h*60)+' sales '+won(v)+'" title="'+fmtClock(h*60)+' · '+won(v)+'">'+
+      '<i style="height:'+hpx+'px"></i><b>'+((h%2===0||h===hours[hours.length-1])?fmtHourShort(h):"")+'</b></button>';
   }).join("");
   var detail=pick>=0
-    ?'<b>'+pick+'</b> · '+won(Math.round(data[String(pick)]||0))+' · customers '+(served[String(pick)]||0)+' people'
+    ?'<b>'+fmtClock(pick*60)+'</b> · '+won(Math.round(data[String(pick)]||0))+' · customers '+(served[String(pick)]||0)+' people'
     :'Tap a bar to see sales for that hour';
   var empty=(total<=0);
   return '<div class="card"><div class="row" style="align-items:center;gap:8px">'+
@@ -4026,7 +4027,7 @@ function hourlyRevCardHtml(){
    '</div></div>'+
    (empty?'<p class="desc" style="margin:8px 0 0">'+(view==="today"?"No sales yet today. Once you open, they will stack up by the hour.":"No record for yesterday.")+'</p>'
     :'<div class="revsum"><span>'+(view==="today"?"Today":"Yesterday")+' total <b>'+won(total)+'</b></span>'+
-      '<span>Peak <b>'+peakH+':00 '+won(peakV)+'</b></span></div>'+
+      '<span>Peak <b>'+fmtClock(peakH*60)+' '+won(peakV)+'</b></span></div>'+
      '<div class="revbars">'+bars+'</div>')+
    '<div class="revdetail">'+detail+'</div></div>';
 }
@@ -4206,7 +4207,7 @@ function schedShort(ivs){
   if(!ivs||!ivs.length)return "Off";
   return ivs.map(function(iv){return fmtClock(iv.start)+"–"+fmtClock(iv.end);}).join(",");
 }
-/* Compress the weekly schedule into one line, like Mon-Fri 08:00-14:00 · Sat 10:00-16:00 · Sun Off */
+/* Compress the weekly schedule into one line, like Mon-Fri 8:00 AM-2:00 PM · Sat 10:00 AM-4:00 PM · Sun Off */
 function schedWeekLineOf(days){
   var groups=[],cur=null;
   for(var i=0;i<7;i++){
@@ -4816,13 +4817,13 @@ function reportModal(report,gradeUp,ach,raiseStaffId,debtCrisis,brokeKiosks){
       var hv=hrs.map(function(h){return Math.round(report.hourly[String(h)]||0);});
       var hmax=Math.max(1,Math.max.apply(null,hv));
       hourlyBlock='<div class="kv"><span class="k">Revenue by hour'+
-        (report.peakHour&&report.peakHour.hour>=0?' (peak '+report.peakHour.hour+':00)':'')+'</span>'+
+        (report.peakHour&&report.peakHour.hour>=0?' (peak '+fmtClock(report.peakHour.hour*60)+')':'')+'</span>'+
         '<span class="v">'+won(hv.reduce(function(a,b){return a+b;},0))+'</span></div>'+
         '<div class="revbars">'+hrs.map(function(h,i){
           var v=hv[i], isPeak=report.peakHour&&report.peakHour.hour===h&&v>0;
-          return '<span class="rb'+(isPeak?" peak":"")+'" title="'+h+':00 '+won(v)+'">'+
+          return '<span class="rb'+(isPeak?" peak":"")+'" title="'+fmtClock(h*60)+' '+won(v)+'">'+
             '<i style="height:'+Math.max(2,Math.round(v/hmax*40))+'px"></i>'+
-            '<b>'+((h%3===0||i===hrs.length-1)?h:"")+'</b></span>';
+            '<b>'+((h%3===0||i===hrs.length-1)?fmtHourShort(h):"")+'</b></span>';
         }).join("")+'</div>';
     }
   }
