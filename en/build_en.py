@@ -10,7 +10,6 @@
   1. canonical / og:url / og:image / JSON-LD 를 /en/ 주소로, hreflang(en·ko·x-default) 추가, twitter 카드 보강
   2. PWA 아이콘 경로(../icons/)·manifest·서비스워커(../sw.js) 를 상위 폴더 기준으로 수정
   3. Playgama Ads 무동작 어댑터(CLID 빈 값 → 아무 것도 내려받지 않음) 연결
-  4. 하단에 한국어판 링크
 - 여러 번 실행해도 같은 산출이 나온다(원본에서 매번 새로 만든다).
 - /onestore/ 빌드는 건드리지 않는다.
 """
@@ -182,14 +181,6 @@ def main() -> int:
         "privacy-link",
     )
 
-    # 7-1) 하단 언어 전환 링크 (한국어판)
-    html = must_replace(
-        html,
-        'rel="noopener">Web Game Collection</a></p>',
-        'rel="noopener">Web Game Collection</a> · <a href="../" hreflang="ko">한국어</a></p>',
-        "lang-link",
-    )
-
     OUT.write_text(html, encoding="utf-8")
 
     checks = [
@@ -208,10 +199,10 @@ def main() -> int:
         ("PWA 아이콘 ../", '../icons/icon-192.png' in html),
         ("SW ../sw.js", "register('../sw.js')" in html),
         ("원스토어 분기 보존", "__ONESTORE_ADS__" in html and "isOnestore" in html),
-        ("한국어판 링크", 'hreflang="ko">한국어</a>' in html),
+        ("한국어판 링크 없음", 'hreflang="ko">한국어</a>' not in html and "More games" not in html),
         ("개인정보처리방침 ../", 'href="../privacy.html"' in html and 'href="./privacy.html"' not in html),
-        ("한글 잔여: 한국어 링크·별칭뿐",
-         not any("\uac00" <= ch <= "\ud7a3" for ch in html.replace("카페 사장 키우기", "").replace("한국어", ""))),
+        ("한글 잔여: 별칭뿐",
+         not any("\uac00" <= ch <= "\ud7a3" for ch in html.replace("카페 사장 키우기", ""))),
     ]
     for name, ok in checks:
         print(("OK   " if ok else "FAIL ") + name)
