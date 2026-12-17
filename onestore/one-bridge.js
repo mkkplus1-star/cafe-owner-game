@@ -11,10 +11,10 @@ import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk
 // 보상형 3종(offline_double · hire_refresh · rush_boost)은 리워드 지면 1개를 공용으로 쓴다(시청 1회 = 노출 1회).
 // 힌트: interstitial 은 후반부 등급(브랜드 카페·프랜차이즈 본점) 승급일 정산에만 최대 1회씩 노출.
 const PLACEMENTS = {
-  offline_double: "xAAAU-D7HW-XQDH-YPTB",
-  hire_refresh: "xAAAU-D7HW-XQDH-YPTB",
-  rush_boost: "xAAAU-D7HW-XQDH-YPTB",
-  interstitial: "xCYS2-XUY6-HXCF-JUYE"
+  offline_double: "xAAAU-D7HW-XQDH-YP7B",
+  hire_refresh: "xAAAU-D7HW-XQDH-YP7B",
+  rush_boost: "xAAAU-D7HW-XQDH-YP7B",
+  interstitial: "xCYS2-XUY6-HXCF-UUYE"
 };
 
 const sdk = createSDK();
