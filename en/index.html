@@ -1529,7 +1529,7 @@ function newGame(keep){
     cumProfit:0,cumRevenue:0,staff:[],candidates:[],candFreeAt:0,
     kiosks:0,kioskBroken:0,machine:0,interior:0,seats:12,branches:0,
     loan:0,negDays:0,ownerStamina:100,helpUntil:0,helpCooldownUntil:0,rushUntil:0,
-    ownerShifts:{open:false,mid:false,close:true},ownerSched:[{start:1020,end:1320}],
+    ownerShifts:{open:false,mid:true,close:true},ownerSched:[{start:690,end:750},{start:1020,end:1320}],
     vacancyWarned:{day:1,keys:{}},
     trust:100,tempClosed:false,cafeName:"",cafeNameSet:false,
     weather:"sunny",today:emptyToday(),queue:[],serveBudget:0,arrivalAcc:0,
@@ -1552,7 +1552,7 @@ function newGame(keep){
     powerOutUntilAbs:0,acBrokenUntilDay:0,closedEarlyDay:0,workerCountHistory:[],fivePlusState:false};
   var first=makeStaffFromCandidate({id:"s_first",charId:"kim-seoyeon",name:"Emma Wilson",female:true,age:"early 20s",exp:1,
     speed:56,kind:78,diligence:64,wage:6400,pref:"open",tags:["Bubbly","Friendly"],
-    shifts:{open:true,mid:true,close:false}},1);
+    shifts:{open:true,mid:true,close:false},sched:[{start:420,end:690},{start:750,end:1020}]},1);
   first.loyalty=58; first.trainingUntilDay=0;
   S.staff.push(first);
   refreshCandidates(S,Math.random);
@@ -1581,7 +1581,7 @@ function startDay(S,rng,first){
   if(S.trust===undefined)S.trust=100;
   ensureOwnerSched(S);
   S.staff.forEach(function(st){ensureSched(S,st);});
-  if(first)pushLog(S,null,"Your first barista, Emma Wilson, is off for the closing shift, so you're scheduled to close. Whenever no staff are scheduled, you will need to work the counter yourself. Hire more staff through interviews and you can take a break.","imp");
+  if(first)pushLog(S,null,"Emma Wilson works a split shift (7:00-11:30 AM and 12:30-5:00 PM) with a lunch break, and you're covering her break plus the closing shift. Whenever no staff are scheduled, you will need to work the counter yourself. Hire more staff through interviews and you can take a break.","imp");
   S.guestDoneToday=false;
   ensureReviewPromo(S);
   S.nextReviewAt=absMin(S)+150;
