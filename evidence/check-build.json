@@ -1,5 +1,5 @@
 {
-  "url": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
+  "url": "http://127.0.0.1:8778/onestore/",
   "live": {
     "buildFlag": true,
     "bridge": true,
@@ -9,10 +9,26 @@
       "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
       "interstitial": "xCYS2-XUY6-HXCF-JUYE"
     },
+    "initState": "unsupported",
+    "diag": {
+      "state": "unsupported",
+      "platform": "BROWSER",
+      "rewarded": false,
+      "placements": {
+        "offline_double": "xAAAu-D7HW-XQDH-YPTB",
+        "hire_refresh": "xAAAu-D7HW-XQDH-YPTB",
+        "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
+        "interstitial": "xCYS2-XUY6-HXCF-JUYE"
+      }
+    },
     "mode": "onestore",
     "adTop": false,
     "adBottom": false,
     "limited": false,
+    "everyDays": 5,
+    "minGapMs": 300000,
+    "dailyCap": 3,
+    "failMessageFn": true,
     "adsenseStrings": 0,
     "manifest": false,
     "canonical": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
@@ -31,10 +47,9 @@
     "adTop": "none",
     "adBottom": "none",
     "wrapperInstalled": true,
-    "milestones": [
-      3,
-      4
-    ]
+    "everyDays": 5,
+    "minGapMs": 300000,
+    "dailyCap": 3
   },
   "flow": {
     "okTrue": true,
@@ -42,7 +57,7 @@
       {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797469651793-padqrd33"
+        "requestId": "cafe-1797478819702-6v1qtp71"
       }
     ],
     "events": [
@@ -50,21 +65,43 @@
       "ad_impression",
       "ad_reward_granted"
     ],
-    "okFalse": false,
-    "grade2": false,
-    "grade3": true,
-    "callAfter3": [
+    "failAfterOk": "",
+    "okDismissed": false,
+    "msgDismissed": "광고를 끝까지 봐야 보상을 받을 수 있어요.",
+    "okNoFill": false,
+    "msgNoFill": "지금은 보여줄 광고가 없어요. 잠시 뒤 다시 눌러 주세요. (no_fill)",
+    "okUnsupported": false,
+    "msgUnsupported": "이 원스토어 앱 버전에서는 광고가 지원되지 않아요. 앱을 최신 버전으로 올려 주세요. (unsupported)",
+    "lateBridge": true,
+    "lateBridgeCalls": 1,
+    "latePlacement": true,
+    "day4": false,
+    "day5": true,
+    "callAfterDay5": [
       {
         "kind": "interstitial",
         "placementId": "test-int",
-        "tag": "grade3"
+        "tag": "day5"
       }
     ],
-    "grade3again": false,
-    "grade4cooldown": false,
-    "grade4afterCooldown": true,
+    "day5again": false,
+    "day10cooldown": false,
+    "day10gap299": false,
+    "day10gap301": true,
+    "blockedByReward": false,
+    "day15afterRewardGap": true,
     "capped": false,
-    "totalCalls": 2
+    "totalCalls": 3,
+    "stored": {
+      "last": 1797478520750,
+      "date": "2026-12-17",
+      "count": 3,
+      "days": [
+        5,
+        10,
+        15
+      ]
+    }
   },
   "rewardButtons": {
     "offline": {
@@ -72,7 +109,7 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797469657187-ooz3uc2w"
+          "requestId": "cafe-1797478827275-20canx20"
         }
       ],
       "toast": "오프라인 수익 240,000원을 받았어요.",
@@ -83,12 +120,12 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797469657187-ooz3uc2w"
+          "requestId": "cafe-1797478827275-20canx20"
         },
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797469658311-x9asxnur"
+          "requestId": "cafe-1797478828426-v29z7pce"
         }
       ],
       "toast": "30분간 러시 부스트가 적용됩니다.",
@@ -100,21 +137,37 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797469660101-jhy07jfv"
+          "requestId": "cafe-1797478830208-u2rbp00q"
         }
       ],
       "toast": "새 면접 후보가 도착했어요.",
       "label": "새 후보 보기  광고 · 무료까지 177분"
+    }
+  },
+  "dayEnd": {
+    "setup": {
+      "day": 4
     },
-    "interstitial": {
-      "ok": true,
+    "day4": {
+      "calls": [],
+      "day": 5,
+      "int": null
+    },
+    "day5": {
       "calls": [
         {
           "kind": "interstitial",
           "placementId": "xCYS2-XUY6-HXCF-JUYE",
-          "tag": "grade3"
+          "tag": "day5"
         }
-      ]
+      ],
+      "day": 6,
+      "int": "{\"last\":1797478833247,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
+    },
+    "day10": {
+      "calls": [],
+      "day": 11,
+      "int": "{\"last\":1797478833247,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
     }
   },
   "results": [
@@ -144,6 +197,26 @@
       }
     },
     {
+      "name": "[실배포] 브리지 초기화 상태 = unsupported(일반 브라우저)",
+      "ok": true,
+      "detail": "unsupported"
+    },
+    {
+      "name": "[실배포] 진단값(platform=BROWSER·rewarded=false)",
+      "ok": true,
+      "detail": {
+        "state": "unsupported",
+        "platform": "BROWSER",
+        "rewarded": false,
+        "placements": {
+          "offline_double": "xAAAu-D7HW-XQDH-YPTB",
+          "hire_refresh": "xAAAu-D7HW-XQDH-YPTB",
+          "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
+          "interstitial": "xCYS2-XUY6-HXCF-JUYE"
+        }
+      }
+    },
+    {
       "name": "[실배포] adsLimited 해제(보상 경로 열림)",
       "ok": true,
       "detail": false
@@ -157,6 +230,26 @@
       "name": "[실배포] 하단 배너 자리 숨김(배너 지면 없음)",
       "ok": true,
       "detail": false
+    },
+    {
+      "name": "[실배포] 전면 주기 = 게임 내 5일",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "[실배포] 전면 최소 간격 = 300,000ms(5분)",
+      "ok": true,
+      "detail": 300000
+    },
+    {
+      "name": "[실배포] 전면 하루 상한 = 3회",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "[실배포] 보상 실패 사유 안내 함수",
+      "ok": true,
+      "detail": true
     },
     {
       "name": "[실배포] 외부 광고 문자열 0건",
@@ -222,17 +315,18 @@
       }
     },
     {
-      "name": "[발급] 전면광고 후반부 래퍼 설치(reportModal)",
+      "name": "[발급] 전면광고 정산 래퍼 설치(reportModal)",
       "ok": true,
       "detail": true
     },
     {
-      "name": "[발급] 전면 마일스톤 = 등급 [3, 4]",
+      "name": "[발급] 전면 기준 = 5일 · 300초 · 하루 3회",
       "ok": true,
-      "detail": [
-        3,
-        4
-      ]
+      "detail": {
+        "everyDays": 5,
+        "minGapMs": 300000,
+        "dailyCap": 3
+      }
     },
     {
       "name": "[발급] 보상형 rewarded → true",
@@ -245,7 +339,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797469651793-padqrd33"
+        "requestId": "cafe-1797478819702-6v1qtp71"
       }
     },
     {
@@ -258,47 +352,99 @@
       ]
     },
     {
-      "name": "[발급] 보상형 dismissed → false",
+      "name": "[발급] 보상 성공 시 실패 사유 비움",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[발급] 보상 중도이탈(dismissed) → false + '끝까지 봐야' 안내",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "msg": "광고를 끝까지 봐야 보상을 받을 수 있어요."
+      }
+    },
+    {
+      "name": "[발급] 보상 no_fill → false + 재고 없음 안내(사유 표기)",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "msg": "지금은 보여줄 광고가 없어요. 잠시 뒤 다시 눌러 주세요. (no_fill)"
+      }
+    },
+    {
+      "name": "[발급] 보상 미지원 → false + 앱 업데이트 안내(unsupported)",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "msg": "이 원스토어 앱 버전에서는 광고가 지원되지 않아요. 앱을 최신 버전으로 올려 주세요. (unsupported)"
+      }
+    },
+    {
+      "name": "[발급] 회귀: 브리지가 0.8초 늦게 실려도 보상 성공",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "calls": 1
+      }
+    },
+    {
+      "name": "[발급] 회귀: 지면 ID 가 0.8초 늦게 실려도 보상 성공",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[발급] 전면: Day 4(5의 배수 아님) 미노출",
       "ok": true,
       "detail": false
     },
     {
-      "name": "[발급] 전면: 등급 2 미노출",
-      "ok": true,
-      "detail": false
-    },
-    {
-      "name": "[발급] 전면: 등급 3 최초 1회 노출",
+      "name": "[발급] 전면: Day 5 첫 노출",
       "ok": true,
       "detail": [
         {
           "kind": "interstitial",
           "placementId": "test-int",
-          "tag": "grade3"
+          "tag": "day5"
         }
       ]
     },
     {
-      "name": "[발급] 전면 지면 ID = test-int · tag grade3",
+      "name": "[발급] 전면 지면 ID = test-int · tag day5",
       "ok": true,
       "detail": {
         "kind": "interstitial",
         "placementId": "test-int",
-        "tag": "grade3"
+        "tag": "day5"
       }
     },
     {
-      "name": "[발급] 전면: 등급 3 중복 차단(등급당 1회)",
+      "name": "[발급] 전면: 같은 일차(Day 5) 중복 차단",
       "ok": true,
       "detail": false
     },
     {
-      "name": "[발급] 전면: 180초 쿨다운 차단",
+      "name": "[발급] 전면: 300초 쿨다운 차단(직후 Day 10)",
       "ok": true,
       "detail": false
     },
     {
-      "name": "[발급] 전면: 쿨다운 경과 후 등급 4 노출",
+      "name": "[발급] 전면: 299초 경과 → 아직 차단",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: 301초 경과 → Day 10 노출",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "[발급] 전면: 리워드 시청 5분 내 겹침 차단",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: 리워드 5분 경과 후 Day 15 노출",
       "ok": true,
       "detail": true
     },
@@ -306,6 +452,20 @@
       "name": "[발급] 전면: 하루 3회 상한 차단",
       "ok": true,
       "detail": false
+    },
+    {
+      "name": "[발급] 저장값 = days·count·last 기록",
+      "ok": true,
+      "detail": {
+        "last": 1797478520750,
+        "date": "2026-12-17",
+        "count": 3,
+        "days": [
+          5,
+          10,
+          15
+        ]
+      }
     },
     {
       "name": "[발급] evaluate 예외 없음",
@@ -359,7 +519,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797469657187-ooz3uc2w"
+        "requestId": "cafe-1797478827275-20canx20"
       }
     },
     {
@@ -382,7 +542,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797469658311-x9asxnur"
+        "requestId": "cafe-1797478828426-v29z7pce"
       }
     },
     {
@@ -405,25 +565,13 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797469660101-jhy07jfv"
+        "requestId": "cafe-1797478830208-u2rbp00q"
       }
     },
     {
       "name": "[보상3] 시청 후 새 후보 도착",
       "ok": true,
       "detail": "새 면접 후보가 도착했어요."
-    },
-    {
-      "name": "[전면] 등급 3 승급일 → 발급 전면 ID 로 요청",
-      "ok": true,
-      "detail": {
-        "ok": true,
-        "call": {
-          "kind": "interstitial",
-          "placementId": "xCYS2-XUY6-HXCF-JUYE",
-          "tag": "grade3"
-        }
-      }
     },
     {
       "name": "[보상] 콘솔 에러 0건",
@@ -437,6 +585,67 @@
     },
     {
       "name": "[보상] 외부 광고 요청 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[정산] Day 4 정산 팝업 표시",
+      "ok": true,
+      "detail": "레거시카페 · Day 4 정산"
+    },
+    {
+      "name": "[정산] Day 4 → 전면광고 미노출",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[정산] Day 4 → 전면 기록 없음",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "[정산] Day 5 정산 팝업 표시",
+      "ok": true,
+      "detail": "레거시카페 · Day 5 정산"
+    },
+    {
+      "name": "[정산] Day 5 → 전면광고 1회 노출(팝업 닫힌 뒤)",
+      "ok": true,
+      "detail": [
+        {
+          "kind": "interstitial",
+          "placementId": "xCYS2-XUY6-HXCF-JUYE",
+          "tag": "day5"
+        }
+      ]
+    },
+    {
+      "name": "[정산] Day 5 노출 기록(days=[5]·count=1)",
+      "ok": true,
+      "detail": {
+        "last": 1797478833247,
+        "date": "2026-12-17",
+        "count": 1,
+        "days": [
+          5
+        ]
+      }
+    },
+    {
+      "name": "[정산] Day 10 → 300초 쿨다운으로 미노출",
+      "ok": true,
+      "detail": {
+        "day": 11,
+        "calls": []
+      }
+    },
+    {
+      "name": "[정산] D 구간 콘솔 에러 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "[정산] D 구간 페이지 예외 0건",
       "ok": true,
       "detail": []
     }

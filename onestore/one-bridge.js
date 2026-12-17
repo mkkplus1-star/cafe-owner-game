@@ -37,8 +37,21 @@ try {
   });
 } catch (e) {}
 
+// 초기화 상태 — 게임이 '광고를 누른 시점'에 준비가 끝났는지 확인하고, 실패 사유를 구분해 안내할 수 있게 한다.
+// idle → ready | unsupported(일반 브라우저 등) | failed(앱 응답 없음)
+let initState = "idle";
+
 window.__ONESTORE_ADS__ = {
   placements: PLACEMENTS,
+  initState: function () { return initState; },
+  isReady: function () { return initState === "ready"; },
+  getDiag: function () {
+    // 진단용 — 게임 화면에서는 쓰지 않는다(콘솔·검증 스크립트용).
+    let platform = "", rewarded = false;
+    try { platform = sdk.getPlatform(); } catch (e) {}
+    try { rewarded = !!sdk.ads.isSupported("rewarded"); } catch (e) {}
+    return { state: initState, platform: platform, rewarded: rewarded, placements: PLACEMENTS };
+  },
   isSupported: function (type) {
     try { return type ? sdk.ads.isSupported(type) : sdk.ads.isSupported(); } catch (e) { return false; }
   },
@@ -77,12 +90,14 @@ function applySafeArea(area) {
 
 sdk.initializeAsync()
   .then(function (info) {
-    if (info && info.err) return;           // 일반 브라우저 — 웹 동작 그대로
+    if (info && info.err) { initState = "unsupported"; return; }   // 일반 브라우저 — 웹 동작 그대로
+    initState = "ready";
     applySafeArea(info && info.safeArea);
     sdk.setLoadingProgress(100);            // 단일 HTML — 로딩은 즉시 끝난다
     return sdk.startGameAsync().catch(function () {});
   })
   .catch(function (e) {
     // 초기화 실패(앱 응답 없음 등)해도 게임은 계속 돈다. 광고만 비활성.
+    initState = "failed";
     console.warn("[onestore] initializeAsync 실패", e && e.reason);
   });
