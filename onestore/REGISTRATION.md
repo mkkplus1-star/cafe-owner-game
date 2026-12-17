@@ -6,7 +6,7 @@
 
 | 단계 | 상태 |
 | --- | --- |
-| 실행 페이지 | **배포 완료** — `https://mkkplus1-star.github.io/cafe-owner-game/onestore/` (HTTP 200, 919,295B, `<title>카페 사장 키우기`) |
+| 실행 페이지 | **배포 완료** — `https://mkkplus1-star.github.io/cafe-owner-game/onestore/` (HTTP 200, **982,916B** — 2026-12-17 전면 5일 주기 반영본, `<title>카페 사장 키우기`) |
 | URL 유효성 | **통과 — 등록 가능** (게임 문서 로드·SDK 탑재 v1.2.0·SDK 초기화·로딩 100%·게임 실행·오리진 검증·브리지 응답 전부 성공) |
 | 상품 등록 | **완료** — PID **`0001015153`** · **Web AID `OH01015153`** · 정식 출시 · AI 게임 `예`(Gemini) · 카테고리 시뮬레이션 |
 | 기본정보 | 실행 URL(위) · 유효성 검사 완료(버튼 비활성) · 화면 방향 **세로** · 광고 적용 **예** |
@@ -81,6 +81,55 @@
 - 콘솔 안내도 "인앱 광고를 적용하려면 Web SDK 연동이 필요합니다"이며, 그 연동(H5 SDK v1.2.0)은 되어 있다.
 - **콜백·API Key 가 비어 있어도 광고는 나간다 — 콘솔 통계로 확인(2026-12-17 09:58 조회, 기간 12-10~12-16 KST)**: 《인간인가 AI인가》 Request **15 / Fill 15 / 노출 9 / 클릭 7($0.29)**, 《프로신고러》 3/3/2/2($0.04), 《위험물》 3/3/2/1($0.04) — 합계 **$0.37**. 세 게임 모두 콜백·API Key 빈 상태 그대로였다. 즉 SSV 콜백 미입력은 광고 서빙을 막지 않는다(출처 `work/stats-20261217/summary.md`). 이 3종 REGISTRATION 의 "폰에서 미확인" 문구는 그 통계보다 앞선 기록이라 현재 사실과 다르다.
 - 다만 **카페 사장은 지면 ID 반영 전(12-16)까지 Request 0**, 반영 후인 12-17 테스트에서 사용자가 "리워드 광고가 안 뜨고 '광고 다 봐야 된다'는 토스트가 뜬다"고 제보했다. 원인 후보와 수정은 1-0-4에 정리했다(카페 게임에만 있던 일회성 `adsLimited` 영구 차단 + 모듈 로드 전 요청).
+
+## 1-0-4. 전면광고 5일 주기(300초·하루 3회) 변경 + 리워드 실패 사유 구분 (2026-12-17 낮, 커밋 `3b8c0ea`)
+
+사용자 지시 3건을 한 번에 반영했다. ① 전면광고를 등급 승급일 게이트에서 **게임 내 5일 주기**로 ② 최소 간격을 180초 → **300초(5분)** 로 ③ 같은 날 폰에서 "리워드 광고가 안 뜨고 '광고 다 봐야 된다'는 토스트만 뜬다"는 제보에 대한 점검·수정.
+
+### (1) 전면광고 = 게임 내 5일마다 · 300초 · 하루 3회
+
+| 항목 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 호출 지점 | 등급 3(브랜드 카페)·4(프랜차이즈 본점) 승급일 정산 | **게임 내 Day 5·10·15…** 일일 정산(`reportModal` → `report.day`) 팝업이 **모두 닫힌 뒤** |
+| 최소 간격 | 180,000ms(3분) | **300,000ms(5분)** |
+| 하루 상한 | 로컬 날짜 기준 3회 | 그대로 **3회**(기기 로컬 날짜 = KST) |
+| 중복 | 등급당 1회(`grades`) | **같은 일차 1회**(`days`) |
+| 리워드 겹침 | 없음 | 리워드 시청 후 **5분 안에는 전면 미노출**(`window.__cafeRewardedAt`) |
+| 저장 키 | `cafeOwnerInt.v1` | **`cafeOwnerInt.v2`**(필드 `days`·`count`·`last`. v1 은 등급 기준이라 섞지 않는다) |
+
+- 구현은 `build.py`가 빌드할 때만 넣는다(웹판 `index.html`·`src/game-raw.html` 무수정). 게임 본문의 `INT_GATE` 블록을 `everyDays: 5 · minGapMs: 300000 · dailyCap: 3`, `interstitialOnDay(day)`(`intMilestone(day) = day % 5 === 0`)로 교체하고, `reportModal` 래퍼가 `report.day`(정산한 일차)를 보고 5의 배수일 때만 `drained()`(모달 큐 비기까지 최대 90초 대기) 뒤에 요청한다.
+- **검증(로컬·라이브 동일)**: 실제 `endDay()`로 정산을 돌려 **Day 4 정산 미노출(기록 없음) → Day 5 정산 1회 노출(`tag day5`, 발급 전면 ID) → 저장값 `days=[5]·count=1` → Day 6~10 정산 중 Day 10 은 300초 쿨다운으로 미노출**. 단위 검증도 299초 차단 / 301초 허용, 같은 일차 중복 차단, 리워드 직후 차단 / 5분 경과 허용, 하루 3회 상한까지 포함(전체 **74/74**).
+
+### (2) 리워드 광고가 안 뜨던 원인 — 카페 게임에만 있던 영구 차단
+
+브리지 4종(`cafe-owner` · `human-or-ai` · `pro-reporter` · `hazmat-expert`)의 SDK 초기화(`createSDK → initializeAsync → startGameAsync`), `showRewardedAsync({placementId, requestId})` 호출 형식, `status === 'rewarded'` 판정, 에러 처리(성공 시 즉시 지급·SSV 폴링 없음)를 줄 단위로 대조 — **호출 규격은 사실상 동일**(차이는 안전영역 CSS 변수와 주석뿐).
+
+차이는 게임 쪽 게이트에 있었다.
+
+| 게임 | 보상 버튼 누를 때의 차단 조건 |
+| --- | --- |
+| 인간인가 AI인가 · 위험매 전문가 키우기 | `if (!onestoreHasPlacements()) return { ok: false, reason: 'no-placement' }` |
+| **카페 사장 키우기(변경 전)** | `if (adsLimited || !onestoreHasPlacements()) return false;` |
+
+- `adsLimited` 는 `init()` 시점에 `one-bridge.js`(ES 모듈)가 아직 실리지 않았으면 `markLimited()` 로 **한 번 켜지면 풀리지 않는다**. 12-17 10:0x 빌드 전에는 대기 로직조차 없어 로드 직후 거의 항상 켜졌고, 그 뒤로는 SDK 에 요청을 보내지도 않고 즉시 false → "광고를 끝까지 봐야…" 토스트. **사용자가 본 증상과 일치한다.**
+- 10:0x 빌드는 5초 대기를 넣었지만 (a) 5초 안에 모듈이 안 실리면 여전히 영구 차단 (b) 로드 직후(자리를 비운 사이 팝업 등) 누르면 지면 ID 가 없어 즉시 false, (c) `showRewardedAsync` 는 `initializeAsync` 가 끝나기 전이면 앱이 거절할 수 있다.
+- SDK v1.2.0 소스 대조(`https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js`): `showRewardedAsync` 는 **`requestId` 필수**, 반환 상태는 `rewarded`/`dismissed`/`failed`(+`reason`), `isSupported('rewarded')` 는 앱이 내려준 `supportedActions` 의 `ads.showRewarded` 지원 여부, 표시 타임아웃 600초.
+
+**수정 내용**
+- 일회성 `adsLimited` 영구 차단 제거(다른 3종과 동일하게 '지면 없음'만 차단).
+- 누를 때 브리지·지면 ID 를 최대 4초, SDK 초기화를 최대 3초 기다렸다 요청(+180초 응답 타임아웃).
+- 실패 사유 구분: `dismissed`(중도이탈) / `no_fill`(재고 없음) / `unsupported`(앱 버전 미지원) / `no_placement` / `no_bridge` / `sdk_error` / `timeout` / `already_showing` → **사유별 토스트 문구**(괄호에 코드 표기) + `console.warn` + `window.__lastAdResult` + GA4 `ad_reward_failed`.
+- `one-bridge.js` 에 진단용 `initState()`(`idle`/`ready`/`unsupported`/`failed`)·`isReady()`·`getDiag()`(플랫폼·리워드 지원 여부) 추가.
+
+**남은 원인 후보(폰에서 확정 필요)**: ① 신규 지면(09:53 발급)의 광고 재고 전파 지연 → `(no_fill)` ② 사용자 원스토어 앱 버전이 H5 광고 액션 미지원 → `(unsupported)` ③ 원스토어 앱 WebView 캐시가 10:0x 이전 HTML 을 물고 있었음 → 이번엔 사유가 아니라 "바로 실패"로 보임(캐시 만료 10분). 콜백·API Key 미입력은 **원인이 아니다** — 기존 3종이 그 상태로 노출·수익($0.37)을 낸 기록이 있다(1-0-3 아래 항목).
+
+### (3) 검증·배포
+
+- `python3 onestore/build.py` → `onestore/index.html` **982,916B**(전 976,641B). 실행 URL·상품 정보 그대로라 **원스토어 재검증 요청 없음**.
+- `python3 onestore/check_build.py` → **로컬 74/74**(`http://127.0.0.1:8777/onestore/`) · **라이브 74/74**(`https://mkkplus1-star.github.io/cafe-owner-game/onestore/`, Pages 재배포 후 982,916B 확인).
+- 라이브 실패 ↗0: 콘솔 에러 0 · 페이지 예외 0 · 외부 광고 호스트 요청 0 · 가로 넘침 0.
+- 증빙: `evidence/check-build.json`(라이브 74항목·전면 5일·300초 결과 포함) · `evidence/12-onestore-day5-interstitial-390x844.png`(Day 5 정산 뒤 전면 호출) · `09·10·11-onestore-*.png` 갱신.
+- **다른 3종에는 같은 사유 구분 문구가 아직 없다** — 필요하면 같은 패턴을 각 게임 `build.py` 에 적용하는 별도 작업으로 진행.
 
 ## 1-1. 최신본 재배포 (2026-12-16 14:2x, 인건비 개편본)
 

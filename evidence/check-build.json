@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:8778/onestore/",
+  "url": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/",
   "live": {
     "buildFlag": true,
     "bridge": true,
@@ -57,7 +57,7 @@
       {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797478819702-6v1qtp71"
+        "requestId": "cafe-1797478925877-9my8grai"
       }
     ],
     "events": [
@@ -93,7 +93,7 @@
     "capped": false,
     "totalCalls": 3,
     "stored": {
-      "last": 1797478520750,
+      "last": 1797478626920,
       "date": "2026-12-17",
       "count": 3,
       "days": [
@@ -109,7 +109,7 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478827275-20canx20"
+          "requestId": "cafe-1797478933354-ylmg4vg4"
         }
       ],
       "toast": "오프라인 수익 240,000원을 받았어요.",
@@ -120,12 +120,12 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478827275-20canx20"
+          "requestId": "cafe-1797478933354-ylmg4vg4"
         },
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478828426-v29z7pce"
+          "requestId": "cafe-1797478934470-il5ognge"
         }
       ],
       "toast": "30분간 러시 부스트가 적용됩니다.",
@@ -137,7 +137,7 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478830208-u2rbp00q"
+          "requestId": "cafe-1797478936252-59azmdo3"
         }
       ],
       "toast": "새 면접 후보가 도착했어요.",
@@ -162,12 +162,12 @@
         }
       ],
       "day": 6,
-      "int": "{\"last\":1797478833247,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
+      "int": "{\"last\":1797478939295,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
     },
     "day10": {
       "calls": [],
       "day": 11,
-      "int": "{\"last\":1797478833247,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
+      "int": "{\"last\":1797478939295,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
     }
   },
   "results": [
@@ -339,7 +339,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797478819702-6v1qtp71"
+        "requestId": "cafe-1797478925877-9my8grai"
       }
     },
     {
@@ -457,7 +457,7 @@
       "name": "[발급] 저장값 = days·count·last 기록",
       "ok": true,
       "detail": {
-        "last": 1797478520750,
+        "last": 1797478626920,
         "date": "2026-12-17",
         "count": 3,
         "days": [
@@ -519,7 +519,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797478827275-20canx20"
+        "requestId": "cafe-1797478933354-ylmg4vg4"
       }
     },
     {
@@ -542,7 +542,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797478828426-v29z7pce"
+        "requestId": "cafe-1797478934470-il5ognge"
       }
     },
     {
@@ -565,7 +565,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797478830208-u2rbp00q"
+        "requestId": "cafe-1797478936252-59azmdo3"
       }
     },
     {
@@ -623,7 +623,7 @@
       "name": "[정산] Day 5 노출 기록(days=[5]·count=1)",
       "ok": true,
       "detail": {
-        "last": 1797478833247,
+        "last": 1797478939295,
         "date": "2026-12-17",
         "count": 1,
         "days": [
