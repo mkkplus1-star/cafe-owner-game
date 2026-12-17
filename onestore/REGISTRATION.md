@@ -1,6 +1,6 @@
 # 《카페 사장 키우기》 원스토어(ONE store) Web 상품 등록·출시 — 진행 현황
 
-최종 갱신 2026-12-16 오후 (KST) · 담당: 핸드오프 `🇰🇷-카페-사장-키우기-원스토어-등록-출시` (등록 → 연령등급 → 광고 지면 신청 → 검증 → 판매중) → `☕-카페-사장-키우기-최신본-재배포-검증` (인건비 개편본 재배포·세이브 호환 검증)
+최종 갱신 2026-12-17 오전 (KST) · 담당: 핸드오프 `🇰🇷-카페-사장-키우기-원스토어-등록-출시` (등록 → 연령등급 → 광고 지면 신청 → 검증 → 판매중) → `☕-카페-사장-키우기-최신본-재배포-검증` (인건비 개편본 재배포·세이브 호환 검증) → `🇰🇷-카페사장-원스토어-광고지면-ID-반영` (지면 ID 반영·재빌드·라이브 검증)
 
 ## 1. 결과 요약
 
@@ -16,7 +16,7 @@
 | 연령등급 | **인증 완료** — IARC Global Rating ID `ddaa9009-258e-8999-83e0-3fdb36fe9227` (2026-12-16 발급, MS 스토어 연동본) → **GRAC 15세이용가(약물)** · ESRB E · IARC 3+ · ClassInd 전체이용가 · DJSC 15세 미만 보호자 지도 |
 | 검증 | **승인 (2026-12-16 13:42:14)** — 요청 13:42:09, 배포옵션 **`직접 적용`**. 공식 메일 `[ONEconsole] 앱 검증결과 안내` |
 | 판매 상태 | **판매중 (2026-12-16 13:42:30)** — 배포관리 헤더 상태 버튼 `판매대기 → 판매중`. 국가/지역 대한민국. 상품현황 목록 `검증완료 · 판매중 · 2026.12.16` |
-| 인앱 광고 지면 | **신청 완료 — 둘 다 `발급 처리중`** (전면광고 · 리워드 비디오 광고, 13:41 요청). 콘솔: 타입별 1개 발급 가능, 영업일 기준 평균 1일 소요 → **ID 발급 후 게임 반영 필요** |
+| 인앱 광고 지면 | **발급·반영 완료 (2026-12-17 10:0x)** — 전면광고 `xCYS2-XUY6-HXCF-JUYE` · 리워드 비디오 광고 `xAAAu-D7HW-XQDH-YPTB`(13:41 신청 → 09:53 발급 확인). `one-bridge.js` PLACEMENTS 반영 → 재빌드 → 라이브 `check_build.py` **51/51** → 커밋 `48a25c7` 푸시(이 문서 갱신은 그 다음 커밋). 재검증 요청 없음(실행 URL·상품 정보 그대로) |
 
 상태 흐름: `등록중` → (검증요청) `검증중` → `판매대기` → (상태 버튼) `판매중`.
 
@@ -51,7 +51,34 @@
 | 리워드 비디오 광고 | `xAAAu-D7HW-XQDH-YPTB` |
 
 - 리워드 비디오 광고는 **콜백 서버 URL**과 **API Key** 입력란이 비어 있고(둘 다 필수 표시), 페이지 상단에 '인앱 광고를 적용하려면 Web SDK 연동이 필요합니다' 안내가 있다.
-- 게임 쪽 `onestore/one-bridge.js` 의 `PLACEMENTS`(offline_double·hire_refresh·rush_boost·interstitial)는 아직 빈 값이라 실제 광고는 노출되지 않는다 → 지면 ID 반영·재빌드·푸시는 별도 작업.
+- 게임 쪽 `onestore/one-bridge.js` 의 `PLACEMENTS`(offline_double·hire_refresh·rush_boost·interstitial)는 이 시점에 빈 값이라 실제 광고는 노출되지 않았다 → **같은 날 10:0x 반영·재빌드·푸시 완료(1-0-3)**.
+
+## 1-0-3. 인앱 광고 지면 ID 게임 반영 완료 (2026-12-17 10:0x KST, 커밋 `48a25c7`)
+
+01-0-2에서 확인한 두 지면 ID를 `onestore/one-bridge.js` 의 `PLACEMENTS` 에 넣고 재빌드·푸시까지 마쳤다.
+
+| 지면 | 상품 ID | 게임 쪽 키 |
+| --- | --- | --- |
+| 리워드 비디오 광고 | `xAAAu-D7HW-XQDH-YPTB` | `offline_double` · `hire_refresh` · `rush_boost` (3버튼 공용) |
+| 전면광고 | `xCYS2-XUY6-HXCF-JUYE` | `interstitial` (후반부 등급 3·4 승급일 1회씩) |
+
+- 빌드 산출물 `AD_CONFIG.onestore.placements` 는 빈 값 유지 — 게임은 브리지 값 우선(`onestorePlacement`). 웹판 `index.html` 은 같은 주석 문구만 맞췄고 동작·밸런스 무변경(외부 광고 경로 그대로).
+- `python3 onestore/build.py` → `onestore/index.html` 976,641B (실행 URL 그대로라 **원스토어 재검증 요청 안 함** — 판매 상태·상품 정보·가격 무변경).
+- `python3 onestore/check_build.py` → **51/51 통과**(로컬·라이브 모두). 추가한 구간: 실플레이 세이브(`legacy-save-v1-sample.json`)를 심고
+  ① 자리를 비운 사이 팝업의 `광고 보고 2배로 받기 (240,000원)` 버튼 → 발급 리워드 ID 로 요청 → `오프라인 수익 240,000원` 지급
+  ② 운영 탭 `러시 부스트 · 오늘 3회 남음` 버튼 → 발급 리워드 ID → 30분 부스트 적용
+  ③ 면접 탭 `새 후보 보기` 쿨다운 → 발급 리워드 ID → 새 후보 도착
+  ④ 전면광고 등급 3 → 발급 전면 ID(`tag grade3`). `adsLimited` 해제, 배너 자리 숨김은 유지(원스토어 Web 에는 배너 지면이 없음).
+- 라이브 확인: `https://mkkplus1-star.github.io/cafe-owner-game/onestore/one-bridge.js` 가 새 ID 4칸 서빙, `/onestore/` 976,641B(로컬 산출물과 일치), HTTP 200.
+- 증빙: `evidence/11-onestore-reward-buttons-390x844.png`(보상 버튼·2배 지급 토스트), `evidence/09-onestore-default-390x844.png`(첫 방문), `evidence/10-onestore-with-placements-390x844.png`, `evidence/check-build.json`(라이브 URL·51항목).
+
+### 콜백 서버 URL·API Key — 기존 4종과 동일한 빈 상태
+
+원스토어 콘솔의 리워드 지면에 **콜백 서버 URL·API Key 입력란**이 비어 있고 필수 표시가 붙어 있지만, **다른 게임 4종(《화학 전공 인생 시뮬레이션》·《위험물 전문가 키우기》·《인간인가 AI인가》·《프로신고러 키우기》)도 모두 같은 빈 상태**이고 그 4종은 이미 지면 ID 반영·판매중이다. 이 두 칸은 **SSV(서버 간 보상 검증)용**이며, 이 게임을 포함한 5종 전부 **클라이언트 지급** 방식이다.
+
+- 코드 대조: 5종 모두 `sdk.ads.showRewardedAsync(...)` 결과가 `status === 'rewarded'` 면 즉시 보상을 지급하고, `getRewardStatusAsync` 폴링(SSV 확인)은 2026-12-14 에 제거했다. 이유는 콜백 서버가 없는 정적 HTML 이라 SSV `received` 가 오지 않아, 끝까지 시청한 사용자에게 "보상 확인 지연" 실패가 났기 때문(《위험물》·《인간인가 AI인가》·《프로신고러》 REGISTRATION 에 기록). 카페 사장도 같은 구조이고 `build.py` 검증 항목에 `getRewardStatus(requestId)` 미사용을 걸어 두었다.
+- 콘솔 안내도 "인앱 광고를 적용하려면 Web SDK 연동이 필요합니다"이며, 그 연동(H5 SDK v1.2.0)은 되어 있다.
+- **확인 한계**: 5종 어느 것도 폰(원스토어 앱)에서 실제 광고 노출·보상 수신을 아직 확인하지 못했고 광고통계도 지면 반영 전 기간은 0이다. 따라서 "콜백·API Key 가 비어 있어도 광고가 실제로 나간다"는 것은 코드·기존 게임 상태 대조로는 **정합**이지만, 실기기로는 아직 증명되지 않았다. 콘솔은 이번 작업에서 건드리지 않았다(입력·저장 안 함).
 
 ## 1-1. 최신본 재배포 (2026-12-16 14:2x, 인건비 개편본)
 
@@ -149,20 +176,16 @@
 
 ## 4. 남은 일
 
-1. **인앱 광고 지면 ID 발급 대기** → 발급되면 `onestore/one-bridge.js` 의 `PLACEMENTS` 채우기
-   - `offline_double` · `hire_refresh` · `rush_boost` = **리워드 비디오 광고** 지면 ID
-   - `interstitial` = **전면광고** 지면 ID
-   - 그다음 `python3 onestore/build.py` → `python3 onestore/check_build.py` → `git push` (실행 URL·상품 정보는 그대로라 재검증 요청은 불필요 — 2026-12-16 최신본 재배포도 같은 이유로 재검증 없이 푸시만 했다)
-   - 지면 ID가 빈 값인 지금은 `markLimited()` 로 보상 버튼 3종이 숨고 전면광고를 호출하지 않는다(광고 없는 보상 지급 방지).
-2. **폰에서 1회 확인(사용자)** — 실제 광고 노출·보상 수신은 원스토어 앱 웹뷰 안에서만 일어난다(Web 상품은 웹 스토어에 상세페이지가 생기지 않음 — 기존 4종과 동일). 지면 ID 반영 후 보상 버튼 3종(오프라인 2배·면접 후보 새로고침·러시 부스트) 노출을 함께 확인.
+1. ~~**인앱 광고 지면 ID 발급 대기 → 반영**~~ — **2026-12-17 완료**: `one-bridge.js` `PLACEMENTS` 채움(리워드 `xAAAu-D7HW-XQDH-YPTB` 3버튼 · 전면 `xCYS2-XUY6-HXCF-JUYE`) → `build.py` → 로컬·라이브 `check_build.py` **51/51** → 커밋·푸시(실행 URL·상품 정보 그대로라 재검증 불필요). 상세는 1-0-3.
+2. **폰에서 1회 확인(사용자)** — 실제 광고 노출·보상 수신은 원스토어 앱 웹뷰 안에서만 일어난다(Web 상품은 웹 스토어에 상세페이지가 생기지 않음 — 기존 4종과 동일). 보상 버튼 3종(오프라인 2배·면접 후보 새로고침·러시 부스트)을 한 번씩 눌러 보고, 광고통계(D-1)에서 노출이 0에서 벗어나는지로도 확인 가능. 전면광고는 **등급 3(브랜드 카페)·4(프랜차이즈 본점) 승급일**에만 떠서 짧은 세션에서는 안 뜨는 게 정상.
 3. **연령등급 주의** — IARC 인증서는 MS 스토어 설문에서 나온 등급(GRAC 15세이용가·약물, 게임 내 흡연자 갈등·술주정꾼 소란 이벤트)이다. 게임 내용이 등급에 영향을 줄 만큼 바뀌면 `연령등급`에서 IARC 설문을 다시 진행한 뒤 검증을 요청해야 한다(콘솔 안내 문구).
 
 ## 5. 배포 페이지 (`onestore/`)
 
 - `index.html` — 웹판(`../index.html`)에서 `build.py`가 생성(커밋 산출물). 게임 로직·문항·밸런스 동일.
 - `build.py` 변환: ① `window.__ONESTORE_BUILD__ = true` ② `AD_CONFIG.mode='onestore'` ③ 외부 광고(애드센스) 로더·배너 제거 ④ 지면 ID 모듈 브리지 로드 대기(`waitForPlacements(20)` = 5초) ⑤ 후반부 등급(브랜드 카페 3·프랜차이즈 본점 4) 승급일 전면광고 래퍼 ⑥ `one-bridge.js` 태그 삽입·PWA 배선 제거.
-- `one-bridge.js` — 원스토어 H5 SDK v1.2.0 로드·초기화(`createSDK → initializeAsync → setLoadingProgress(100) → startGameAsync`), pause/resume/exit 저장 훅, `onBackPressed`, `window.__ONESTORE_ADS__` 노출. **`PLACEMENTS`(offline_double/hire_refresh/rush_boost/interstitial)가 지면 ID 자리 — 발급 후 채우고 재빌드·푸시.**
-- `check_build.py` — 로컬/라이브 검증(지면 ID 없음·지면 주입 두 경우). `python3 onestore/check_build.py <URL> <출력접두>`.
+- `one-bridge.js` — 원스토어 H5 SDK v1.2.0 로드·초기화(`createSDK → initializeAsync → setLoadingProgress(100) → startGameAsync`), pause/resume/exit 저장 훅, `onBackPressed`, `window.__ONESTORE_ADS__` 노출. **`PLACEMENTS` 에 2026-12-17 발급 ID 반영 완료**(리워드 3버튼·전면 1).
+- `check_build.py` — 로컬/라이브 검증(실배포: 발급 ID 반영·`adsLimited` 해제 / 가짜 브리지: 보상·전면 로직 / 실세이브: 보상 버튼 3종 클릭·2배 지급). `python3 onestore/check_build.py [URL]`.
 
 ## 6. 재현용 계정·콘솔 메모
 
