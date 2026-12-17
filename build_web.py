@@ -26,16 +26,26 @@ OUT = HERE / "index.html"
 
 HEAD_OLD = '<link rel="icon" href="data:,">\n<title>카페 사장 키우기</title>\n'
 
-HEAD_EXTRA = """<title>카페 사장 키우기</title>
+HEAD_EXTRA = """<title>카페 사장 키우기 — 카페 창업 운영 시뮬레이션 | 무료 웹게임</title>
     <meta name="description" content="실제 카페 운영에서 겪는 무단결근·피크 공석·인건비를 그대로 담은 방치형 카페 경영 시뮬레이션. 요일별 알바·사장 시간표, 평일/주말 영업시간, 시간대별 매출, 2배속으로 창업 전에 미리 운영해 보세요. 무료 웹게임.">
     <meta property="og:title" content="카페 사장 키우기">
     <meta property="og:description" content="실제 카페 운영에서 겪는 무단결근·피크 공석·인건비를 그대로 담아 만든 카페 경영 시뮬레이션 — 요일별 시간표·평일/주말 영업시간·시간대별 매출·2배속으로 창업 준비까지.">
     <meta property="og:type" content="website">
+<meta property="og:site_name" content="케미테크 웹툴">
+<meta property="og:image" content="https://mkkplus1-star.github.io/cafe-owner-game/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="카페 사장 키우기 — 무료 웹게임">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "카페 사장 키우기", "url": "https://mkkplus1-star.github.io/cafe-owner-game/", "description": "실제 카페 운영에서 겪는 무단결근·피크 공석·인건비를 그대로 담은 방치형 카페 경영 시뮬레이션. 요일별 알바·사장 시간표, 평일/주말 영업시간, 시간대별 매출, 2배속 운영.", "image": "https://mkkplus1-star.github.io/cafe-owner-game/og-image.png", "inLanguage": "ko-KR", "genre": ["경영 시뮬레이션", "방치형"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "케미테크 웹툴", "url": "https://mkkplus1-star.github.io/"}}</script>
     <meta property="og:url" content="https://mkkplus1-star.github.io/cafe-owner-game/">
     <meta property="og:locale" content="ko_KR">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#17120f">
     <link rel="canonical" href="https://mkkplus1-star.github.io/cafe-owner-game/">
+<link rel="alternate" hreflang="ko" href="https://mkkplus1-star.github.io/cafe-owner-game/">
+<link rel="alternate" hreflang="en" href="https://mkkplus1-star.github.io/cafe-owner-game/en/">
+<link rel="alternate" hreflang="x-default" href="https://mkkplus1-star.github.io/cafe-owner-game/">
 
     <!-- GA4: 방문·조회수 추적 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTSP6HP2P4"></script>
@@ -112,7 +122,7 @@ BODY_TOP_AD = """<div id="app">
 BODY_BOTTOM_AD = """    <section class="tabpage" id="tab-review"></section>
     <!-- 하단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
     <div class="ad-slot" id="ad-bottom" role="complementary" aria-label="광고"></div>
-    <p class="site-foot">다른 게임 · <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a><br><a href="./privacy.html">개인정보처리방침</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener">웹게임 모음</a></p>
+    <p class="site-foot">다른 게임 · <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a><br><a href="./privacy.html">개인정보처리방침</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener">웹게임 모음</a> · <a href="./en/" hreflang="en">English</a></p>
   </main>"""
 
 # 게임 init() 끝에 GA4 game_start 를 넣는다(게임 로직 무관, 한 줄).

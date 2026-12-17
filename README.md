@@ -21,6 +21,10 @@
 | `evidence/` | 라이브 검증 스크린샷 · 결과 JSON |
 | `onestore/` | 원스토어 Web 상품 실행 페이지 빌드 (`build.py` 산출물 · `one-bridge.js` · `check_build.py`) |
 | `onestore-assets/` | 원스토어 판매 자산(아이콘·그래픽·스크린샷 5장·판매 문구) |
+| `src/game-raw-en.html` | 영문판 원본(사용자가 제미나이로 만든 `Coffee Shop Tycoon: US Edition` HTML 그대로) |
+| `en/build_en.py` | 영문판 원본 → `en/index.html` 생성(영문 메타·`/en/` canonical·hreflang·Playgama 무동작 훅) |
+| `en/index.html` | 영문판 배포본 → https://mkkplus1-star.github.io/cafe-owner-game/en/ |
+| `en/verify_en.py` | 영문판 라이브 검증(데스크톱 1440×900 · 모바일 390×844) |
 
 ## 광고 자리 (애드센스 배너 + 보상형)
 
@@ -44,6 +48,8 @@
 
 ```bash
 python3 build_web.py           # src/game-raw.html → index.html
+python3 en/build_en.py         # src/game-raw-en.html → en/index.html (영문판)
+python3 en/verify_en.py        # 영문판 라이브 검증 + en/evidence/ 스크린샷
 python3 make_icons.py          # icons/ · onestore-assets/ 아이콘
 python3 check_live.py          # 라이브 URL 검증 + evidence/ 스크린샷
 python3 check_links.py         # 허브·웹도구 7곳 연계 링크 라이브 검증
@@ -54,5 +60,6 @@ python3 onestore/check_build.py   # 원스토어 빌드 라이브 검증
 ## 배포
 
 - GitHub Pages: `main` 브랜치 루트(`/`) 배포. `/onestore/` 는 같은 저장소 하위 경로.
+- 영문판 `/en/` 은 같은 저장소 하위 폴더. 한국판 하단에 `English` 링크, 양쪽 head 에 `hreflang`(ko·en·x-default)이 걸려 있다. 서비스 워커는 화면을 주소별로 캐시하므로 영문판 방문이 한국판 오프라인 화면을 덮어쓰지 않는다.
 - GA4 `G-NTSP6HP2P4` 로 방문·이벤트 집계.
 - 원스토어 Web 상품 등록 완료 — PID `0001015153` · Web AID `OH01015153` · **판매중**(2026-12-16). 인앱 광고 지면(전면·리워드)은 발급 처리중이며, 발급 전에는 광고 없이 플레이한다. 자세한 기록은 `onestore/REGISTRATION.md`.

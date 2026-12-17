@@ -36,16 +36,20 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // 화면 요청: 네트워크 우선, 실패하면 캐시된 index.html
+  // 화면 요청: 네트워크 우선, 실패하면 그 주소에서 마지막으로 본 화면으로 대체
+  // (2026-12-17: /en/ 영문판이 같은 서비스 워커 범위 안에 들어와, 예전처럼 모든 화면을
+  //  './index.html' 한 칸에 덮어쓰면 영문판 방문이 한국판 오프라인 화면을 덮어쓴다 → 주소별로 저장)
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
           return response;
         })
-        .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+        .catch(() =>
+          caches.match(request).then((hit) => hit || caches.match('./index.html').then((k) => k || caches.match('./')))
+        )
     );
     return;
   }
