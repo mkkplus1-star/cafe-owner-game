@@ -6,8 +6,9 @@
 - 하는 일
   1. window.__ONESTORE_BUILD__ = true 를 head 초입에 넣어 광고 어댑터가 원스토어 분기를 타게 한다.
   2. AD_CONFIG.mode = 'onestore' 로 고정한다(웹 외부 광고 분기 차단).
-     지면 ID 자리는 AD_CONFIG.onestore.placements 와 one-bridge.js PLACEMENTS 에 있으며
-     아직 미발급(빈 값)이라, 게임이 배너 자리를 숨기고 보상형 광고를 요청하지 않는다(AdBridge.markLimited).
+     지면 ID 자리는 one-bridge.js PLACEMENTS 가 갖는다(2026-12-17 발급분 반영). AD_CONFIG.onestore.placements
+     는 빈 값으로 남긴다 — 게임은 브리지 값 우선(onestorePlacement). 값이 전혀 없을 때만 배너 자리를 숨기고
+     보상형 광고를 요청하지 않는다(AdBridge.markLimited).
   3. 외부 광고(구글 애드센스) 로더·배너 렌더를 제거한다(원스토어는 인앱 광고만 허용).
   4. 지면 ID 모듈 브리지 로드 대기(보상형 대기 패치) — one-bridge.js(type=module)가 늦게 실행돼도
      init 시점에 섣불리 markLimited 로 굳지 않도록 0.25초×20(5초) 동안 지면 ID 를 기다린다.
@@ -29,7 +30,7 @@ BRIDGE = ('    <!-- 원스토어 Web 상품 전용 브리지 (원스토어 빌�
 
 # 지면 ID 로드 대기 패치 (빌드 전용, 게임 본문 무수정)
 WAIT_ANCHOR = "if (!onestoreHasPlacements()) markLimited(); // 지면 발급 전: 광고 없는 보상 지급 금지"
-WAIT_REPLACE = "if (!onestoreHasPlacements()) waitForPlacements(20); // 원스토어 빌드: 모듈 브리지 로드 대기(지면 미발급)"
+WAIT_REPLACE = "if (!onestoreHasPlacements()) waitForPlacements(20); // 원스토어 빌드: 모듈 브리지 로드 대기(지면 ID 주입 지연)"
 INIT_ANCHOR = "  function init() {"
 WAIT_HELPER = (
     "  // 원스토어 빌드 전용: one-bridge.js(모듈)가 늦게 로드되는 경우를 대비해 지면 ID 를 잠깐 기다린다.\n"
@@ -170,7 +171,7 @@ if "카페 사장 키우기" not in html:
 # 1) 환경 플래그 — 게임 코드보다 먼저
 html = must_replace(html, '<meta charset="utf-8">\n', FLAG, "charset")
 
-# 2) 광고 모드 고정 — 웹 외부 광고 분기로 새지 않게 (지면 ID 자리는 빈 값)
+# 2) 광고 모드 고정 — 웹 외부 광고 분기로 새지 않게 (지면 ID 자리는 one-bridge.js 가 갖는다)
 html = must_replace(
     html,
     '  mode: "auto",',

@@ -5478,7 +5478,7 @@ if(typeof module!=="undefined"&&module.exports){
    ================================================================ */
 const AD_CONFIG = {
   mode: "auto",                             // "auto"(웹) | "onestore"(원스토어 빌드에서 고정)
-  onestore: { placements: { offline_double: "", hire_refresh: "", rush_boost: "", interstitial: "" } }, // 원스토어 지면 ID — 아직 미발급(빈 값). one-bridge.js 주입값 우선
+  onestore: { placements: { offline_double: "", hire_refresh: "", rush_boost: "", interstitial: "" } }, // 원스토어 지면 ID — 원스토어 빌드는 one-bridge.js PLACEMENTS(2026-12-17 발급) 우선. 웹 빌드는 빈 값
   adsenseClient: "",                        // 애드센스 승인 후 "ca-pub-1789929172356675" 입력
   adsenseSlots: { top: "", bottom: "" },    // 광고 단위(슬롯) ID — 비어 있으면 플레이스홀더 유지
   h5Rewarded: true,                         // AdSense H5 보상형(adBreak) 훅 사용

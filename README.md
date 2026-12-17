@@ -28,7 +28,7 @@
   - `adsenseClient: ''` → 애드센스 승인 후 `'ca-pub-1789929172356675'` 입력
   - `adsenseSlots: { top: '', bottom: '' }` → 광고 단위(슬롯) ID 입력
   - `h5Rewarded: true` → AdSense H5 보상형(`adBreak`) 훅 사용
-  - `onestore.placements` → 원스토어 지면 ID (아직 미발급 · `one-bridge.js` 의 `PLACEMENTS` 우선)
+  - `onestore.placements` → 원스토어 지면 ID 자리. 웹 빌드는 빈 값이고, 원스토어 빌드는 `one-bridge.js` 의 `PLACEMENTS`(2026-12-17 발급분)가 우선 채운다.
 - **배너**: `#ad-top`(HUD 위)·`#ad-bottom`(운영 탭 아래) 56px 자리. 값이 비어 있으면 `웹 · 광고 자리(승인 전)` 플레이스홀더, 채우면 `adsbygoogle.js` + `<ins class="adsbygoogle">` 동적 로드.
 - **보상형**: 게임 본문은 `window.AdBridge.showRewarded(placement)` 를 호출한다.
   - `offline_double`(자리를 비운 사이 2배 정산) · `hire_refresh`(면접 후보 새로고침) · `rush_boost`(러시 아워 부스트 30분)

@@ -3,18 +3,18 @@
 //   { err: "Platform Not Supported" } 를 돌려주고 아무 것도 하지 않는다).
 // - 게임 코드는 window.__ONESTORE_ADS__ 를 발견하면 원스토어 광고 경로로 분기한다(AD_CONFIG.mode = 'onestore').
 // - 광고 지면 ID(placementId)는 ONEconsole > 앱 수익화 > 인앱 광고 에서 게임별로 발급된 값.
-//   2026-12-16 현재 아직 미발급이므로 빈 값으로 둔다 — 값이 없으면 게임이 배너 자리를 숨기고
+//   2026-12-17 발급분을 아래 PLACEMENTS 에 넣었다 — 값이 없으면 게임이 배너 자리를 숨기고
 //   광고 보상 요청을 하지 않는다(광고 없는 보상 지급 방지).
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 
-// 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급 후 채운다. (미발급: 빈 값)
-// 보상형 3종(offline_double · hire_refresh · rush_boost)은 리워드 지면 1개를 공용으로 쓴다.
+// 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급된 상용 ID (2026-12-17 발급분).
+// 보상형 3종(offline_double · hire_refresh · rush_boost)은 리워드 지면 1개를 공용으로 쓴다(시청 1회 = 노출 1회).
 // 힌트: interstitial 은 후반부 등급(브랜드 카페·프랜차이즈 본점) 승급일 정산에만 최대 1회씩 노출.
 const PLACEMENTS = {
-  offline_double: "",
-  hire_refresh: "",
-  rush_boost: "",
-  interstitial: ""
+  offline_double: "xAAAu-D7HW-XQDH-YPTB",
+  hire_refresh: "xAAAu-D7HW-XQDH-YPTB",
+  rush_boost: "xAAAu-D7HW-XQDH-YPTB",
+  interstitial: "xCYS2-XUY6-HXCF-JUYE"
 };
 
 const sdk = createSDK();
