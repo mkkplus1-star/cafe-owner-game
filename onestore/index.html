@@ -1072,6 +1072,13 @@ function schedIntervalsForDay(S,st,day){
   var ivs=base.map(function(iv){
     return {start:Math.max(iv.start,o),end:Math.min(iv.end,c)};
   }).filter(function(iv){return iv.end>iv.start;});
+  if(st.dayOff&&st.dayOff.day===day){
+    if(st.dayOff.kind==="off")return [];
+    var dmin=st.dayOff.minutes||120;
+    if(st.dayOff.kind==="lateStart"&&ivs.length)ivs[0].start=Math.min(ivs[0].end-30,ivs[0].start+dmin);
+    if(st.dayOff.kind==="earlyEnd"&&ivs.length)ivs[ivs.length-1].end=Math.max(ivs[ivs.length-1].start+30,ivs[ivs.length-1].end-dmin);
+    ivs=ivs.filter(function(iv){return iv.end>iv.start;});
+  }
   if(S.examLeave&&S.examLeave.staffId===st.id&&day>=(S.examLeave.fromDay||0)&&day<=S.examLeave.untilDay){
     var cut=S.examLeave.cutMin||180, total=intervalsMinutes(ivs);
     cut=Math.min(cut,Math.max(0,total-60)); /* 최소 1시간은 남긴다 */
@@ -1102,7 +1109,7 @@ function staffEligibleAt(S,staff,min){
   if(staff.startDay&&staff.startDay>S.day)return false;
   var ivs=schedIntervalsForDay(S,staff,S.day);
   var att=attendanceOf(staff);
-  if(att&&att.status==="absent")return false;
+  if(att&&(att.status==="absent"||att.status==="excused"))return false;
   for(var i=0;i<ivs.length;i++){
     var from=ivs[i].start;
     if(i===0&&att&&att.status==="late")from+=att.lateMin;
@@ -1163,7 +1170,7 @@ function shiftCoverage(S){
     var staff=S.staff.filter(function(st){
       if(st.startDay&&st.startDay>S.day)return false;
       var att=attendanceOf(st);
-      if(att&&att.status==="absent")return false;
+      if(att&&(att.status==="absent"||att.status==="excused"))return false;
       return schedIntervalsForDay(S,st,S.day).some(function(iv){
         return iv.start<b&&iv.end>a;});
     });
@@ -1605,9 +1612,97 @@ function startDay(S,rng,first){
     st.quitMeter=0;st.workedToday=false;st.helpedToday=false;st.warned=0;st.forcedToday=false;
     st.attendance=null;
     var todayIvs=schedIntervalsForDay(S,st,S.day);
-    if(todayIvs.length)
+    if(st.dayOff&&st.dayOff.day===S.day&&st.dayOff.kind==="off"){
+      st.attendance={status:"excused",lateMin:0}; /* 승인 결근: 주휴 개근 요건 유지 */
+    }else if(st.forceAbsentDay===S.day){
+      st.forceAbsentDay=0;
+      st.attendance={status:"absent",lateMin:0}; /* 근무 변경 거절 뒤 무단결근 */
+    }else if(todayIvs.length)
       st.attendance=attendanceRoll(st.diligence,rng,
         {person:st,hours:intervalsMinutes(todayIvs)/60});
+    if(st.dayOff&&st.dayOff.day<S.day)st.dayOff=null;
+  }
+  processLeaveNotices(S,rng);
+  rollStaffLifeEvents(S,rng);
+}
+/* ---- 개인 사정 퇴사 예고 / 근무 변경 요청 (생활 이벤트) ---- */
+var LIFE_QUIT_REASONS=[
+ {id:"move",label:"이사",stayP:0.15,line:"사장님, 저 다음 달에 다른 동네로 이사 가게 됐어요. 출퇴근이 너무 멀어져서요."},
+ {id:"job",label:"다른 직장 취업",stayP:0.35,line:"사장님, 저 정규직으로 취업이 됐어요. 그동안 정말 감사했습니다."},
+ {id:"study",label:"학업·시험 준비",stayP:0.30,line:"사장님, 시험 준비에 집중하려고 해요. 근무랑 병행이 점점 어려워지네요."},
+ {id:"health",label:"건강 사정",stayP:0.20,line:"사장님, 몸이 예전 같지 않아서 한동안 쉬어야 할 것 같아요."},
+ {id:"family",label:"가족 사정",stayP:0.25,line:"사장님, 집안에 사정이 생겨서 당분간 제가 집을 봐야 해요."}];
+var SHIFT_REQ_REASONS=[
+ "집안 행사가 겹쳐서요","병원 예약이 잡혔어요","학교 일정이 갑자기 바뀌었어요",
+ "가족 모임이 있어요","개인 사정이 생겼어요","자격증 시험이 그날이에요"];
+function loyaltyFactor(st,hi,mid,lo){
+  return st.loyalty>=80?hi:(st.loyalty>=65?mid:(st.loyalty<45?lo:1));
+}
+function processLeaveNotices(S,rng){
+  S._staffEvents=S._staffEvents||[];
+  for(var i=S.staff.length-1;i>=0;i--){
+    var st=S.staff[i];
+    if(!st.leaveNotice)continue;
+    if(S.day>st.leaveNotice.lastDay){
+      settleWeeklyHolidayForStaff(S,st,null,"quit");
+      S._staffEvents.push({type:"lifeQuit",staff:JSON.parse(JSON.stringify(st)),
+        reason:st.leaveNotice.reason});
+      pushLog(S,null,st.name+" 님이 개인 사정으로 퇴사했습니다. ("+st.leaveNotice.label+")","imp");
+      if(S.orderDelegate===st.id){S.orderDelegate="owner";
+        pushLog(S,null,"발주 담당이 퇴사해 자동 발주 담당이 사장으로 돌아왔습니다.","bad");}
+      if(S.reviewDelegate===st.id)S.reviewDelegate="owner";
+      S.staff.splice(i,1);
+    }else if(S.day===st.leaveNotice.lastDay){
+      pushLog(S,null,"오늘은 "+st.name+" 님의 마지막 근무일입니다. ("+st.leaveNotice.label+")","imp");
+    }
+  }
+}
+function rollStaffLifeEvents(S,rng){
+  rng=rng||Math.random;
+  if(S.day<4||!S.staff.length)return;
+  if(S.day-(S.lastLifeEventDay||-99)<4)return; /* 생활 이벤트는 최소 4일 간격, 하루 1건 */
+  S._staffEvents=S._staffEvents||[];
+  var i,st,ch,p;
+  /* 1) 근무 변경/결근 요청 — 종종 발생. 성격(absentM)·충성도로 빈도 차이 */
+  for(i=0;i<S.staff.length;i++){
+    st=S.staff[i];
+    if(st.firstDayPending||st.leaveNotice)continue;
+    if(st.dayOff&&st.dayOff.day>=S.day)continue;
+    var hasToday=schedIntervalsForDay(S,st,S.day).length>0;
+    var hasTomorrow=schedIntervalsForDay(S,st,S.day+1).length>0;
+    if(!hasToday&&!hasTomorrow)continue;
+    var att=attendanceOf(st);
+    if(hasToday&&att&&(att.status==="absent"||att.status==="excused"))hasToday=false;
+    if(!hasToday&&!hasTomorrow)continue;
+    ch=charOf(st);
+    p=0.03*(ch?ch.absentM:1)*loyaltyFactor(st,0.6,0.85,1.4);
+    if(rng()<p){
+      var targetDay=(hasToday&&(!hasTomorrow||rng()<0.4))?S.day:S.day+1;
+      var kindR=rng();
+      var kind=kindR<0.55?"off":(kindR<0.78?"lateStart":"earlyEnd");
+      S.lastLifeEventDay=S.day;
+      S._staffEvents.push({type:"shiftRequest",staffId:st.id,targetDay:targetDay,
+        kind:kind,reason:pick(rng,SHIFT_REQ_REASONS)});
+      return;
+    }
+  }
+  /* 2) 개인 사정 퇴사 예고 — 드물게. 충성도 높으면 확률 감소 */
+  if(S.day<10)return;
+  for(i=0;i<S.staff.length;i++){
+    st=S.staff[i];
+    if(st.firstDayPending||st.leaveNotice||(st.tenureDays||0)<7)continue;
+    ch=charOf(st);
+    p=0.0022*(0.7+0.3*(ch?ch.absentM:1))*loyaltyFactor(st,0.35,0.6,1.6);
+    if(rng()<p){
+      var rs=pick(rng,LIFE_QUIT_REASONS);
+      st.leaveNotice={reason:rs.id,label:rs.label,line:rs.line,stayP:rs.stayP,
+        lastDay:S.day+rndi(rng,3,7),decided:false};
+      S.lastLifeEventDay=S.day;
+      S._staffEvents.push({type:"leaveNotice",staffId:st.id});
+      pushLog(S,null,st.name+" 님이 개인 사정으로 퇴사를 예고했습니다. ("+rs.label+
+        ", 마지막 근무 Day "+st.leaveNotice.lastDay+")","imp");
+      return;
+    }
   }
 }
 function pushLog(S,events,msg,cls){
@@ -1872,7 +1967,7 @@ function delegateAbsentToday(S,st){
   if(st.startDay&&st.startDay>S.day)return true;
   if(!schedIntervalsForDay(S,st,S.day).length)return true;
   var att=attendanceOf(st);
-  return !!(att&&att.status==="absent");
+  return !!(att&&(att.status==="absent"||att.status==="excused"));
 }
 /* 자동 발주 점검. 담당자 성격에 따라 누락/과다/할인 발생 */
 function checkAutoOrders(S,rng,events){
@@ -4005,6 +4100,10 @@ function tagHtml(p){
   return (p.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("");
 }
 function staffStatusTag(st){
+  if(st.leaveNotice)return '<span class="tag bad">퇴사 예정 D-'+Math.max(0,st.leaveNotice.lastDay-S.day)+'</span>';
+  if(st.dayOff&&st.dayOff.day===S.day)
+    return '<span class="tag amber">'+(st.dayOff.kind==="off"?"오늘 승인 휴무":
+      st.dayOff.kind==="lateStart"?"오늘 늦게 출근":"오늘 일찍 퇴근")+'</span>';
   if(st.startDay&&st.startDay>S.day)return '<span class="tag amber">내일 첫 출근</span>';
   if(st.weekendWork===false&&dateOfDay(S).isWeekend)return '<span class="tag">주말 휴무</span>';
   if(!schedIntervalsForDay(S,st,S.day).length)return '<span class="tag">휴무</span>';
@@ -4715,6 +4814,105 @@ function quitModal(st){
    '<p class="small sub">스트레스가 한계에 오래 머물면 알바는 결국 떠납니다. 피크 시간대 인원을 늘리거나, 사장이 직접 도와주면 막을 수 있어요. (평판 -2)</p></div>'+
    choiceBtns(["알겠어요, 고생했어요"]),[function(){}]);
 }
+function shiftRequestModal(ev){
+  var st=S.staff.filter(function(s){return s.id===ev.staffId;})[0];
+  if(!st)return;
+  var when=ev.targetDay===S.day?"오늘":"내일";
+  var ask=ev.kind==="off"?when+" 근무를 빼주실 수 있을까요?":
+    ev.kind==="lateStart"?when+" 두 시간만 늦게 출근해도 될까요?":
+    when+" 두 시간만 일찍 퇴근해도 될까요?";
+  queueModal((charImg(st)?'<img class="mimg" src="'+charImg(st)+'" alt="'+esc(st.name)+'">':"")+
+   '<h2>근무 변경 요청</h2><div class="msub">'+esc(st.name)+' · '+when+' 근무</div>'+
+   '<div class="mbody"><div class="dlg"><div class="who">'+esc(st.name)+'</div>사장님, '+ev.reason+'. '+ask+'</div>'+
+   '<p class="small sub">수락하면 '+(ev.kind==="off"?"그날 카운터가 빌 수 있어요. 승인 결근이라 주휴수당 개근 요건은 유지됩니다.":
+     "그 시간대 인원이 줄어듭니다.")+' 거절하면 충성도가 떨어지고, 무단결근으로 이어질 수도 있어요.</p></div>'+
+   choiceBtns(["수락한다","이번엔 어렵다고 한다"]),
+   [function(){
+      st.dayOff={day:ev.targetDay,kind:ev.kind,minutes:120};
+      if(ev.targetDay===S.day&&ev.kind==="off")st.attendance={status:"excused",lateMin:0};
+      st.loyalty=clamp(st.loyalty+4,0,100);
+      pushLog(S,null,st.name+" 님의 "+when+" 근무 변경 요청을 수락했습니다.","imp");
+      toast(st.name+" 님 요청을 수락했어요. 공석 시간대를 확인해 주세요.");
+      saveNow();renderAll();},
+    function(){
+      var ch=charOf(st), diligent=ch&&ch.absentM<=0.4;
+      st.loyalty=clamp(st.loyalty-(diligent?5:8),0,100);
+      st.stress=clamp(st.stress+6,0,100);
+      var absentP=diligent?0.15:0.35;
+      if(Math.random()<absentP){
+        if(ev.targetDay===S.day){
+          st.attendance={status:"absent",lateMin:0};st.weekAbsent=true;
+          pushLog(S,null,st.name+" 님이 결국 무단 결근했습니다.","bad");
+          toast(st.name+" 님이 무단 결근했어요.");
+        }else{
+          st.forceAbsentDay=ev.targetDay;
+          pushLog(S,null,st.name+" 님이 근무 변경 거절에 크게 실망한 눈치입니다.","bad");
+        }
+      }else{
+        pushLog(S,null,st.name+" 님이 아쉬워하며 근무를 이어가기로 했습니다.","imp");
+      }
+      saveNow();renderAll();}]);
+}
+function leaveNoticeModal(staffId){
+  var st=S.staff.filter(function(s){return s.id===staffId;})[0];
+  if(!st||!st.leaveNotice)return;
+  var ln=st.leaveNotice;
+  queueModal((charImg(st)?'<img class="mimg" src="'+charImg(st)+'" alt="'+esc(st.name)+'">':"")+
+   '<h2>'+esc(st.name)+' 님이 퇴사를 예고했어요</h2><div class="msub">'+ln.label+
+   ' · 마지막 근무 Day '+ln.lastDay+' (D-'+Math.max(0,ln.lastDay-S.day)+')</div>'+
+   '<div class="mbody"><div class="dlg"><div class="who">'+esc(st.name)+'</div>'+ln.line+
+   ' Day '+ln.lastDay+'까지는 근무할게요.</div>'+
+   '<p class="small sub">붙잡아 볼 수도 있지만, 개인 사정은 돈으로 해결되지 않을 때가 많아요. '+
+   '그동안 면접으로 후임을 구해 두는 것도 방법입니다.</p></div>'+
+   choiceBtns(["시급 500원 올려 붙잡아 본다","근무 시간을 줄여주겠다고 한다","알겠어요, 그동안 고생했어요"]),
+   [function(){
+      var p=ln.stayP+st.loyalty/200;
+      if(Math.random()<p){
+        st.wage+=500;st.desiredWage=Math.max(st.desiredWage||0,st.wage);
+        st.loyalty=clamp(st.loyalty+12,0,100);st.leaveNotice=null;
+        pushLog(S,null,st.name+" 님이 시급 인상을 받고 남기로 했습니다.","good");
+        toast(st.name+" 님이 남기로 했어요!");
+      }else{
+        st.loyalty=clamp(st.loyalty+3,0,100);ln.decided=true;
+        pushLog(S,null,st.name+" 님이 고맙지만 사정상 어렵다고 합니다.","imp");
+        toast("붙잡지 못했어요. 마지막 근무일까지 함께해요.");
+      }
+      saveNow();renderAll();},
+    function(){
+      var p=ln.stayP+0.15+st.loyalty/200;
+      if(Math.random()<p){
+        ensureSched(S,st);
+        st.schedD=st.schedD.map(function(ivs){
+          if(!ivs.length)return ivs;
+          var out=ivs.map(function(iv){return {start:iv.start,end:iv.end};});
+          var last=out[out.length-1];
+          last.end=Math.max(last.start+60,last.end-60);
+          return out.filter(function(iv){return iv.end>iv.start;});
+        });
+        st.loyalty=clamp(st.loyalty+8,0,100);st.leaveNotice=null;
+        pushLog(S,null,st.name+" 님이 근무 시간을 줄이는 조건으로 남기로 했습니다.","good");
+        toast(st.name+" 님이 남기로 했어요!");
+      }else{
+        st.loyalty=clamp(st.loyalty+3,0,100);ln.decided=true;
+        pushLog(S,null,st.name+" 님이 고맙지만 사정상 어렵다고 합니다.","imp");
+        toast("붙잡지 못했어요. 마지막 근무일까지 함께해요.");
+      }
+      saveNow();renderAll();},
+    function(){
+      st.loyalty=clamp(st.loyalty+5,0,100);ln.decided=true;
+      pushLog(S,null,st.name+" 님의 퇴사 예고를 받아들였습니다. 후임을 구해 주세요.","imp");
+      saveNow();renderAll();}]);
+}
+function lifeQuitModal(st,reasonId){
+  var rs=LIFE_QUIT_REASONS.filter(function(r){return r.id===reasonId;})[0];
+  queueModal((charImg(st)?'<img class="mimg" src="'+charImg(st)+'" alt="'+esc(st.name)+'">':"")+
+   '<h2>'+esc(st.name)+' 님이 떠났습니다</h2><div class="msub">근무 '+st.tenureDays+'일 · '+
+   (rs?rs.label:"개인 사정")+'</div>'+
+   '<div class="mbody"><div class="dlg"><div class="who">'+esc(st.name)+'</div>'+
+   '사장님, 그동안 정말 감사했습니다. 가게 번창하세요!</div>'+
+   '<p class="small sub">예고된 퇴사라 평판 영향은 없습니다. 빈 시간대는 면접으로 채워 주세요.</p></div>'+
+   choiceBtns(["잘 가요, 고생했어요"]),[function(){}]);
+}
 function raiseModal(staffId){
   var st=S.staff.filter(function(s){return s.id===staffId;})[0];
   if(!st)return;
@@ -5311,6 +5509,9 @@ function handleEvents(events){
     else if(ev.type==="holidayBonus")holidayBonusModal(ev);
     else if(ev.type==="utilityBill")utilityBillModal(ev.bill);
     else if(ev.type==="quit")quitModal(ev.staff);
+    else if(ev.type==="shiftRequest")shiftRequestModal(ev);
+    else if(ev.type==="leaveNotice")leaveNoticeModal(ev.staffId);
+    else if(ev.type==="lifeQuit")lifeQuitModal(ev.staff,ev.reason);
     else if(ev.type==="firstNoShow")firstNoShowModal(ev.staff,ev.refund);
     else if(ev.type==="vacancyWarn")vacancyWarnModal(ev);
     else if(ev.type==="incident")incidentModal(ev);
@@ -5323,7 +5524,7 @@ function handleEvents(events){
 /* 모달을 여는 이벤트인가 — 배속으로 여러 틱을 돌 때, 팝업이 뜨는 순간 이후의 시간은
    소비하지 않도록(팝업 뒤에서 손님이 빠져나가는 일 없이) 틱 루프를 끊는 데 쓴다. */
 var MODAL_EVENTS={dayEnd:1,guest:1,deliveryUnlock:1,maliciousReview:1,opsEvent:1,holidayBonus:1,
-  utilityBill:1,quit:1,firstNoShow:1,vacancyWarn:1,incident:1};
+  utilityBill:1,quit:1,firstNoShow:1,vacancyWarn:1,incident:1,shiftRequest:1,leaveNotice:1,lifeQuit:1};
 function hasModalEvent(events){
   for(var i=0;i<events.length;i++)if(MODAL_EVENTS[events[i].type])return true;
   return false;
@@ -5453,7 +5654,9 @@ if(typeof module!=="undefined"&&module.exports){
     scheduledDayHours:scheduledDayHours,expectedWeeklyHours:expectedWeeklyHours,
     expectedWeeklyPay:expectedWeeklyPay,settleWeeklyHolidayForStaff:settleWeeklyHolidayForStaff,
     applyHolidayBonus:applyHolidayBonus,eventDemandMult:eventDemandMult,MENUS:MENUS,ensureMenus:ensureMenus,menuOf:menuOf,menuPrice:menuPrice,menuCost:menuCost,menuWeight:menuWeight,avgMenuPrice:avgMenuPrice,avgMenuCost:avgMenuCost,avgMenuUse:avgMenuUse,canMakeMenu:canMakeMenu,pickOrderMenu:pickOrderMenu,consumeForMenu:consumeForMenu,consumeForCups:consumeForCups,anyMenuAvailable:anyMenuAvailable,coreStockOut:coreStockOut,drinkMenus:drinkMenus,menuUnlocked:menuUnlocked,
-    setDemandBoost:setDemandBoost,maybeOpsEvent:maybeOpsEvent,GUESTS:GUESTS};
+    setDemandBoost:setDemandBoost,maybeOpsEvent:maybeOpsEvent,GUESTS:GUESTS,
+    rollStaffLifeEvents:rollStaffLifeEvents,processLeaveNotices:processLeaveNotices,
+    LIFE_QUIT_REASONS:LIFE_QUIT_REASONS,SHIFT_REQ_REASONS:SHIFT_REQ_REASONS};
 }
 </script>
 <!-- 광고 자리(애드센스 배너 + 보상형·전면 광고 어댑터) — 게임 로직·밸런스와 분리 (build_web.py 자동 삽입) -->
