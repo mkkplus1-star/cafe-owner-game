@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game</title>
-    <meta name="description" content="An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Set staff and owner schedules by day, weekday/weekend hours, and track hourly sales at 2x speed — try running one before you open your own. Free web game.">
+    <meta name="description" content="An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Set staff and owner schedules by day, weekday/weekend hours, and track hourly sales at up to 4x speed — try running one before you open your own. Free web game.">
     <meta property="og:title" content="Coffee Shop Tycoon: US Edition">
-    <meta property="og:description" content="A cafe management sim built around the real headaches of running a coffee shop — no-shows, understaffed rushes, and payroll — with daily schedules, weekday/weekend hours, hourly sales, and 2x speed.">
+    <meta property="og:description" content="A cafe management sim built around the real headaches of running a coffee shop — no-shows, understaffed rushes, and payroll — with daily schedules, weekday/weekend hours, hourly sales, and up to 4x speed.">
     <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChemiTech Web Tools">
 <meta property="og:image" content="https://mkkplus1-star.github.io/cafe-owner-game/en/og-image.png">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Coffee Shop Tycoon: US Edition — Free Web Game">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Coffee Shop Tycoon: US Edition", "alternateName": "카페 사장 키우기", "url": "https://mkkplus1-star.github.io/cafe-owner-game/en/", "description": "An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Staff and owner schedules by day, weekday/weekend hours, hourly sales, and 2x speed.", "image": "https://mkkplus1-star.github.io/cafe-owner-game/en/og-image.png", "inLanguage": "en-US", "genre": ["Management Simulation", "Idle"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "ChemiTech Web Tools", "url": "https://mkkplus1-star.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Coffee Shop Tycoon: US Edition", "alternateName": "카페 사장 키우기", "url": "https://mkkplus1-star.github.io/cafe-owner-game/en/", "description": "An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Staff and owner schedules by day, weekday/weekend hours, hourly sales, and up to 4x speed.", "image": "https://mkkplus1-star.github.io/cafe-owner-game/en/og-image.png", "inLanguage": "en-US", "genre": ["Management Simulation", "Idle"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "ChemiTech Web Tools", "url": "https://mkkplus1-star.github.io/"}}</script>
     <meta property="og:url" content="https://mkkplus1-star.github.io/cafe-owner-game/en/">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
@@ -267,7 +267,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
 .chip.pausebtn svg{width:13px;height:13px}
 .chip.pausebtn:active{transform:translateY(1px)}
 .chip.pausebtn.on{background:linear-gradient(180deg,#d97706,#b45309);border-color:#92400e;color:#fff7e6}
-/* Speed (1x/2x) — a small 2-way toggle right beside pause. Kept as one block so the chip row doesn't break awkwardly at 390px. */
+/* Speed (1x/2x/4x) — a small 3-way toggle right beside pause. Kept as one block so the chip row doesn't break awkwardly at 390px. */
 .speedseg{display:inline-flex;align-items:center;gap:2px;flex:none;background:#1c1410;border:1px solid var(--line);
   border-radius:999px;padding:2px;min-height:28px;touch-action:manipulation}
 .speedseg button{border-radius:999px;padding:2px 9px;min-height:24px;font-size:12px;font-weight:900;color:var(--mut);
@@ -3683,7 +3683,7 @@ var sliderActive=false, lastServedSeen=0, saveTimer=0, renderTimer=0;
 var schedOpenIds={}, schedDaySel={}, hoursEditType="", revViewType="today", revPickHour=-1;
 /* pause (freeze time) — session-only state. Not saved, so a refresh always starts resumed. */
 var paused=false;
-/* speed (1x/2x) — session-only state. Kept separately from pause, so pausing and resuming preserves the chosen speed. */
+/* speed (1x/2x/4x) — session-only state. Kept separately from pause, so pausing and resuming preserves the chosen speed. */
 var speed=1;
 var formHoldUntil=0;
 function isFormInteracting(){
@@ -3876,7 +3876,7 @@ function syncPauseBanner(){
 }
 var PAUSE_BANNER_HTML="⏸ Paused — time is frozen. Take your time adjusting staff schedules, hours, orders, and equipment, then hit <b>▶ Resume</b> up top to pick up right where you left off.";
 function togglePause(){setPaused(!paused);}
-/* ---------- Speed (1×/2×) ---------- */
+/* ---------- Speed (1×/2×/4×) ---------- */
 function speedBtnHtml(){
   function btn(v,label,title){
     var on=speed===v;
@@ -3884,32 +3884,35 @@ function speedBtnHtml(){
       'onclick="setSpeed('+v+')" aria-pressed="'+(on?"true":"false")+'" '+
       'aria-label="'+label+'" title="'+title+'">'+v+'\u00d7</button>';
   }
-  return '<span class="speedseg'+(speed===2?" fast":"")+'" id="speedSeg" role="group" aria-label="Choose game speed">'+
+  return '<span class="speedseg'+(speed>1?" fast":"")+'" id="speedSeg" role="group" aria-label="Choose game speed">'+
     btn(1,"1× speed — normal pace","Run at normal speed")+
     btn(2,"2× speed — time flows twice as fast","Time, customers, staff fatigue, and the daily closing all run twice as fast")+
+    btn(4,"4× speed — time flows four times as fast","Time, customers, staff fatigue, and the daily closing all run four times as fast")+
     '</span>';
 }
 function setSpeed(v){
-  speed=(v===2)?2:1;
+  speed=(v===4)?4:((v===2)?2:1);
   _lastHudHtml="";
   renderHud();
   syncSpeedBanner();
   if(!paused&&!modalOpen&&!sliderActive&&!isFormInteracting())renderAll();
-  toast(speed===2?"2× speed — time, customers, and staff fatigue now run twice as fast.":"1× speed — back to normal pace.");
+  toast(speed>1?speed+"× speed — time, customers, and staff fatigue now run "+speed+" times as fast.":"1× speed — back to normal pace.");
 }
 /* Same for the speed banner on the Operations tab: insert/remove only the element so form input is never overwritten (same approach as syncPauseBanner). */
-var SPEED_BANNER_HTML="⏩ Running at 2× — time, customers, and fatigue at double speed. Hit <b>1×</b> up top for normal speed.";
+function speedBannerHtml(){return "⏩ Running at "+speed+"× — time, customers, and fatigue at "+speed+"x speed. Hit <b>1×</b> up top for normal speed.";}
 function syncSpeedBanner(){
   var fb=$("floorBox");
   if(!fb)return;
   var el=document.getElementById("speedBanner");
-  if(speed===2&&!el){
+  if(speed>1&&!el){
     el=document.createElement("div");
     el.id="speedBanner";el.className="banner speed";
-    el.innerHTML=SPEED_BANNER_HTML;
+    el.innerHTML=speedBannerHtml();
     var pb=document.getElementById("pauseBanner");
     fb.insertBefore(el,pb?pb.nextSibling:fb.firstChild);
-  }else if(speed!==2&&el){
+  }else if(speed>1&&el){
+    el.innerHTML=speedBannerHtml();
+  }else if(speed===1&&el){
     el.parentNode.removeChild(el);
   }
 }
@@ -3990,7 +3993,7 @@ function floorHtml(){
    (rushing?'<span class="tag amber">Rush-hour boost active</span>':"")+
    '<span class="grow"></span><span class="small mut">'+weatherOf(S).desc+'</span></div>'+
    (paused?'<div class="banner pause" id="pauseBanner">'+PAUSE_BANNER_HTML+'</div>':"")+
-   (speed===2?'<div class="banner speed" id="speedBanner">'+SPEED_BANNER_HTML+'</div>':"")+
+   (speed>1?'<div class="banner speed" id="speedBanner">'+speedBannerHtml()+'</div>':"")+
    (isTemporarilyClosed(S)?'<div class="banner bad">Temporarily closed — no staff on shift and you\'re not behind the counter, so walk-ins and delivery are turned away. Fixed costs keep running, and the longer you stay closed, the more your reliability rating drops.</div>':"")+
    (function(){var ivs=vacancyIntervals(S).filter(function(iv){return iv.end>S.clockMin&&iv.start-S.clockMin<=30;});
      if(!ivs.length)return "";
@@ -5652,14 +5655,15 @@ function tick(){
   var events=[];
   /* Fast-forward: split one tick into speed sub-ticks. Per-game-minute odds and checks stay identical to 1x,
      while time, customers, staff fatigue, and settlement all flow twice as fast (stopping the moment a popup appears). */
+  var stepsRun=0;
   for(var si=0;si<speed;si++){
-    stepGame(S,dtMin,Math.random,events);
+    stepGame(S,dtMin,Math.random,events);stepsRun++;
     if(paused||modalOpen||hasModalEvent(events))break;
   }
   var servedDelta=S.today.served-lastServedSeen;
   if(servedDelta<0)servedDelta=S.today.served;
   lastServedSeen=S.today.served;
-  S.seated=clamp((S.seated||0)+servedDelta*0.6-dtMin*(dateOfDay(S).isWeekend?0.018:0.028)*(S.seated||0),0,S.seats);
+  S.seated=clamp((S.seated||0)+servedDelta*0.6-dtMin*stepsRun*(dateOfDay(S).isWeekend?0.018:0.028)*(S.seated||0),0,S.seats);
   handleEvents(events);
   renderHud();renderTabs();
   if(uiTab==="home"){
