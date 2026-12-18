@@ -5995,6 +5995,52 @@ window.AdBridge = AdBridge;   // 게임 본문은 window.AdBridge.showRewarded(p
         }
     </script>
     <!-- PWA-STORE:END -->
+<!-- save-transfer:begin -->
+<section id="save-transfer" style="max-width:1320px;width:calc(100% - 24px);margin:18px auto;padding:16px;border:1px solid rgba(148,163,184,.35);border-radius:16px;background:rgba(15,23,42,.55);color:#e2e8f0;font-family:inherit">
+<h2 style="margin:0 0 6px;font-size:16px">기기 간 이어하기 (세이브 코드)</h2>
+<p style="margin:0 0 10px;font-size:13px;opacity:.85;line-height:1.55">이 기기 세이브를 코드로 내보내 다른 기기(PC·모바일) 같은 게임에서 불러올 수 있습니다. 같은 주소에서는 화면만 기기에 맞게 바뀝니다.</p>
+<textarea id="save-transfer-code" rows="3" placeholder="여기에 세이브 코드를 붙여넣으세요" style="width:100%;box-sizing:border-box;border-radius:10px;padding:10px;font-size:12px;word-break:break-all"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<button type="button" id="save-transfer-export" style="padding:11px 16px;border-radius:10px;border:0;font-weight:800;cursor:pointer">세이브 코드 내보내기</button>
+<button type="button" id="save-transfer-import" style="padding:11px 16px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;font-weight:800;cursor:pointer">코드 불러오기</button>
+<span id="save-transfer-msg" style="align-self:center;font-size:13px"></span>
+</div>
+</section>
+<script>
+(function(){
+var GAME="cafe-owner",PREFIXES=["cafeSajangSave"],KO=true;
+function msg(s){document.getElementById('save-transfer-msg').textContent=s;}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(PREFIXES.some(function(p){return k.indexOf(p)===0;})&&!/Ads|\.int\.|Int\./.test(k))d[k]=localStorage.getItem(k);}return d;}
+document.getElementById('save-transfer-export').addEventListener('click',function(){
+ var d=collect();if(!Object.keys(d).length){msg(KO?'내보낼 세이브가 없습니다. 게임을 먼저 진행하세요.':'No save found yet. Play first.');return;}
+ var body=btoa(unescape(encodeURIComponent(JSON.stringify({g:GAME,v:1,t:Date.now(),d:d}))));
+ var code='SAVE1:'+body+'.'+hash(body);var ta=document.getElementById('save-transfer-code');ta.value=code;ta.select();
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){msg(KO?'복사했습니다. 다른 기기에 붙여넣으세요.':'Copied. Paste it on the other device.');},function(){msg(KO?'코드를 직접 복사하세요.':'Copy the code manually.');});
+ else msg(KO?'코드를 직접 복사하세요.':'Copy the code manually.');
+});
+document.getElementById('save-transfer-import').addEventListener('click',function(){
+ var code=document.getElementById('save-transfer-code').value.trim();
+ try{
+  if(code.indexOf('SAVE1:')!==0)throw 0;
+  var rest=code.slice(6),dot=rest.lastIndexOf('.'),body=rest.slice(0,dot);
+  if(hash(body)!==rest.slice(dot+1))throw 0;
+  var o=JSON.parse(decodeURIComponent(escape(atob(body))));
+  if(o.g!==GAME||!o.d||typeof o.d!=='object')throw 0;
+  if(!confirm(KO?'현재 기기 세이브를 이 코드로 덮어쓸까요?':'Overwrite this device save with this code?'))return;
+  Object.keys(o.d).forEach(function(k){
+   if(!PREFIXES.some(function(p){return k.indexOf(p)===0;}))return;
+   var key=k;
+   if(GAME==='human-or-ai'){key=KO?k.replace(/_en$/,''):(/_en$/.test(k)?k:k+'_en');}
+   localStorage.setItem(key,o.d[k]);
+  });
+  msg(KO?'불러왔습니다. 새로고침합니다.':'Imported. Reloading.');setTimeout(function(){location.reload();},400);
+ }catch(e){msg(KO?'코드가 올바르지 않습니다.':'Invalid save code.');}
+});
+})();
+</script>
+<!-- save-transfer:end -->
 </body>
 </html>
 
