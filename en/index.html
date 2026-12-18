@@ -6085,8 +6085,9 @@ window.AdBridge = AdBridge;   // The game uses the window.AdBridge.showRewarded(
     </script>
     <!-- PWA-STORE:END -->
 <!-- save-transfer:begin -->
-<section id="save-transfer" style="max-width:1320px;width:calc(100% - 24px);margin:18px auto;padding:16px;border:1px solid rgba(148,163,184,.35);border-radius:16px;background:rgba(15,23,42,.55);color:#e2e8f0;font-family:inherit">
-<h2 style="margin:0 0 6px;font-size:16px">Continue on another device (save code)</h2>
+<details id="save-transfer" style="max-width:720px;width:calc(100% - 24px);margin:10px auto 110px;border:1px solid rgba(148,163,184,.35);border-radius:12px;background:rgba(15,23,42,.55);color:#e2e8f0;font-family:inherit;overflow:hidden">
+<summary style="padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;list-style:none;text-align:center;opacity:.85">Continue on another device (save code) ▸</summary>
+<div style="padding:4px 16px 16px">
 <p style="margin:0 0 10px;font-size:13px;opacity:.85;line-height:1.55">Export this device's save as a code and import it in the same game on another device (PC/mobile). At the same URL only the layout changes per device.</p>
 <textarea id="save-transfer-code" rows="3" placeholder="Paste a save code here" style="width:100%;box-sizing:border-box;border-radius:10px;padding:10px;font-size:12px;word-break:break-all"></textarea>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
@@ -6094,7 +6095,8 @@ window.AdBridge = AdBridge;   // The game uses the window.AdBridge.showRewarded(
 <button type="button" id="save-transfer-import" style="padding:11px 16px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;font-weight:800;cursor:pointer">Import code</button>
 <span id="save-transfer-msg" style="align-self:center;font-size:13px"></span>
 </div>
-</section>
+</div>
+</details>
 <script>
 (function(){
 var GAME="cafe-owner",PREFIXES=["cafeSajangSave"],KO=false;
