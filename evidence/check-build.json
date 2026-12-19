@@ -4,10 +4,10 @@
     "buildFlag": true,
     "bridge": true,
     "placements": {
-      "offline_double": "xAAAu-D7HW-XQDH-YPTB",
-      "hire_refresh": "xAAAu-D7HW-XQDH-YPTB",
-      "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
-      "interstitial": "xCYS2-XUY6-HXCF-JUYE"
+      "offline_double": "xAAAU-D7HW-XQDH-YP7B",
+      "hire_refresh": "xAAAU-D7HW-XQDH-YP7B",
+      "rush_boost": "xAAAU-D7HW-XQDH-YP7B",
+      "interstitial": "xCYS2-XUY6-HXCF-UUYE"
     },
     "initState": "unsupported",
     "diag": {
@@ -15,19 +15,20 @@
       "platform": "BROWSER",
       "rewarded": false,
       "placements": {
-        "offline_double": "xAAAu-D7HW-XQDH-YPTB",
-        "hire_refresh": "xAAAu-D7HW-XQDH-YPTB",
-        "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
-        "interstitial": "xCYS2-XUY6-HXCF-JUYE"
+        "offline_double": "xAAAU-D7HW-XQDH-YP7B",
+        "hire_refresh": "xAAAU-D7HW-XQDH-YP7B",
+        "rush_boost": "xAAAU-D7HW-XQDH-YP7B",
+        "interstitial": "xCYS2-XUY6-HXCF-UUYE"
       }
     },
     "mode": "onestore",
     "adTop": false,
     "adBottom": false,
     "limited": false,
-    "everyDays": 5,
+    "everyDays": 7,
+    "minSessionMs": 300000,
     "minGapMs": 300000,
-    "dailyCap": 3,
+    "dailyCap": 2,
     "failMessageFn": true,
     "adsenseStrings": 0,
     "manifest": false,
@@ -47,9 +48,10 @@
     "adTop": "none",
     "adBottom": "none",
     "wrapperInstalled": true,
-    "everyDays": 5,
+    "everyDays": 7,
+    "minSessionMs": 300000,
     "minGapMs": 300000,
-    "dailyCap": 3
+    "dailyCap": 2
   },
   "flow": {
     "okTrue": true,
@@ -57,7 +59,7 @@
       {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797478925877-9my8grai"
+        "requestId": "cafe-1797716558606-u2fb1x5q"
       }
     ],
     "events": [
@@ -75,31 +77,31 @@
     "lateBridge": true,
     "lateBridgeCalls": 1,
     "latePlacement": true,
-    "day4": false,
-    "day5": true,
-    "callAfterDay5": [
+    "day13": false,
+    "day7TooEarly": false,
+    "day7": true,
+    "callAfterDay7": [
       {
         "kind": "interstitial",
         "placementId": "test-int",
-        "tag": "day5"
+        "tag": "day7"
       }
     ],
-    "day5again": false,
-    "day10cooldown": false,
-    "day10gap299": false,
-    "day10gap301": true,
+    "day7again": false,
+    "day14cooldown": false,
+    "day14gap299": false,
+    "day14gap301": true,
     "blockedByReward": false,
-    "day15afterRewardGap": true,
+    "day14afterRewardGap": true,
     "capped": false,
     "totalCalls": 3,
     "stored": {
-      "last": 1797478626920,
-      "date": "2026-12-17",
-      "count": 3,
+      "last": 1797716259648,
+      "date": "2026-12-20",
+      "count": 2,
       "days": [
-        5,
-        10,
-        15
+        7,
+        14
       ]
     }
   },
@@ -108,8 +110,8 @@
       "calls": [
         {
           "kind": "rewarded",
-          "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478933354-ylmg4vg4"
+          "placementId": "xAAAU-D7HW-XQDH-YP7B",
+          "requestId": "cafe-1797716566176-ldk7ztmz"
         }
       ],
       "toast": "오프라인 수익 240,000원을 받았어요.",
@@ -119,13 +121,13 @@
       "calls": [
         {
           "kind": "rewarded",
-          "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478933354-ylmg4vg4"
+          "placementId": "xAAAU-D7HW-XQDH-YP7B",
+          "requestId": "cafe-1797716566176-ldk7ztmz"
         },
         {
           "kind": "rewarded",
-          "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478934470-il5ognge"
+          "placementId": "xAAAU-D7HW-XQDH-YP7B",
+          "requestId": "cafe-1797716567346-mlsyo7qp"
         }
       ],
       "toast": "30분간 러시 부스트가 적용됩니다.",
@@ -136,8 +138,8 @@
       "calls": [
         {
           "kind": "rewarded",
-          "placementId": "xAAAu-D7HW-XQDH-YPTB",
-          "requestId": "cafe-1797478936252-59azmdo3"
+          "placementId": "xAAAU-D7HW-XQDH-YP7B",
+          "requestId": "cafe-1797716569126-977dgxgy"
         }
       ],
       "toast": "새 면접 후보가 도착했어요.",
@@ -146,28 +148,28 @@
   },
   "dayEnd": {
     "setup": {
-      "day": 4
+      "day": 7
     },
-    "day4": {
+    "day7SessionBlocked": {
       "calls": [],
-      "day": 5,
+      "day": 8,
       "int": null
     },
-    "day5": {
+    "day14": {
       "calls": [
         {
           "kind": "interstitial",
-          "placementId": "xCYS2-XUY6-HXCF-JUYE",
-          "tag": "day5"
+          "placementId": "xCYS2-XUY6-HXCF-UUYE",
+          "tag": "day14"
         }
       ],
-      "day": 6,
-      "int": "{\"last\":1797478939295,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
+      "day": 15,
+      "int": "{\"last\":1797716572175,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
     },
-    "day10": {
+    "day21Cooldown": {
       "calls": [],
-      "day": 11,
-      "int": "{\"last\":1797478939295,\"date\":\"2026-12-17\",\"count\":1,\"days\":[5]}"
+      "day": 22,
+      "int": "{\"last\":1797716572175,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
     }
   },
   "results": [
@@ -190,10 +192,10 @@
       "name": "[실배포] 지면 4종 발급 ID 반영",
       "ok": true,
       "detail": {
-        "offline_double": "xAAAu-D7HW-XQDH-YPTB",
-        "hire_refresh": "xAAAu-D7HW-XQDH-YPTB",
-        "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
-        "interstitial": "xCYS2-XUY6-HXCF-JUYE"
+        "offline_double": "xAAAU-D7HW-XQDH-YP7B",
+        "hire_refresh": "xAAAU-D7HW-XQDH-YP7B",
+        "rush_boost": "xAAAU-D7HW-XQDH-YP7B",
+        "interstitial": "xCYS2-XUY6-HXCF-UUYE"
       }
     },
     {
@@ -209,10 +211,10 @@
         "platform": "BROWSER",
         "rewarded": false,
         "placements": {
-          "offline_double": "xAAAu-D7HW-XQDH-YPTB",
-          "hire_refresh": "xAAAu-D7HW-XQDH-YPTB",
-          "rush_boost": "xAAAu-D7HW-XQDH-YPTB",
-          "interstitial": "xCYS2-XUY6-HXCF-JUYE"
+          "offline_double": "xAAAU-D7HW-XQDH-YP7B",
+          "hire_refresh": "xAAAU-D7HW-XQDH-YP7B",
+          "rush_boost": "xAAAU-D7HW-XQDH-YP7B",
+          "interstitial": "xCYS2-XUY6-HXCF-UUYE"
         }
       }
     },
@@ -232,9 +234,14 @@
       "detail": false
     },
     {
-      "name": "[실배포] 전면 주기 = 게임 내 5일",
+      "name": "[실배포] 전면 주기 = 게임 내 7일",
       "ok": true,
-      "detail": 5
+      "detail": 7
+    },
+    {
+      "name": "[실배포] 전면 시작 5분 보호 = 300,000ms",
+      "ok": true,
+      "detail": 300000
     },
     {
       "name": "[실배포] 전면 최소 간격 = 300,000ms(5분)",
@@ -242,9 +249,9 @@
       "detail": 300000
     },
     {
-      "name": "[실배포] 전면 하루 상한 = 3회",
+      "name": "[실배포] 전면 하루 상한 = 2회",
       "ok": true,
-      "detail": 3
+      "detail": 2
     },
     {
       "name": "[실배포] 보상 실패 사유 안내 함수",
@@ -320,12 +327,13 @@
       "detail": true
     },
     {
-      "name": "[발급] 전면 기준 = 5일 · 300초 · 하루 3회",
+      "name": "[발급] 전면 기준 = 7일 · 시작 5분 보호 · 300초 · 하루 2회",
       "ok": true,
       "detail": {
-        "everyDays": 5,
+        "everyDays": 7,
+        "minSessionMs": 300000,
         "minGapMs": 300000,
-        "dailyCap": 3
+        "dailyCap": 2
       }
     },
     {
@@ -339,7 +347,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797478925877-9my8grai"
+        "requestId": "cafe-1797716558606-u2fb1x5q"
       }
     },
     {
@@ -394,37 +402,42 @@
       "detail": true
     },
     {
-      "name": "[발급] 전면: Day 4(5의 배수 아님) 미노출",
+      "name": "[발급] 전면: Day 13(7의 배수 아님) 미노출",
       "ok": true,
       "detail": false
     },
     {
-      "name": "[발급] 전면: Day 5 첫 노출",
+      "name": "[발급] 전면: Day 7 · 시작 5분 미경과 → 차단",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "[발급] 전면: Day 7 첫 노출(5분 경과 후)",
       "ok": true,
       "detail": [
         {
           "kind": "interstitial",
           "placementId": "test-int",
-          "tag": "day5"
+          "tag": "day7"
         }
       ]
     },
     {
-      "name": "[발급] 전면 지면 ID = test-int · tag day5",
+      "name": "[발급] 전면 지면 ID = test-int · tag day7",
       "ok": true,
       "detail": {
         "kind": "interstitial",
         "placementId": "test-int",
-        "tag": "day5"
+        "tag": "day7"
       }
     },
     {
-      "name": "[발급] 전면: 같은 일차(Day 5) 중복 차단",
+      "name": "[발급] 전면: 같은 일차(Day 7) 중복 차단",
       "ok": true,
       "detail": false
     },
     {
-      "name": "[발급] 전면: 300초 쿨다운 차단(직후 Day 10)",
+      "name": "[발급] 전면: 300초 쿨다운 차단(직후 Day 14)",
       "ok": true,
       "detail": false
     },
@@ -434,7 +447,7 @@
       "detail": false
     },
     {
-      "name": "[발급] 전면: 301초 경과 → Day 10 노출",
+      "name": "[발급] 전면: 301초 경과 → Day 14 노출",
       "ok": true,
       "detail": true
     },
@@ -444,12 +457,12 @@
       "detail": false
     },
     {
-      "name": "[발급] 전면: 리워드 5분 경과 후 Day 15 노출",
+      "name": "[발급] 전면: 리워드 5분 경과 후 Day 14 노출",
       "ok": true,
       "detail": true
     },
     {
-      "name": "[발급] 전면: 하루 3회 상한 차단",
+      "name": "[발급] 전면: 하루 2회 상한 차단",
       "ok": true,
       "detail": false
     },
@@ -457,13 +470,12 @@
       "name": "[발급] 저장값 = days·count·last 기록",
       "ok": true,
       "detail": {
-        "last": 1797478626920,
-        "date": "2026-12-17",
-        "count": 3,
+        "last": 1797716259648,
+        "date": "2026-12-20",
+        "count": 2,
         "days": [
-          5,
-          10,
-          15
+          7,
+          14
         ]
       }
     },
@@ -518,8 +530,8 @@
       "ok": true,
       "detail": {
         "kind": "rewarded",
-        "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797478933354-ylmg4vg4"
+        "placementId": "xAAAU-D7HW-XQDH-YP7B",
+        "requestId": "cafe-1797716566176-ldk7ztmz"
       }
     },
     {
@@ -541,8 +553,8 @@
       "ok": true,
       "detail": {
         "kind": "rewarded",
-        "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797478934470-il5ognge"
+        "placementId": "xAAAU-D7HW-XQDH-YP7B",
+        "requestId": "cafe-1797716567346-mlsyo7qp"
       }
     },
     {
@@ -564,8 +576,8 @@
       "ok": true,
       "detail": {
         "kind": "rewarded",
-        "placementId": "xAAAu-D7HW-XQDH-YPTB",
-        "requestId": "cafe-1797478936252-59azmdo3"
+        "placementId": "xAAAU-D7HW-XQDH-YP7B",
+        "requestId": "cafe-1797716569126-977dgxgy"
       }
     },
     {
@@ -589,53 +601,53 @@
       "detail": []
     },
     {
-      "name": "[정산] Day 4 정산 팝업 표시",
+      "name": "[정산] Day 7 정산 팝업 표시",
       "ok": true,
-      "detail": "레거시카페 · Day 4 정산"
+      "detail": "레거시카페 · Day 7 정산"
     },
     {
-      "name": "[정산] Day 4 → 전면광고 미노출",
+      "name": "[정산] Day 7 · 시작 5분 미경과 → 전면광고 미노출",
       "ok": true,
       "detail": []
     },
     {
-      "name": "[정산] Day 4 → 전면 기록 없음",
+      "name": "[정산] Day 7 · 세션 5분 미경과 → 전면 기록 없음",
       "ok": true,
       "detail": null
     },
     {
-      "name": "[정산] Day 5 정산 팝업 표시",
+      "name": "[정산] Day 14 정산 팝업 표시",
       "ok": true,
-      "detail": "레거시카페 · Day 5 정산"
+      "detail": "레거시카페 · Day 14 정산"
     },
     {
-      "name": "[정산] Day 5 → 전면광고 1회 노출(팝업 닫힌 뒤)",
+      "name": "[정산] Day 14 → 전면광고 1회 노출(팝업 닫힌 뒤)",
       "ok": true,
       "detail": [
         {
           "kind": "interstitial",
-          "placementId": "xCYS2-XUY6-HXCF-JUYE",
-          "tag": "day5"
+          "placementId": "xCYS2-XUY6-HXCF-UUYE",
+          "tag": "day14"
         }
       ]
     },
     {
-      "name": "[정산] Day 5 노출 기록(days=[5]·count=1)",
+      "name": "[정산] Day 14 노출 기록(days=[14]·count=1)",
       "ok": true,
       "detail": {
-        "last": 1797478939295,
-        "date": "2026-12-17",
+        "last": 1797716572175,
+        "date": "2026-12-20",
         "count": 1,
         "days": [
-          5
+          14
         ]
       }
     },
     {
-      "name": "[정산] Day 10 → 300초 쿨다운으로 미노출",
+      "name": "[정산] Day 21 → 300초 쿨다운으로 미노출",
       "ok": true,
       "detail": {
-        "day": 11,
+        "day": 22,
         "calls": []
       }
     },
