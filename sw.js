@@ -5,7 +5,7 @@
  * 게임 상태는 localStorage(cafeSajangSaveV1)에 있으므로 캐시 갱신이 저장 데이터를 지우지 않는다.
  */
 /* 캐시 버전은 게임 HTML을 새로 배포할 때마다 올린다(2026-12-17 v10: 공석 팝업·팝업 중 시간 정지 보장·시험기간 사전 예고(시작일 명시)). */
-const CACHE = 'cafe-owner-pwa-v10';
+const CACHE = 'cafe-owner-pwa-v11';
 const CORE = [
   './',
   './index.html',
