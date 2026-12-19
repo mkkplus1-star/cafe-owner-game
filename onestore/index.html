@@ -388,20 +388,35 @@ select{font-family:inherit;background:#1c1410;border:1px solid var(--line2);colo
   .site-foot { margin: 4px 0 0; text-align: center; color: var(--mut); font-size: 11.5px; line-height: 1.8; }
   .site-foot a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
 </style>
-<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged */
+<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged — 2026-12-20 PC 메뉴 최적화(왼쪽 세로 메뉴) */
 @media (min-width:1024px){button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
-#app{max-width:1320px!important}
-#tabs{max-width:1320px!important;padding-left:16px;padding-right:16px}
-#tabs button{font-size:14px!important;padding-top:10px;padding-bottom:10px}
-main{padding:18px 20px 110px!important}
-#hud{padding-left:20px;padding-right:20px}
+#app{max-width:1320px!important;display:grid!important;grid-template-columns:212px minmax(0,1fr);grid-template-rows:auto auto 1fr}
+#ad-top{grid-column:1/-1}
+#hud{grid-column:1/-1;padding-left:20px;padding-right:20px}
+#hud .hud-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#hud .hud-row::-webkit-scrollbar{display:none}
+#hud .hud-row>*{flex:none}
+main{grid-column:2;grid-row:3;min-width:0;padding:18px 20px 24px!important}
+#tabs{grid-column:1;grid-row:3;position:sticky!important;top:118px;align-self:start;display:flex!important;flex-direction:column;gap:4px;
+  width:auto!important;max-width:none!important;max-height:calc(100vh - 132px);overflow-y:auto;
+  left:auto!important;bottom:auto!important;transform:none!important;z-index:20;
+  border-top:none!important;border-right:1px solid var(--line);background:transparent;
+  padding:14px 10px 14px!important;border-radius:0}
+#tabs::before{content:"카페 메뉴";display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mut);padding:0 10px 8px}
+#tabs button{flex:none!important;flex-direction:row!important;justify-content:flex-start;gap:10px;width:100%;
+  padding:11px 12px!important;min-height:48px;border-radius:12px;font-size:14px!important;text-align:left}
+#tabs button svg{width:20px;height:20px;flex:none}
+#tabs button.on{box-shadow:inset 3px 0 0 var(--amber)}
+#tabs .badge{top:50%!important;right:12px!important;transform:translateY(-50%)}
 .tabpage.on{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.tabpage.on>*{margin-bottom:0!important}
 .tabpage.on>.card{margin:0!important}
 .tabpage.on>.sec-title,.tabpage.on>.banner,.tabpage.on>.floor{grid-column:1/-1}
 .card{padding:18px!important}
 .modal{max-width:680px!important}
 .btn:hover{filter:brightness(1.15)}
 .kv{font-size:14px}
+#toast{bottom:24px}
 }
 </style>
 <style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
