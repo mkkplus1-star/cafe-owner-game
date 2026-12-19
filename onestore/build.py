@@ -16,8 +16,8 @@
      (예전에는 모듈이 아직 안 실렸으면 곧바로 false → "광고를 끝까지 봐야…" 토스트),
      일회성 adsLimited 로 영구 차단하지 않는다. 실패 사유(no_fill·unsupported·dismissed·timeout…)를
      구분해 안내 문구·콘솔·window.__lastAdResult 에 남긴다.
-  6. 전면광고 래퍼 — 게임 본문의 reportModal 을 감싸, **게임 내 경과 5일마다**(Day 5·10·15…) 일일 정산
-     팝업이 모두 닫힌 뒤에만 전면광고를 요청한다(최소 5분=300초 간격·하루 3회·리워드 시청 직후 5분 겹침 방지).
+  6. 전면광고 래퍼 — 게임 본문의 reportModal 을 감싸, **게임 내 경과 7일마다**(Day 7·14·21…) 일일 정산
+     팝업이 모두 닫힌 뒤에만 전면광고를 요청한다(게임 시작 후 5분=300초 보호·최소 5분=300초 간격·하루 2회·리워드 시청 직후 5분 겹침 방지).
   7. 원스토어 브리지(one-bridge.js) 태그를 넣고 PWA(매니페스트·서비스워커) 배선을 뺀다.
 - 실행 URL: https://mkkplus1-star.github.io/cafe-owner-game/onestore/
 """
@@ -168,13 +168,15 @@ TOAST_NEW = ('      else toast((window.AdBridge && typeof window.AdBridge.failMe
 INT_START = "  // ---------- 원스토어 전면(인터스티셜) — 후반부 등급 승급일 2회만 ----------"
 INT_END = "  // ---------- 웹: H5 보상형(adBreak) · 데모 오버레이 ----------"
 
-INT_NEW = '''  // ---------- 원스토어 전면(인터스티셜) — 게임 내 경과 5일마다 ----------
-  // 2026-12-17: 등급(3·4) 승급일 게이트 → 게임 내 5일 간격(Day 5·10·15…)으로 변경(사용자 지시).
+INT_NEW = '''  // ---------- 원스토어 전면(인터스티셜) — 게임 내 경과 7일마다 ----------
+  // 2026-12-17: 등급(3·4) 승급일 게이트 → 게임 내 5일 간격으로 변경.
+  // 2026-12-20: 사용자 "너무 빨리 뜨니까 늦추자" → 7일 간격(Day 7·14·21…) + 게임 시작 후 5분 보호.
   // 일일 정산(reportModal) 팝업이 모두 닫힌 뒤 한 번 요청하고,
-  // 최소 5분(300초=300,000ms) 간격 · 실제 날짜(기기 로컬=KST) 기준 하루 3회 상한을 지킨다.
-  // 리워드 광고를 본 직후 5분 안에는 겹치지 않게 띄우지 않는다(window.__cafeRewardedAt).
-  const INT_GATE = { everyDays: 5, minGapMs: 300000, dailyCap: 3, key: "cafeOwnerInt.v2" };
+  // 게임 시작 후 최소 5분(300초) 경과 · 최소 5분(300초=300,000ms) 간격 · 실제 날짜(기기 로컬=KST) 기준
+  // 하루 2회 상한을 지킨다. 리워드 광고를 본 직후 5분 안에는 겹치지 않게 띄우지 않는다(window.__cafeRewardedAt).
+  const INT_GATE = { everyDays: 7, minSessionMs: 300000, minGapMs: 300000, dailyCap: 2, key: "cafeOwnerInt.v3" };
   const intMem = { last: 0, date: "", count: 0, days: [] };
+  const intSessionStart = Date.now();
 
   function intLoad() {
     let raw = null, usable = false;
@@ -199,7 +201,7 @@ INT_NEW = '''  // ---------- 원스토어 전면(인터스티셜) — 게임 내
     return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   }
   function intMilestone(day) {
-    // 게임 내 경과 일차가 5의 배수일 때만 그 일차(5·10·15…)를 돌려준다. 아니면 0.
+    // 게임 내 경과 일차가 7의 배수일 때만 그 일차(7·14·21…)를 돌려준다. 아니면 0.
     const d = Math.floor(Number(day));
     if (!(d > 0)) return 0;
     return (d % INT_GATE.everyDays === 0) ? d : 0;
@@ -213,6 +215,7 @@ INT_NEW = '''  // ---------- 원스토어 전면(인터스티셜) — 게임 내
       if (!b || typeof b.showInterstitial !== "function") return false;
       if (b.isSupported && !b.isSupported("interstitial")) return false;
       if (!onestorePlacement("interstitial")) return false;
+      if (Date.now() - (Number(window.__cafeIntSessionStart) || intSessionStart) < INT_GATE.minSessionMs) return false;   // 게임 시작 후 5분 보호
       const st = intLoad();
       const today = intDayKey();
       if (st.date !== today) { st.count = 0; }
@@ -246,16 +249,17 @@ INT_NEW = '''  // ---------- 원스토어 전면(인터스티셜) — 게임 내
 '''
 
 EXPORT_OLD = '''           interstitialCan: interstitialCan, interstitialOnGrade: interstitialOnGrade,
-           intMilestones: INT_GATE.grades };'''
+           intMilestones: INT_GATE.grades, intMinSessionMs: INT_GATE.minSessionMs,
+           intMinGapMs: INT_GATE.minGapMs, intDailyCap: INT_GATE.dailyCap };'''
 
 EXPORT_NEW = '''           interstitialCan: interstitialCan, interstitialOnDay: interstitialOnDay,
-           intEveryDays: INT_GATE.everyDays, intMinGapMs: INT_GATE.minGapMs,
-           intDailyCap: INT_GATE.dailyCap, failMessage: failMessage,
+           intEveryDays: INT_GATE.everyDays, intMinSessionMs: INT_GATE.minSessionMs,
+           intMinGapMs: INT_GATE.minGapMs, intDailyCap: INT_GATE.dailyCap, failMessage: failMessage,
            lastFailReason: function () { return lastAdFail; } };'''
 
 # 전면광고 래퍼 (정산 팝업이 모두 닫힌 뒤 · 게임 내 5일마다)
 INT_OVERLAY = (
-    "    <!-- 원스토어 전면광고: 게임 내 5일마다(일일 정산 팝업이 닫힌 뒤) — 게임 본문 무수정 -->\n"
+    "    <!-- 원스토어 전면광고: 게임 내 7일마다(시작 5분 보호·일일 정산 팝업이 닫힌 뒤) — 게임 본문 무수정 -->\n"
     "    <script>\n"
     "      (function () {\n"
     "        var wrapped = false;\n"
@@ -292,7 +296,7 @@ INT_OVERLAY = (
     "            var rep = arguments[0];\n"
     "            var r = orig.apply(this, arguments);\n"
     "            try {\n"
-    "              var every = AD.intEveryDays || 5;\n"
+    "              var every = AD.intEveryDays || 7;\n"
     "              var d = (rep && typeof rep.day === 'number') ? rep.day\n"
     "                    : ((typeof S !== 'undefined' && S) ? S.day : 0);\n"
     "              if (d > 0 && d % every === 0 && !window.__cafeIntPending) {\n"
@@ -469,8 +473,9 @@ checks = [
     ("보상 지면·초기화 대기", "async function onestoreRewarded(type)" in html and "onestoreSdkState(3000)" in html),
     ("보상 실패 사유 구분", "function adFailText(" in html and "(no_fill)" in html and "__lastAdResult" in html),
     ("보상 안내 문구 교체", "AdBridge.failMessage()" in html),
-    ("전면광고 게이트 5일 주기", "everyDays: 5" in html and "minGapMs: 300000" in html
-                                 and "dailyCap: 3" in html and "function interstitialOnDay(day)" in html),
+    ("전면광고 게이트 7일 주기", "everyDays: 7" in html and "minGapMs: 300000" in html
+                                 and "dailyCap: 2" in html and "minSessionMs: 300000" in html
+                                 and "function interstitialOnDay(day)" in html),
     ("전면광고 후반부 래퍼", "window.reportModal = function ()" in html and "AD.interstitialOnDay(d)" in html),
     ("리워드 겹침 방지", "__cafeRewardedAt" in html),
     ("애드센스 제거", "adsbygoogle" not in html and "pagead2.googlesyndication" not in html),

@@ -260,6 +260,8 @@ with sync_playwright() as p:
         and snap1["left"] == snap0["left"] and snap1["fatigue"] == snap0["fatigue"] and snap1["revenue"] == snap0["revenue"],
         {"before": snap0, "after": snap1})
     dismiss(pg, 8)
+    # 2026-12-20: 공석 팝업에서 자동 일시정지 → 다음 시나리오를 위해 ▶ 재개로 되돌린다.
+    pg.evaluate("() => { if (window.paused) document.getElementById('pauseBtn').click(); }")
 
     # 공석 팝업 단독 확인 — 같은 날 두 번째 휴업은 예고 없이 '카운터 공석' 팝업만 뜬다
     pg.evaluate("""() => {
@@ -353,6 +355,9 @@ with sync_playwright() as p:
     pg.screenshot(path=str(EVID / "v9-11-mobile-exam-staffcard-390x844.png"))
 
     # ---- C. 요일별 알바 시간표 ----
+    # 2026-12-20: 공석 팝업 '알바 스케줄 조정하러 가기'는 오늘 편집을 바로 펼친다 — C 검증 전에 접어 둔다
+    pg.evaluate("() => { const b=[...document.querySelectorAll('#tab-staff .person .schedhead button')].find(x=>(x.innerText||'').includes('접기')); if (b) b.click(); }")
+    pg.wait_for_timeout(300)
     open_tab(pg, "알바")
     line = pg.evaluate("() => { const h=document.querySelector('#tab-staff .person .schedhead'); return h ? h.innerText.replace(/\\n/g,' | ') : 'NONE'; }")
     rec("[시간표] 알바 카드에 한 줄 요약 + 편집 버튼", "시간표 편집" in line and "월" in line, line)
@@ -384,6 +389,9 @@ with sync_playwright() as p:
     rec("[시간표] 주간 근무시간이 요일 설정 반영", bulk["hours"] > 0, bulk["hours"])
 
     # ---- D. 영업시간 평일/주말 ----
+    # 2026-12-20: 시간표 편집을 열면 자동 일시정지 — 다음 구간(영업시간·하루 넘기기) 전에 ▶ 재개
+    pg.evaluate("() => { if (window.paused) document.getElementById('pauseBtn').click(); }")
+    pg.wait_for_timeout(200)
     open_tab(pg, "운영")
     pg.evaluate("() => document.getElementById('hoursCard').scrollIntoView({block:'start'})")
     pg.wait_for_timeout(300)
@@ -407,6 +415,7 @@ with sync_playwright() as p:
             pg.evaluate("() => { S.clockMin = S.closeHour*60 - 0.5; }")
             pg.wait_for_timeout(300)
             dismiss(pg, 4)
+            pg.evaluate("() => { if (window.paused) { const b=document.getElementById('pauseBtn'); if (b) b.click(); } }")
             if pg.evaluate("() => S.day") != before["day"]:
                 return True
         st = pg.evaluate("() => ({day:S.day, clock:S.clockMin, paused:window.paused, speed:window.speed, modal:document.getElementById('modalWrap').classList.contains('on'), txt:(document.getElementById('modalBox').innerText||'').slice(0,40)})")

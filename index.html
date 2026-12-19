@@ -294,6 +294,12 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
   color:var(--sub);font-size:12.5px;font-weight:900}
 .dayseg button.empty{color:var(--mut)}
 .dayseg button.on{background:linear-gradient(180deg,#d97706,#b45309);border-color:#92400e;color:#fff7e6}
+/* 오늘 요일 칩: 오른쪽 위 점으로 표시(글자 수 변동 없음) + 타임라인 지난 시간 흐리게 */
+.dayseg button.today{position:relative}
+.dayseg button.today::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#fbbf24}
+.dayseg button.today.on::after{background:#fff7e6}
+.tlrow.past{opacity:.5}
+.tlrow.now .th{color:#fbbf24;font-weight:800}
 .schedhead{display:flex;align-items:center;gap:8px}
 .schedhead .small{word-break:keep-all;line-height:1.35}
 /* 시간대별 매출 — 미니 막대(높이는 px 고정, 막대를 누르면 그 시간 금액) */
@@ -407,6 +413,16 @@ main{padding:18px 20px 110px!important}
 }
 </style>
 <style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
+<style id="cross-promo-fold-2026-12-20">/* 하단 '다른 게임' 링크 접기(2026-12-20): 기본 1줄 칩(약 38px)로 두고 누르면 펼침 */
+details.cross-promo-fold{display:block;text-align:center;font-size:12px!important;line-height:1.35!important;padding:6px 0 0!important;margin:0 auto!important;color:#94a3b8}
+details.cross-promo-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:4px 14px;border:1px solid rgba(148,163,184,.45);border-radius:999px;background:rgba(15,23,42,.55);color:#94a3b8;font-size:12px;font-weight:700;line-height:1.2;user-select:none}
+details.cross-promo-fold>summary::-webkit-details-marker{display:none}
+details.cross-promo-fold>summary::marker{content:""}
+details.cross-promo-fold[open]>summary{color:#cbd5e1;border-color:rgba(148,163,184,.65)}
+details.cross-promo-fold .cross-promo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:7px;padding:0 2px}
+details.cross-promo-fold .cross-promo-row a{display:inline-block;padding:2px 9px!important;margin:0!important;font-size:11px!important;line-height:1.5!important;border:1px solid rgba(148,163,184,.45)!important;border-radius:999px;text-decoration:none!important;white-space:nowrap;color:#cbd5e1}
+details.cross-promo-fold+.site-foot{margin-top:6px!important;font-size:10.5px!important;line-height:1.5!important}
+</style>
 <style id="ui-simplify-2026-12-19">
 /* UI simplify 2026-12-19: compact spacing, fold long text, 40px targets. Layout only; no logic, balance, save or ad changes. */
 html,body{overflow-x:hidden}
@@ -538,7 +554,11 @@ select{min-height:42px;padding:8px 10px}
     <section class="tabpage" id="tab-review"></section>
     <!-- 하단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
     <div class="ad-slot" id="ad-bottom" role="complementary" aria-label="광고"></div>
-    <p class="site-foot cross-promo">🎮 다른 게임도 해보기<br> <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a> · <a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener">충신이냐 역적이냐: 2000년 가문 키우기</a><br><a href="./privacy.html">개인정보처리방침</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener">웹게임 모음</a> · <a href="./en/" hreflang="en">English</a></p>
+    <details class="cross-promo cross-promo-fold">
+      <summary>🎮 다른 게임 보기 (5종)</summary>
+      <div class="cross-promo-row"><a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a><a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a><a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a><a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a><a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener">충신이냐 역적이냐: 2000년 가문 키우기</a></div>
+    </details>
+    <p class="site-foot"><a href="./privacy.html">개인정보처리방침</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener">웹게임 모음</a> · <a href="./en/" hreflang="en">English</a></p>
   </main>
   <nav id="tabs" aria-label="게임 메뉴"></nav>
 </div>
@@ -1707,7 +1727,7 @@ function startDay(S,rng,first){
   if(S.trust===undefined)S.trust=100;
   ensureOwnerSched(S);
   S.staff.forEach(function(st){ensureSched(S,st);});
-  if(first)pushLog(S,null,"첫 알바 김서연 님이 퇴근한 마감 시간대는 사장 상주가 켜져 있어요. 알바가 없는 시간은 사장이 직접 서야 합니다. 면접으로 알바를 늘리면 사장이 쉴 수 있어요.","imp");
+  if(first)pushLog(S,null,"첫 알바 김서연 님 퇴근 후 마감 시간대는 사장 상주 중 · 알바를 늘리면 사장이 쉴 수 있어요","imp");
   S.guestDoneToday=false;
   ensureReviewPromo(S);
   S.nextReviewAt=absMin(S)+150;
@@ -1721,10 +1741,10 @@ function startDay(S,rng,first){
     pushLog(S,null,"근로자의 날입니다. 인원수와 무관한 유급휴일이라 소정근로시간만큼 유급 처리되고"+(laborPay?" (총 "+won(laborPay)+")":"")+", 근무하면 근로분이 추가로 지급돼요"+(isFivePlus(S)?". 상시 5인 이상이라 휴일근로 가산 50%도 붙습니다.":"."),"imp");
   }
   else if(dt0.isMajorHoliday)pushLog(S,null,dt0.holidayName+"입니다. 배달 주문이 폭증할 수 있으니 재고와 인원을 확인하세요."+(isFivePlus(S)?" 상시 5인 이상이라 휴일근로 가산 50%가 붙어요.":""),"imp");
-  else if(dt0.isHoliday)pushLog(S,null,dt0.holidayName+" 공휴일입니다. 주말처럼 브런치~오후와 배달이 늘어요."+(isFivePlus(S)?" 상시 5인 이상이라 휴일근로 가산 50%가 붙어요.":""),"imp");
+  else if(dt0.isHoliday)pushLog(S,null,dt0.holidayName+" 공휴일 · 주말처럼 브런치~오후·배달↑"+(isFivePlus(S)?" 상시 5인 이상이라 휴일근로 가산 50%가 붙어요.":""),"imp");
   else if(dtTomorrow.isMajorHoliday)pushLog(S,null,"내일은 "+dtTomorrow.holidayName+"입니다. 배달 주문이 몰릴 수 있어요. 재고를 미리 채워 두세요.","imp");
-  else if(dtTomorrow.isHoliday)pushLog(S,null,"내일은 "+dtTomorrow.holidayName+" 공휴일입니다. 주말 패턴으로 손님이 늘 수 있어요.","imp");
-  if(dt0.isWeekend&&!dt0.isHoliday)pushLog(S,null,"주말 영업입니다. 브런치~오후 매장과 배달 주문이 몰려요."+(dt0.dow===0&&isFivePlus(S)?" 일요일은 주휴일이라 근무 시 휴일근로 가산 50%가 붙습니다.":""),"imp");
+  else if(dtTomorrow.isHoliday)pushLog(S,null,"내일 "+dtTomorrow.holidayName+" 공휴일 · 주말처럼 손님↑","imp");
+  if(dt0.isWeekend&&!dt0.isHoliday)pushLog(S,null,"주말 영업 · 브런치~오후 매장·배달 주문↑"+(dt0.dow===0&&isFivePlus(S)?" 일요일은 주휴일이라 근무 시 휴일근로 가산 50%가 붙습니다.":""),"imp");
   else if(dt0.dow===1&&!dt0.isHoliday)pushLog(S,null,"월요일은 전체적으로 한산한 편입니다. 재고와 스케줄을 점검하기 좋은 날이에요.","");
   else if(dt0.dow===5)pushLog(S,null,"금요일입니다. 저녁 시간대 손님이 늘어날 수 있어요.","imp");
   S.opsEventAtMin=(S.day>=2&&rng()<0.45)?rndi(rng,(S.openHour+2)*60,Math.max((S.openHour+3)*60,(S.closeHour-2)*60)):-1;
@@ -3921,6 +3941,18 @@ function syncPauseBanner(){
 }
 var PAUSE_BANNER_HTML="⏸ 일시정지 중 — 시간이 멈춰 있어요. 알바 스케줄·영업시간·발주·설비를 여유 있게 조정한 뒤 상단 <b>▶ 재개</b>를 누르면 멈춘 시각에서 이어집니다.";
 function togglePause(){setPaused(!paused);}
+/* 자동 일시정지 — 공석·스케줄 조정 순간에 시간을 멈춘다. 수동 일시정지와 같은 paused 상태를 써서
+   HUD '일시정지 중' 배지·▶ 재개 버튼·1×/2×/4× 배속 버튼이 그대로 연동된다. */
+function autoPause(reason){
+  if(paused)return false;
+  paused=true;
+  _lastHudHtml="";
+  renderHud();
+  syncPauseBanner();
+  syncSpeedBanner();
+  if(reason)toast(reason);
+  return true;
+}
 /* ---------- 배속(1×/2×/4×) ---------- */
 function speedBtnHtml(){
   function btn(v,label,title){
@@ -3937,11 +3969,14 @@ function speedBtnHtml(){
 }
 function setSpeed(v){
   speed=(v===4)?4:((v===2)?2:1);
+  var wasPaused=paused;
+  if(wasPaused)paused=false; /* 일시정지 중 배속 버튼을 누르면 그 배속으로 바로 재개 */
   _lastHudHtml="";
   renderHud();
+  syncPauseBanner();
   syncSpeedBanner();
   if(!paused&&!modalOpen&&!sliderActive&&!isFormInteracting())renderAll();
-  toast(speed>1?speed+"배속 — 시간·손님·알바 피로가 "+speed+"배 빠르게 흐릅니다.":"1배속 — 보통 속도로 돌아왔습니다.");
+  toast(wasPaused?(speed+"배속 — 시간이 다시 흐릅니다."):(speed>1?speed+"배속 — 시간·손님·알바 피로가 "+speed+"배 빠르게 흐릅니다.":"1배속 — 보통 속도로 돌아왔습니다."));
 }
 /* 운영 탭의 배속 배너도 폼 입력을 덮지 않도록 요소만 끼워넣고 뺀다(syncPauseBanner 와 같은 방식). */
 function speedBannerHtml(){return "⏩ "+speed+"배속 진행 중 — 시간·손님·피로가 "+speed+"배. 상단 <b>1×</b>로 보통 속도.";}
@@ -4024,12 +4059,12 @@ function floorHtml(){
   if(ownerDutyOn(S))chips+='<span class="staffchip" style="border-color:#92400e;background:#33230f"><span class="ava">사</span>사장 상주 중 · 체력 '+Math.round(S.ownerStamina)+'</span>';
   if(helping)chips+='<span class="staffchip" style="border-color:#92400e;background:#33230f"><span class="ava">사</span>사장 도와주기 '+Math.max(0,Math.ceil(S.helpUntil-now))+'분 남음</span>';
   if(S.kiosks>0)chips+='<span class="staffchip"><span class="ava" style="background:linear-gradient(135deg,#334155,#64748b)">키</span>키오스크 '+(S.kiosks-S.kioskBroken)+'대'+(S.kioskBroken?' (고장 '+S.kioskBroken+')':'')+'</span>';
-  if(!chips)chips='<span class="small mut">카운터에 아무도 없어요. 사장 혼자 응대 중입니다.</span>';
+  if(!chips)chips='<span class="small mut">카운터 비어 있음 · 사장 혼자 응대 중</span>';
   var qIcons=S.queue.slice(0,28).map(function(c){
     return '<span class="cust'+(c.wait>c.patience*0.65?" impatient":"")+'">'+ICON.user+'</span>';
   }).join("");
   if(S.queue.length>28)qIcons+='<span class="small sub">+'+(S.queue.length-28)+'명</span>';
-  if(!S.queue.length)qIcons='<span class="small mut">대기 손님이 없습니다. 여유로운 시간이에요.</span>';
+  if(!S.queue.length)qIcons='<span class="small mut">대기 손님 없음 · 여유로워요</span>';
   var cap=capacityPerMin(S);
   var waitEst=S.queue.length?Math.ceil(S.queue.length/Math.max(0.05,cap)):0;
   var seated=clamp(Math.round(S.seated||0),0,S.seats);
@@ -4108,8 +4143,7 @@ function deliveryCardHtml(){
   var dl=S.delivery;
   if(!dl||!dl.unlocked){
     return '<div class="card"><h3>배달앱 입점 <span class="tag">잠김</span></h3>'+
-     '<p class="desc" style="margin:0">카페 등급이 「'+GRADES[DELIVERY_UNLOCK_GRADE].name+'」가 되면 배달앱 입점 제안이 옵니다. '+
-     '배달은 매출을 늘려주지만 주문액의 15% 수수료와 건당 배달비 분담 '+won(DELIVERY_FEE_SHARE)+'이 붙어 마진이 얇아요.</p></div>';
+     '<p class="desc" style="margin:0">「'+GRADES[DELIVERY_UNLOCK_GRADE].name+'」부터 제안 · 매출↑, 주문액 15% 수수료 + 건당 배달비 '+won(DELIVERY_FEE_SHARE)+'</p></div>';
   }
   var status=!dl.on?"꺼짐":(S.orderStopped?"주문 중단으로 접수 중단":(S.deliveryPaused?"러시로 자동 중단 중":"접수 중"));
   return '<div class="card"><h3>배달앱 · '+status+'</h3>'+
@@ -4131,7 +4165,7 @@ function orderPolicyCardHtml(){
   var pol=S.orderPolicy||"staff";
   var btn=function(id,label){return '<button class="'+(pol===id?"on":"")+'" onclick="act(\'orderPolicy\',\''+id+'\')">'+label+'</button>';};
   return '<div class="card"><h3>주문 접수 정책</h3>'+
-   '<p class="desc">바쁠 때 알바가 신규 주문을 끊는 기준입니다. 성격에 따라 일찍 끊는 알바도, 끝까지 받는 알바도 있어요. 주문이 끊기면 배달 접수도 함께 중단됩니다.</p>'+
+   '<p class="desc">바쁠 때 주문을 끊는 기준 · 알바 성격에 따라 다름 · 끊으면 배달 접수도 중단</p>'+
    '<div class="seg">'+btn("staff","알바 재량")+btn("always","무조건 받기")+btn("limit","대기 기준")+'</div>'+
    (pol==="limit"?'<div class="row" style="justify-content:space-between;margin-top:10px"><span class="small sub">대기 손님 기준</span>'+
      '<span class="stepper"><button onclick="act(\'orderLimit\',-1)">−</button><span class="val">'+S.orderLimit+'명</span>'+
@@ -4173,7 +4207,7 @@ function menuCardHtml(){
      devCd?"시즌 신메뉴 개발 쿨다운 중":
      "시즌 신메뉴 개발 · "+won(SEASON_DEV_COST)+" ("+SEASON_DEV_DAYS+"일간 에이드·딸기라떼 인기 ↑)")+'</button>':"";
   return '<div class="card"><h3>메뉴판 · 원두</h3>'+
-   '<p class="desc">저가커피 가격대예요. 메뉴마다 원가와 인기가 다르고, 계절에 따라 잘 팔리는 메뉴가 바뀝니다. 가격은 기본가의 ±30%까지 조정할 수 있어요. 평균 객단가 <b>'+won(Math.round(avgMenuPrice(S)))+'</b> · 평균 원가 '+won(Math.round(avgMenuCost(S)))+'</p>'+
+   '<p class="desc">가격은 기본가 ±30% 조정 · 계절마다 인기 메뉴 변화 · 평균 객단가 <b>'+won(Math.round(avgMenuPrice(S)))+'</b> · 평균 원가 '+won(Math.round(avgMenuCost(S)))+'</p>'+
    rows+
    (devBtn?'<div class="row" style="margin-top:8px">'+devBtn+'</div>':"")+
    '<div class="seg" style="margin-top:10px">'+Object.keys(BEANS).map(function(k){
@@ -4194,7 +4228,7 @@ function renderHome(){
   $("tab-home").innerHTML=
    '<div id="floorBox">'+floorHtml()+'</div>'+
    '<div class="card"><h3>사장 직접 도와주기</h3>'+
-   '<p class="desc">60분 투입 — 처리 속도↑, 알바 스트레스↓·충성도↑. 다시 누르면 연장, 끝나면 30분 휴식.</p>'+
+   '<p class="desc">60분 투입 · 속도↑ 스트레스↓ 충성도↑ · 재클릭 연장, 후 30분 휴식</p>'+
    '<div class="bars" style="margin:0 0 10px"><span>사장 체력</span><div class="gauge g-fatigue"><i style="width:'+S.ownerStamina+'%"></i></div><span class="bv">'+Math.round(S.ownerStamina)+'</span></div>'+
    '<div class="row"><button class="btn primary grow" '+(canHelp?"":"disabled")+' onclick="act(\'help\')">'+
      (helping?("도와주는 중 · "+helpRemain+"분 남음"+(S.ownerStamina>=HELP_STAMINA_COST?" · 눌러서 60분 연장 (체력 20)":" · 연장 체력 부족"))
@@ -4202,7 +4236,7 @@ function renderHome(){
    '<button class="btn grow" onclick="act(\'rush\')">러시 부스트<br><span class="tiny mut">광고 · 오늘 '+adRemaining("rush_boost")+'회 남음</span></button></div></div>'+
    menuCardHtml()+
    '<div class="card" id="hoursCard"><h3>운영 시간</h3>'+
-   '<p class="desc">평일·주말을 따로 정할 수 있어요. 30분 단위, 바꾸면 다음 해당 영업일부터 적용됩니다.</p>'+
+   '<p class="desc">평일·주말 별도 설정 · 30분 단위 · 다음 해당 영업일부터 적용</p>'+
    (function(){
      var et=hoursEditTypeOf(), eh=hoursOfType(S,et);
      return '<div class="typeseg">'+["wd","we"].map(function(t){
@@ -4223,7 +4257,7 @@ function renderHome(){
      '<span class="grow"></span><span class="tiny mut">18:00~23:00</span></div>'+
      '<p class="tiny mut" style="margin:7px 0 0">오늘은 '+hourText(S.openHour)+'~'+hourText(S.closeHour)+' 영업 · '+
        hourSpanText(S.openHour,S.closeHour)+
-       (hourChanged(S)?' · 바꾼 시간은 다음 해당 영업일부터':'')+'<br>영업시간 밖 알바 근무는 계산에서 빠져요. 최소 6시간.</p>';
+       (hourChanged(S)?' · 바꾼 시간은 다음 해당 영업일부터':'')+'<br>영업시간 밖 근무는 계산 제외 · 최소 6시간</p>';
    })()+
    '<div class="statgrid" style="margin-top:10px">'+
    '<div class="stat"><div class="k">예상 인건비(오늘)</div><div class="v" style="font-size:14px">'+won(wageEst)+'</div></div>'+
@@ -4298,26 +4332,42 @@ function schedWeekHoursOf(days){
   var m=0;for(var i=0;i<7;i++)m+=intervalsMinutes((days&&days[i])||[]);return m/60;
 }
 function schedWeekHours(st){return schedWeekHoursOf(st.schedD);}
+/* 요일 칩 기본 선택 = 오늘 요일 — 편집을 열면 오늘 시간표부터 보이고 바꾼 즉시 오늘에 반영된다 */
+function schedSelOf(key){
+  var v=schedDaySel[key];
+  if(v===undefined||v===null)return schedDayIndex(dateOfDay(S).dow);
+  return clamp(+v||0,0,6);
+}
+/* 오늘 요일 시간표를 바꾸면 오늘 근무에 바로 반영 — 출결이 없거나 지각이었으면 '출근'으로 맞춘다.
+   무단 결근(absent)은 그날 사건이므로 그대로 둔다. 지난 시간의 근무·급여 기록은 건드리지 않는다. */
+function syncTodayScheduleEdit(st,dayIdx){
+  if(!st||dayIdx!==schedDayIndex(dateOfDay(S).dow))return;
+  var att=attendanceOf(st);
+  if(att&&att.status==="absent")return;
+  st.attendance={status:"ok",lateMin:0};
+}
 /* 요일 칩 + 그 요일 편집 폼 (알바·사장 공용) */
 function dayEditorHtml(scopeBase,editorId,days,sel,copyArgs,label){
   var h=hoursOfType(S,dayTypeOf((sel+1)%7));
+  var todayIdx=schedDayIndex(dateOfDay(S).dow);
   var chips='<div class="dayseg">'+DAY_NAMES.map(function(n,i){
     var has=(days[i]&&days[i].length)?1:0;
-    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+'" onclick="act(\'schedDay\',\''+scopeBase+':'+i+'\')" '+
-      'aria-pressed="'+(i===sel?"true":"false")+'">'+n+'</button>';
+    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+(i===todayIdx?" today":"")+'" onclick="act(\'schedDay\',\''+scopeBase+':'+i+'\')" '+
+      'aria-pressed="'+(i===sel?"true":"false")+'"'+(i===todayIdx?' title="'+n+'요일 · 오늘" aria-label="'+n+'요일(오늘)"':"")+'>'+n+'</button>';
   }).join("")+'</div>';
-  var body=intervalEditorHtml("d",editorId,days[sel]||[],label||DAY_NAMES[sel],h.open,h.close);
+  var note=(sel===todayIdx)?'<div class="tiny amber" style="margin:0 0 4px">오늘('+DAY_NAMES[sel]+'요일) 시간표 — 바꾸면 지금부터 바로 반영됩니다. 지난 시간은 그대로예요.</div>':"";
+  var body=intervalEditorHtml("d",editorId,days[sel]||[],(label||DAY_NAMES[sel])+(sel===todayIdx?"(오늘)":""),h.open,h.close);
   var copy='<div class="row" style="margin-top:8px;flex-wrap:wrap">'+
     '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':wd\')">평일 일괄</button>'+
     '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':we\')">주말 일괄</button>'+
     '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':all\')">전체 일괄</button></div>';
-  return chips+body+copy;
+  return chips+note+body+copy;
 }
 /* 사장 상주 카드 — 알바와 같은 톤(한 줄 요약 + [상주 시간 편집]) */
 function ownerSchedBlockHtml(){
   ensureOwnerSched(S);
   var open=schedOpenIds["owner"]===true;
-  var sel=clamp(schedDaySel["owner"]||0,0,6);
+  var sel=schedSelOf("owner");
   var wk=schedWeekHoursOf(S.ownerSchedD);
   var head='<div class="schedhead"><div class="grow"><div class="small">'+schedWeekLineOf(S.ownerSchedD)+'</div>'+
     '<div class="tiny mut">주 '+wk.toFixed(1).replace(/\.0$/,"")+'시간 상주 · 오늘 '+schedShort(ownerIntervalsForDay(S,S.day))+'</div></div>'+
@@ -4330,7 +4380,7 @@ function ownerSchedBlockHtml(){
 function schedBlockHtml(st){
   ensureSched(S,st);
   var open=schedOpenIds[st.id]===true;
-  var sel=clamp(schedDaySel[st.id]||0,0,6);
+  var sel=schedSelOf(st.id);
   var wk=schedWeekHours(st);
   var ex=(S.examLeave&&S.examLeave.staffId===st.id)?S.examLeave:null;
   var exTxt="";
@@ -4345,19 +4395,21 @@ function schedBlockHtml(st){
     '<div class="tiny mut">주 '+wk.toFixed(1).replace(/\.0$/,"")+'시간'+(wk>=15?' · 주휴수당 대상':' · 주휴수당 없음')+'</div>'+
     (exTxt?'<div class="tiny amber">'+exTxt+'</div>':"")+'</div>'+
     '<button class="btn sm" onclick="act(\'schedOpen\',\''+st.id+'\')">'+(open?"접기":"시간표 편집")+'</button></div>';
-  if(!open)return '<div class="schedbox">'+head+'</div>';
+  if(!open)return '<div class="schedbox" id="schedBox-'+st.id+'">'+head+'</div>';
   var h=hoursOfType(S,dayTypeOf((sel+1)%7));
+  var todayIdx=schedDayIndex(dateOfDay(S).dow);
   var chips='<div class="dayseg">'+DAY_NAMES.map(function(n,i){
     var has=(st.schedD[i]&&st.schedD[i].length)?1:0;
-    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+'" onclick="act(\'schedDay\',\''+st.id+':'+i+'\')" '+
-      'aria-pressed="'+(i===sel?"true":"false")+'">'+n+'</button>';
+    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+(i===todayIdx?" today":"")+'" onclick="act(\'schedDay\',\''+st.id+':'+i+'\')" '+
+      'aria-pressed="'+(i===sel?"true":"false")+'"'+(i===todayIdx?' title="'+n+'요일 · 오늘" aria-label="'+n+'요일(오늘)"':"")+'>'+n+'</button>';
   }).join("")+'</div>';
-  var body=intervalEditorHtml("d",st.id+":"+sel,st.schedD[sel]||[],DAY_NAMES[sel],h.open,h.close);
+  var note=(sel===todayIdx)?'<div class="tiny amber" style="margin:0 0 4px">오늘('+DAY_NAMES[sel]+'요일) 시간표 — 바꾸면 지금부터 바로 반영됩니다. 지난 시간은 그대로예요.</div>':"";
+  var body=intervalEditorHtml("d",st.id+":"+sel,st.schedD[sel]||[],DAY_NAMES[sel]+(sel===todayIdx?"(오늘)":""),h.open,h.close);
   var copy='<div class="row" style="margin-top:8px;flex-wrap:wrap">'+
     '<button class="presetbtn" onclick="act(\'schedCopy\',\''+st.id+':'+sel+':wd\')">평일 일괄</button>'+
     '<button class="presetbtn" onclick="act(\'schedCopy\',\''+st.id+':'+sel+':we\')">주말 일괄</button>'+
     '<button class="presetbtn" onclick="act(\'schedCopy\',\''+st.id+':'+sel+':all\')">전체 일괄</button></div>';
-  return '<div class="schedbox">'+head+chips+body+copy+'</div>';
+  return '<div class="schedbox" id="schedBox-'+st.id+'">'+head+chips+note+body+copy+'</div>';
 }
 function presetNameOf(ivs,openH,closeH){
   openH=(openH===undefined)?(S.openHour||7):openH; closeH=(closeH===undefined)?(S.closeHour||22):closeH;
@@ -4424,7 +4476,7 @@ function renderStaff(){
   var tlMax=Math.max(2,tl.reduce(function(m,c){return Math.max(m,c.count);},0));
   html+='<div class="card"><h3>오늘 시간대별 근무 인원</h3>'+
    tl.map(function(c){
-     return '<div class="tlrow'+(c.vacant?" vac":"")+'"><span class="th">'+fmtClock(c.start)+'</span>'+
+     return '<div class="tlrow'+(c.vacant?" vac":"")+(c.end<=S.clockMin?" past":(S.clockMin>=c.start?" now":""))+'"'+(c.end<=S.clockMin?' title="지난 시간"':(S.clockMin>=c.start?' title="지금 시간"':""))+'>'+'<span class="th">'+fmtClock(c.start)+'</span>'+
       '<span class="tlbar"><i style="width:'+Math.round(c.count/tlMax*100)+'%"></i></span>'+
       '<span class="tc '+(c.vacant?"bad":"")+'">알바 '+c.staff+'명'+(c.owner?" +사장":"")+
       (c.vacant?" · 공석":"")+'</span></div>';
@@ -4537,10 +4589,11 @@ function renderFacility(){
 /* ---------- 렌더: 재고 탭 ---------- */
 function renderStock(){
   var cap=warehouseCap(S);
-  var html='<div class="sec-title">재고 · 발주<small>음료 한 잔마다 원두·우유·시럽·컵이 소모됩니다. 우유는 3일, 디저트는 2일이 지나면 폐기돼요. 원두는 오래 두면 신선도가 떨어집니다.</small></div>';
+  var html='<div class="sec-title">재고 · 발주<small>우유 3일·디저트 2일 지나면 폐기 · 원두는 오래 두면 신선도↓</small></div>'+
+   '<p class="tiny mut" style="margin:-4px 2px 8px">일반 발주는 약 4시간, 긴급 발주는 15분 뒤 도착(긴급 단가 35%↑)</p>';
   var byStaff=delegateStaff(S);
   html+='<div class="card"><h3>발주 담당</h3>'+
-   '<p class="desc">자동 발주를 맡길 사람을 정하세요. 꼼꼼한 사람은 적정 수량을, 베테랑은 거래처 할인까지 받아오지만, 느긋하거나 자유분방한 사람은 발주를 깜빡하거나 과하게 시킬 수 있어요. 담당이 결근·퇴사하면 자동 발주가 멈춥니다.</p>'+
+   '<p class="desc">꼼꼼·베테랑은 정확·할인, 느긋·자유분방은 누락·과발주 · 결근·퇴사 시 자동 발주 중단</p>'+
    '<select onchange="act(\'delegate\',this.value)" aria-label="발주 담당 지정">'+
    '<option value="owner"'+(!byStaff?" selected":"")+'>사장 직접 챙기기</option>'+
    S.staff.map(function(st){
@@ -4565,8 +4618,8 @@ function renderStock(){
      (out?' <span class="tag bad">소진</span>':low?' <span class="tag amber">부족</span>':"")+'</h3>'+
      '<b class="num" style="font-size:16px;color:'+(out||low?"var(--bad)":"var(--amber2)")+'">'+fmt(qty)+it.unit+'</b></div>'+
      '<div class="stockbar'+(low?" low":"")+'"><i style="width:'+pct+'%"></i></div>'+
-     '<div class="small sub">적정 재고 '+fmt(it.par)+it.unit+' · 창고 상한 '+fmt(cap)+it.unit+
-     (pend?' · 입고 예정 '+fmt(pend)+it.unit:"")+' · 단가 '+won(it.unitPrice)+'/'+it.unit+
+     '<div class="small sub">적정 '+fmt(it.par)+' · 상한 '+fmt(cap)+
+     (pend?' · 입고 예정 '+fmt(pend)+it.unit:"")+' · '+won(it.unitPrice)+'/'+it.unit+
      (shelfNote?' · '+shelfNote:"")+'</div>'+
      '<div class="orderbtns">'+orderBtns+
      '<button class="btn sm danger" '+(S.cash<rushCost?"disabled":"")+' onclick="act(\'orderRush\',\''+id+'\')">긴급 중량<br><span class="tiny mut">'+won(rushCost)+' · 15분</span></button></div>'+
@@ -4576,13 +4629,13 @@ function renderStock(){
        '<span class="val">'+fmt(cfg.threshold)+'</span><button onclick="act(\'autoThresh\',\''+id+'\',1)">+</button></span>'+
      '<span>목표</span><span class="stepper"><button onclick="act(\'autoTarget\',\''+id+'\',-1)">−</button>'+
        '<span class="val">'+fmt(cfg.target)+'</span><button onclick="act(\'autoTarget\',\''+id+'\',1)">+</button></span></div>'+
-     '<p class="tiny mut" style="margin:6px 0 0">일반 발주는 약 4시간 뒤, 긴급 발주는 15분 뒤 도착하고 단가가 35% 비싸요.</p></div>';
+     '</div>';
   }).join("");
   var whNext=WAREHOUSES[(S.warehouse||0)+1];
   html+='<div class="card"><h3>창고 · '+WAREHOUSES[S.warehouse||0].name+'</h3>'+
-   '<p class="desc">품목별 최대 재고 '+fmt(cap)+'까지 보관할 수 있습니다. 창고가 크면 한 번에 많이 시킬 수 있지만, 우유·디저트는 유통기한 때문에 과다 재고가 폐기로 이어져요.</p>'+
+   '<p class="desc">품목별 최대 '+fmt(cap)+' 보관 · 우유·디저트는 과다 재고 시 폐기</p>'+
    (whNext?'<button class="btn primary block" '+(S.cash<whNext.cost?"disabled":"")+' onclick="act(\'warehouse\')">'+
-     whNext.name+'로 확장 (상한 '+fmt(whNext.cap)+') · '+won(whNext.cost)+'</button>'
+     whNext.name+' (상한 '+fmt(whNext.cap)+') · '+won(whNext.cost)+'</button>'
      :'<p class="desc" style="margin:0">최대 창고입니다.</p>')+'</div>';
   if(S.orders&&S.orders.length){
     html+='<div class="card"><h3>입고 예정</h3>'+S.orders.map(function(o){
@@ -4600,7 +4653,7 @@ function renderManage(){
   html+='<div class="card"><h3>카페 등급 · '+GRADES[S.grade].name+'</h3>';
   if(next){
     var repP=clamp(S.rep/next.rep*100,0,100), cumP=clamp(S.cumProfit/next.cum*100,0,100);
-    html+='<p class="desc">다음 등급 「'+next.name+'」까지 평판과 누적 순이익 조건을 모두 채워야 합니다. 등급이 오르면 손님이 늘지만 임대료도 함께 올라요.</p>'+
+    html+='<p class="desc">「'+next.name+'」까진 평판·누적 순이익 모두 충족 · 등급↑ 시 손님↑ 임대료↑</p>'+
      '<div class="bars" style="margin:0"><span>평판</span><div class="gauge g-rep"><i style="width:'+repP+'%"></i></div><span class="bv">'+Math.round(S.rep)+' / '+next.rep+'</span>'+
      '<span>누적 순이익</span><div class="gauge g-rep"><i style="width:'+cumP+'%"></i></div><span class="bv">'+fmt(S.cumProfit)+' / '+fmt(next.cum)+'</span></div>';
   }else html+='<p class="desc">최고 등급에 도달했습니다. 이제 지점을 늘려 브랜드를 키워 보세요.</p>';
@@ -4609,7 +4662,7 @@ function renderManage(){
    '<div class="kv"><span class="k">지금까지 서빙 / 이탈</span><span class="v">'+S.totalServed+'명 / '+S.totalLeft+'명</span></div></div>';
   var bc=branchCost(S.branches), canBranch=S.grade>=2;
   html+='<div class="card"><h3>'+(S.branches?("지점 "+S.branches+"곳 운영 중"):"2호점 오픈")+'</h3>'+
-   '<p class="desc">초기화 없이 본점 운영이 그대로 이어집니다. 지점은 본점 일일 순이익의 55%를 지점 수익으로 더해 줍니다(적자일 때는 지점도 함께 흔들립니다). 핫플레이스 등급부터 열 수 있어요.</p>'+
+   '<p class="desc">본점 운영 유지 · 지점은 본점 일일 순이익의 55% 추가(적자 시 함께 흔들림)</p>'+
    '<button class="btn primary block" '+((!canBranch||S.cash<bc)?"disabled":"")+' onclick="act(\'branch\')">'+
    (!canBranch?"핫플레이스 등급부터 가능해요":(S.branches+2)+"호점 오픈 · "+won(bc))+'</button></div>';
   if(S.loan>0)
@@ -4618,20 +4671,27 @@ function renderManage(){
      '<div class="row"><button class="btn grow" '+(S.cash<1000000?"disabled":"")+' onclick="act(\'repay\',1000000)">100만 원 상환</button>'+
      '<button class="btn grow" '+(S.cash<S.loan?"disabled":"")+' onclick="act(\'repay\',0)">전액 상환</button></div></div>';
   html+='<div class="card"><h3>카페 이름 · '+esc(cafeNameOf(S))+'</h3>'+
-   '<p class="desc">간판을 바꾸려면 교체 비용 '+won(CAFE_RENAME_COST)+'이 들어요. 이름은 HUD·정산·리뷰·공유 문구에 반영됩니다.</p>'+
+   '<p class="desc">이름은 HUD·정산·리뷰·공유 문구에 반영</p>'+
    '<button class="btn block" onclick="act(\'renameCafe\')">카페 이름 바꾸기 · 간판 교체 '+won(CAFE_RENAME_COST)+'</button></div>';
   var todayStr=new Date().toDateString(), reward=150000+S.grade*100000+S.branches*50000;
-  html+='<div class="card"><h3>일일 보상</h3><p class="desc">매일 한 번, 운영 지원금 '+won(reward)+'을 받을 수 있습니다.</p>'+
+  html+='<div class="card"><h3>일일 보상</h3><p class="desc">매일 1회 운영 지원금 '+won(reward)+'</p>'+
    '<button class="btn primary block" '+(S.dailyRewardDay===todayStr?"disabled":"")+' onclick="act(\'dailyReward\')">'+
    (S.dailyRewardDay===todayStr?"오늘 보상을 받았어요":"운영 지원금 받기")+'</button></div>';
   html+=fixedCardHtml()+promoCardHtml();
-  html+='<div class="card"><h3>업적 '+Object.keys(S.achievements).length+' / '+ACHIEVEMENTS.length+'</h3>'+
-   ACHIEVEMENTS.map(function(a){
-     var done=!!S.achievements[a.id];
-     return '<div class="ach'+(done?" done":"")+'"><div class="ic">'+ICON.trophy+'</div>'+
+  var achDone=ACHIEVEMENTS.filter(function(a){return !!S.achievements[a.id];});
+  var achMiss=ACHIEVEMENTS.filter(function(a){return !S.achievements[a.id];});
+  html+='<div class="card"><h3>업적 '+achDone.length+' / '+ACHIEVEMENTS.length+'</h3>'+
+   achDone.map(function(a){
+     return '<div class="ach done"><div class="ic">'+ICON.trophy+'</div>'+
       '<div class="grow"><b>'+a.name+'</b><div class="small mut">'+a.desc+'</div></div>'+
-      (done?'<span class="tag amber">Day '+S.achievements[a.id]+' 달성</span>':'<span class="tag">미달성</span>')+'</div>';
-   }).join("")+'</div>';
+      '<span class="tag amber">Day '+S.achievements[a.id]+' 달성</span></div>';
+   }).join("")+
+   (achMiss.length?'<details class="ach-more"><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--sub)">미달성 업적 '+achMiss.length+'개 보기</summary>'+
+     achMiss.map(function(a){
+       return '<div class="ach"><div class="ic">'+ICON.trophy+'</div>'+
+        '<div class="grow"><b>'+a.name+'</b><div class="small mut">'+a.desc+'</div></div>'+
+        '<span class="tag">미달성</span></div>';
+     }).join("")+'</details>':"")+'</div>';
   html+='<div class="card"><h3>결과 공유</h3><p class="desc">지금 카페의 성과를 한 줄로 공유해 보세요.</p>'+
    '<button class="btn block" onclick="act(\'share\')">성과 공유하기</button></div>';
   html+='<div class="card"><h3>다른 게임도 해보기</h3><div class="linkgrid">'+
@@ -4639,11 +4699,11 @@ function renderManage(){
      return '<a href="'+g.url+'" target="_blank" rel="noopener">'+g.name+'<small>'+g.desc+'</small></a>';
    }).join("")+'</div></div>';
   html+='<div class="card"><h3>카페 사장 키우기 소개</h3>'+
-   '<p class="desc" style="margin:0">제작자가 실제 카페를 운영한 경험을 바탕으로 만들었습니다. 알바 면접에서 성실을 확인하는 일, 피크 시간대에 맞춰 스케줄을 짜는 일, 인건비와 키오스크 유지비를 저울질하는 일, 운영시간을 늘릴지 줄일지 고민하는 일까지 — 사장이 매일 마주치는 판단들을 게임에 담았어요. 접속하지 않은 동안에도 카페는 돌아갑니다.</p></div>';
-  html+='<div class="card"><h3>데이터</h3><p class="desc">진행 상황은 자동 저장되어 이어서 플레이할 수 있습니다.</p>'+
+   '<p class="desc" style="margin:0">제작자의 실제 카페 운영 경험을 바탕으로 면접·스케줄·인건비·키오스크·운영시간 판단을 담았습니다. 접속하지 않아도 카페는 돌아갑니다.</p></div>';
+  html+='<div class="card"><h3>데이터</h3><p class="desc">진행 상황은 자동 저장 · 이어서 플레이 가능</p>'+
    '<div class="row"><button class="btn grow" onclick="act(\'save\')">지금 저장</button>'+
    '<button class="btn danger grow" onclick="act(\'reset\')">처음부터</button></div>'+
-   '<p class="tiny mut" style="margin:8px 0 0">처음부터 시작해도 업적과 만난 특별 손님 기록은 유지됩니다.</p></div>';
+   '<p class="tiny mut" style="margin:8px 0 0">처음부터 해도 업적·특별 손님 기록은 유지됩니다.</p></div>';
   $("tab-manage").innerHTML=html;
 }
 
@@ -4654,7 +4714,7 @@ function fixedCardHtml(){
   var fx=fixedCostsDaily(S),dt=dateOfDay(S);
   var ledCost=800000;
   var html='<div class="card"><h3>고정비 · '+dt.month+'월 '+dt.date+'일 ('+seasonName(dt.season)+')</h3>'+
-   '<p class="desc">임대료 외에 전기·수도·가스·통신·보험/렌탈료가 매일 일할로 정산됩니다. 전기세는 여름 냉방과 겨울 난방 때 크게 늘고, 운영시간이 길수록 공과금도 늘어요. 월말에는 고지서로 한 달 합계를 알려드립니다.</p>'+
+   '<p class="desc">전기·수도·가스·통신·보험/렌탈 일할 정산 · 여름·겨울·긴 영업시간일수록↑ · 월말 합계 고지</p>'+
    '<div class="kv"><span class="k">임대료 (월 '+fmt(GRADES[S.grade].rentMonthly)+'원 일할)</span><span class="v">'+won(fx.rent)+'</span></div>'+
    '<div class="kv"><span class="k">전기세'+(fx.season==="summer"?" (냉방)":fx.season==="winter"?" (난방)":"")+'</span><span class="v">'+won(fx.electric)+'</span></div>'+
    '<div class="kv"><span class="k">수도세</span><span class="v">'+won(fx.water)+'</span></div>'+
@@ -4679,7 +4739,7 @@ function promoCardHtml(){
   var pr=S.promo, couponOn=promoCouponActive(S), evOn=promoEventActive(S);
   var evCost=promoEventCost(S), evCd=Math.max(0,(pr.eventCooldownUntilDay||0)-S.day);
   var html='<div class="card"><h3>쿠폰 · 행사</h3>'+
-   '<p class="desc">행사는 단기 유입과 마진을 맞바꾸는 선택입니다. 재고와 인원이 부족한 날 열면 대기·품절로 리뷰가 나빠질 수 있어요. 할인 손실과 행사 비용은 정산에 표시됩니다.</p>'+
+   '<p class="desc">유입↑·마진↓ · 재고·인원 부족 시 대기·품절로 리뷰↓ · 비용은 정산 표시</p>'+
    '<div class="kv"><span class="k">스탬프 쿠폰 (10잔 모으면 1잔 무료)</span><span class="v">'+
      (pr.stampOn?("적립 중 · "+pr.stamps+" / 10"+(pr.freeNext?" · 다음 잔 무료":"")):"꺼짐")+'</span></div>'+
    '<div class="row" style="margin:8px 0"><button class="toggle'+(pr.stampOn?" on":"")+'" onclick="act(\'stampToggle\')">'+
@@ -4696,7 +4756,7 @@ function promoCardHtml(){
    '<div class="small sub" style="margin:12px 0 2px">기념 행사 · 하루 유입 대폭 증가, 쿨다운 7일</div>'+
    '<button class="btn primary block" '+((evOn||evCd>0||S.cash<evCost)?"disabled":"")+' onclick="act(\'promoEvent\')">'+
      (evOn?"기념 행사 진행 중":evCd>0?("다음 행사까지 "+evCd+"일"):"기념 행사 열기 · 비용 "+won(evCost))+'</button>'+
-   '<p class="tiny mut" style="margin:8px 0 0">행사는 오전에 여는 게 좋아요. 피크 인원과 재고를 먼저 확인하세요.</p></div>';
+   '<p class="tiny mut" style="margin:8px 0 0">오전에 열고 피크 인원·재고를 먼저 확인하세요</p></div>';
   return html;
 }
 /* ---------- 렌더: 리뷰 탭 ---------- */
@@ -5182,6 +5242,8 @@ function act(name,a,b){
   if(name==="tab"){uiTab=a;
     if(a==="review"){ensureReviewPromo(S);S.reviewUnread=0;
       S.reviews.forEach(function(r){r.read=true;});saveNow();}
+    if(a==="staff"&&vacancyIntervals(S).length)
+      autoPause("오늘 공석 구간이 있어 시간을 멈췄어요. 시간표를 조정한 뒤 ▶ 재개를 누르세요.");
     renderAll();window.scrollTo(0,0);return;}
   if(name==="menuPrice"){
     ensureMenus(S);
@@ -5243,6 +5305,10 @@ function act(name,a,b){
     var ux=isOwner?null:S.staff.filter(function(x){return x.id===uid;})[0];
     if(!isOwner&&!ux)return;
     var ukey=isOwner?"owner":ux.id;
+    if(name==="schedDay"||!schedOpenIds[ukey])
+      autoPause("시간표 편집 — 시간을 멈췄어요. 바꾼 뒤 ▶ 재개를 누르면 이어집니다.");
+    if(schedDaySel[ukey]===undefined||schedDaySel[ukey]===null)
+      schedDaySel[ukey]=schedDayIndex(dateOfDay(S).dow);   /* 첫 열기 기본 선택 = 오늘 요일 */
     if(name==="schedDay"){
       schedDaySel[ukey]=clamp(+ua[1]||0,0,6);
       schedOpenIds[ukey]=true;
@@ -5260,12 +5326,11 @@ function act(name,a,b){
     var targets=where==="wd"?[0,1,2,3,4]:(where==="we"?[5,6]:[0,1,2,3,4,5,6]);
     targets.forEach(function(i){days[i]=cloneIvs(days[src]);});
     if(isOwnerCopy)ensureOwnerSched(S);else ensureSched(S,cst);
-    if(!isOwnerCopy&&targets.indexOf(schedDayIndex(dateOfDay(S).dow))>=0&&!attendanceOf(cst)&&
-       schedIntervalsForDay(S,cst,S.day).length)
-      cst.attendance=attendanceRoll(cst.diligence,Math.random,
-        {person:cst,hours:intervalsMinutes(schedIntervalsForDay(S,cst,S.day))/60});
+    var copyToday=targets.indexOf(schedDayIndex(dateOfDay(S).dow))>=0;
+    if(!isOwnerCopy&&copyToday) syncTodayScheduleEdit(cst,schedDayIndex(dateOfDay(S).dow));
     toast((isOwnerCopy?"사장 상주":cst.name+" 님")+" "+(where==="wd"?"평일":where==="we"?"주말":"월~일")+
-      " 시간을 "+DAY_NAMES[src]+"요일과 같게 맞췄어요 · "+schedShort(days[src]));
+      " 시간을 "+DAY_NAMES[src]+"요일과 같게 맞췄어요 · "+schedShort(days[src])+
+      (copyToday?" · 오늘 바로 반영":""));
   }
   if(name==="schedPreset"||name==="schedStep"||name==="schedAdd"||name==="schedDel"){
     var parts=String(a).split(":"), scope=parts[0], rest=parts.slice(1).join(":");
@@ -5319,11 +5384,13 @@ function act(name,a,b){
     }
     setIvs(ivs);
     var nowIvs=getIvs();
-    toast(who+": "+schedSummary(nowIvs)+((!isOwnerDay&&target&&!nowIvs.length)?" (휴무)":""));
-    if(!isOwnerDay&&target&&nowIvs.length&&!attendanceOf(target)&&
-       schedIntervalsForDay(S,target,S.day).length)
-      target.attendance=attendanceRoll(target.diligence,Math.random,
-        {person:target,hours:intervalsMinutes(schedIntervalsForDay(S,target,S.day))/60});
+    var todayIdx=schedDayIndex(dateOfDay(S).dow), todayNote="";
+    if(!isOwnerDay&&target){
+      var preAtt=attendanceOf(target);
+      syncTodayScheduleEdit(target,dayIdx);
+      if(dayIdx===todayIdx) todayNote=(preAtt&&preAtt.status==="absent")?" · 오늘은 무단 결근 상태":" · 오늘 바로 반영";
+    }else if(isOwnerDay&&dayIdx===todayIdx) todayNote=" · 오늘 바로 반영";
+    toast(who+": "+schedSummary(nowIvs)+((!isOwnerDay&&target&&!nowIvs.length)?" (휴무)":"")+todayNote);
   }
   if(name==="rush"){
     if(now<S.rushUntil){toast("이미 러시 부스트가 적용 중이에요.");return;}
@@ -5634,7 +5701,20 @@ function vacancyWarnModal(ev){
    '<div class="mbody"><p>'+esc(ev.msg)+'</p>'+
    '<p class="small sub">공석이면 그 시간부터 임시 휴업해 손님·배달을 받지 못하고, 고정비는 그대로 나갑니다. 자주 닫으면 영업 신뢰도가 떨어져 이후 손님도 줄어요.</p></div>'+
    choiceBtns(["알바 스케줄 조정하러 가기","사장 상주 켜기","사장 도와주기 투입","키오스크에 맡기기"],0),
-   [function(){uiTab="staff";renderAll();},
+   [function(){
+      uiTab="staff";
+      /* 공석 직전까지 근무하는 알바의 오늘 시간표 편집을 바로 펼친다 */
+      var pickSt=null;
+      S.staff.forEach(function(st){
+        if(pickSt)return;
+        if(schedIntervalsForDay(S,st,S.day).some(function(iv){return iv.start<ev.start&&iv.end>=ev.start;}))pickSt=st;
+      });
+      if(!pickSt&&S.staff.length)pickSt=S.staff[0];
+      if(pickSt){schedDaySel[pickSt.id]=schedDayIndex(dateOfDay(S).dow);schedOpenIds[pickSt.id]=true;}
+      renderAll();
+      var box=pickSt?document.getElementById("schedBox-"+pickSt.id):null;
+      if(box)setTimeout(function(){box.scrollIntoView({block:"center"});},30);
+    },
     function(){
       ensureOwnerSched(S);
       S.ownerSchedD=S.ownerSchedD.map(function(list){
@@ -5670,8 +5750,14 @@ function handleEvents(events){
     else if(ev.type==="leaveNotice")leaveNoticeModal(ev.staffId);
     else if(ev.type==="lifeQuit")lifeQuitModal(ev.staff,ev.reason);
     else if(ev.type==="firstNoShow")firstNoShowModal(ev.staff,ev.refund);
-    else if(ev.type==="vacancyWarn")vacancyWarnModal(ev);
-    else if(ev.type==="incident")incidentModal(ev);
+    else if(ev.type==="vacancyWarn"){
+      autoPause("카운터 공석 예고 — 시간을 멈췄어요. 스케줄을 조정한 뒤 ▶ 재개를 누르세요.");
+      vacancyWarnModal(ev);
+    }
+    else if(ev.type==="incident"){
+      if(ev.key==="vacancy"||ev.key==="absent")autoPause("알바 공석 — 시간을 멈췄어요. 스케줄을 조정한 뒤 ▶ 재개를 누르세요.");
+      incidentModal(ev);
+    }
     else if(ev.type==="stressCritical"){
       var st=S.staff.filter(function(s){return s.id===ev.staffId;})[0];
       if(st)toast(st.name+" 님이 한계에 가까워요. 도와주거나 인원을 늘려 주세요.");
@@ -5931,9 +6017,10 @@ const AdBridge = (function () {
   // ---------- 원스토어 전면(인터스티셜) — 후반부 등급 승급일 2회만 ----------
   // 2026-12-16: 전면광고는 초반에 뜨면 이탈이 크다 → 원스토어 빌드 + 후반부 등급
   // (브랜드 카페 grade 3 · 프랜차이즈 본점 grade 4) 승급일 정산에서 등급당 1회만 요청한다.
-  // 180초 쿨다운 · 로컬 날짜 기준 하루 3회 상한은 안전장치로 유지.
-  const INT_GATE = { grades: [3, 4], minGapMs: 180000, dailyCap: 3, key: "cafeOwnerInt.v1" };
+  // 2026-12-20: 더 늦춤 — 게임 시작 후 5분(300초) 보호 · 300초 쿨다운 · 하루 2회 상한.
+  const INT_GATE = { grades: [3, 4], minSessionMs: 300000, minGapMs: 300000, dailyCap: 2, key: "cafeOwnerInt.v1" };
   const intMem = { last: 0, date: "", count: 0, grades: [] };
+  const intSessionStart = Date.now();
 
   function intLoad() {
     let raw = null, usable = false;
@@ -5966,6 +6053,7 @@ const AdBridge = (function () {
       if (!b || typeof b.showInterstitial !== "function") return false;
       if (b.isSupported && !b.isSupported("interstitial")) return false;
       if (!onestorePlacement("interstitial")) return false;
+      if (Date.now() - (Number(window.__cafeIntSessionStart) || intSessionStart) < INT_GATE.minSessionMs) return false;   // 게임 시작 후 5분 보호
       const st = intLoad();
       const today = intDayKey();
       if (st.date !== today) { st.count = 0; }
@@ -6100,7 +6188,8 @@ const AdBridge = (function () {
   return { init: init, showRewarded: showRewarded, isOnestore: isOnestore, isLimited: isLimited,
            markLimited: markLimited, env: envName,
            interstitialCan: interstitialCan, interstitialOnGrade: interstitialOnGrade,
-           intMilestones: INT_GATE.grades };
+           intMilestones: INT_GATE.grades, intMinSessionMs: INT_GATE.minSessionMs,
+           intMinGapMs: INT_GATE.minGapMs, intDailyCap: INT_GATE.dailyCap };
 })();
 window.AdBridge = AdBridge;   // 게임 본문은 window.AdBridge.showRewarded(placement) 계약을 쓴다
 

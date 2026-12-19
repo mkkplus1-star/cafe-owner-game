@@ -114,6 +114,17 @@ CSS_EXTRA = """
   .site-foot a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
 """
 
+FOLD_CSS = r"""<style id="cross-promo-fold-2026-12-20">/* 하단 '다른 게임' 링크 접기(2026-12-20): 기본 1줄 칩(약 38px)로 두고 누르면 펼침 */
+details.cross-promo-fold{display:block;text-align:center;font-size:12px!important;line-height:1.35!important;padding:6px 0 0!important;margin:0 auto!important;color:#94a3b8}
+details.cross-promo-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:4px 14px;border:1px solid rgba(148,163,184,.45);border-radius:999px;background:rgba(15,23,42,.55);color:#94a3b8;font-size:12px;font-weight:700;line-height:1.2;user-select:none}
+details.cross-promo-fold>summary::-webkit-details-marker{display:none}
+details.cross-promo-fold>summary::marker{content:""}
+details.cross-promo-fold[open]>summary{color:#cbd5e1;border-color:rgba(148,163,184,.65)}
+details.cross-promo-fold .cross-promo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:7px;padding:0 2px}
+details.cross-promo-fold .cross-promo-row a{display:inline-block;padding:2px 9px!important;margin:0!important;font-size:11px!important;line-height:1.5!important;border:1px solid rgba(148,163,184,.45)!important;border-radius:999px;text-decoration:none!important;white-space:nowrap;color:#cbd5e1}
+details.cross-promo-fold+.site-foot{margin-top:6px!important;font-size:10.5px!important;line-height:1.5!important}
+</style>"""
+
 BODY_TOP_AD = """<div id="app">
   <!-- 상단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
   <div class="ad-slot" id="ad-top" role="complementary" aria-label="광고"></div>
@@ -122,7 +133,11 @@ BODY_TOP_AD = """<div id="app">
 BODY_BOTTOM_AD = """    <section class="tabpage" id="tab-review"></section>
     <!-- 하단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
     <div class="ad-slot" id="ad-bottom" role="complementary" aria-label="광고"></div>
-    <p class="site-foot">다른 게임 · <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a><br><a href="./privacy.html">개인정보처리방침</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener">웹게임 모음</a> · <a href="./en/" hreflang="en">English</a></p>
+    <details class="cross-promo cross-promo-fold">
+      <summary>🎮 다른 게임 보기 (5종)</summary>
+      <div class="cross-promo-row"><a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a><a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a><a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a><a href="https://mkkplus1-star.github.io/human-or-ai-game/" target="_blank" rel="noopener">인간인가 AI인가</a><a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener">충신이냐 역적이냐: 2000년 가문 키우기</a></div>
+    </details>
+    <p class="site-foot"><a href="./privacy.html">개인정보처리방침</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener">웹게임 모음</a> · <a href="./en/" hreflang="en">English</a></p>
   </main>"""
 
 # 게임 init() 끝에 GA4 game_start 를 넣는다(게임 로직 무관, 한 줄).
@@ -249,9 +264,10 @@ const AdBridge = (function () {
   // ---------- 원스토어 전면(인터스티셜) — 후반부 등급 승급일 2회만 ----------
   // 2026-12-16: 전면광고는 초반에 뜨면 이탈이 크다 → 원스토어 빌드 + 후반부 등급
   // (브랜드 카페 grade 3 · 프랜차이즈 본점 grade 4) 승급일 정산에서 등급당 1회만 요청한다.
-  // 180초 쿨다운 · 로컬 날짜 기준 하루 3회 상한은 안전장치로 유지.
-  const INT_GATE = { grades: [3, 4], minGapMs: 180000, dailyCap: 3, key: "cafeOwnerInt.v1" };
+  // 2026-12-20: 더 늦춤 — 게임 시작 후 5분(300초) 보호 · 300초 쿨다운 · 하루 2회 상한.
+  const INT_GATE = { grades: [3, 4], minSessionMs: 300000, minGapMs: 300000, dailyCap: 2, key: "cafeOwnerInt.v1" };
   const intMem = { last: 0, date: "", count: 0, grades: [] };
+  const intSessionStart = Date.now();
 
   function intLoad() {
     let raw = null, usable = false;
@@ -284,6 +300,7 @@ const AdBridge = (function () {
       if (!b || typeof b.showInterstitial !== "function") return false;
       if (b.isSupported && !b.isSupported("interstitial")) return false;
       if (!onestorePlacement("interstitial")) return false;
+      if (Date.now() - (Number(window.__cafeIntSessionStart) || intSessionStart) < INT_GATE.minSessionMs) return false;   // 게임 시작 후 5분 보호
       const st = intLoad();
       const today = intDayKey();
       if (st.date !== today) { st.count = 0; }
@@ -418,7 +435,8 @@ const AdBridge = (function () {
   return { init: init, showRewarded: showRewarded, isOnestore: isOnestore, isLimited: isLimited,
            markLimited: markLimited, env: envName,
            interstitialCan: interstitialCan, interstitialOnGrade: interstitialOnGrade,
-           intMilestones: INT_GATE.grades };
+           intMilestones: INT_GATE.grades, intMinSessionMs: INT_GATE.minSessionMs,
+           intMinGapMs: INT_GATE.minGapMs, intDailyCap: INT_GATE.dailyCap };
 })();
 window.AdBridge = AdBridge;   // 게임 본문은 window.AdBridge.showRewarded(placement) 계약을 쓴다
 
@@ -459,7 +477,7 @@ def main() -> int:
     html = must_replace(html, HEAD_OLD, HEAD_EXTRA, "head")
 
     # 2) 광고 자리 CSS (게임 CSS 끝에 추가)
-    html = must_replace(html, "</style>\n</head>", CSS_EXTRA + "</style>\n</head>", "style")
+    html = must_replace(html, "</style>\n</head>", CSS_EXTRA + FOLD_CSS + "</style>\n</head>", "style")
 
     # 3) 상단 광고 자리 (앱 맨 위, HUD 앞)
     html = must_replace(

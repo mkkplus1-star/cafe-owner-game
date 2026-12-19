@@ -9,7 +9,8 @@ import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk
 
 // 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급된 상용 ID (2026-12-17 발급분).
 // 보상형 3종(offline_double · hire_refresh · rush_boost)은 리워드 지면 1개를 공용으로 쓴다(시청 1회 = 노출 1회).
-// 힌트: interstitial 은 후반부 등급(브랜드 카페·프랜차이즈 본점) 승급일 정산에만 최대 1회씩 노출.
+// 힌트: interstitial 은 게임 내 7일마다(첫 노출은 시작 5분 경과·Day 7 이후) 일일 정산 팝업이 닫힌 뒤,
+//       300초 간격·하루 2회 상한으로만 노출.
 const PLACEMENTS = {
   offline_double: "xAAAU-D7HW-XQDH-YP7B",
   hire_refresh: "xAAAU-D7HW-XQDH-YP7B",

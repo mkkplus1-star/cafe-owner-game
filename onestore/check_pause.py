@@ -260,23 +260,44 @@ def run_view(p, label, url, width, height, shot, extra_shot=None, reload_check=F
     dismiss_modals(pg, 10)          # 스케줄 변경으로 뜬 게임 안내 모달 정리(정상 동작)
     pre_resume = pg.evaluate(SNAP_JS)["clockMin"]
     # 클릭과 같은 순간에 시계를 읽어, 재개 후 흐른 시간이 섞이지 않게 한다.
-    st_r = pg.evaluate("""() => {
+    st_click = pg.evaluate("""() => {
       document.getElementById('pauseBtn').click();
       return { paused: !!window.paused, clockMin: S.clockMin, served: S.today.served,
                fatigue: S.staff.map(s => +(s.fatigue || 0).toFixed(4)),
                stress: S.staff.map(s => +(s.stress || 0).toFixed(4)) };
     }""")
+    st_r = st_click
+    # 2026-12-20: 공석 자동 일시정지 — 재개 직후 공석 예고/임시 휴업 팝업이 뜨면 닫고 ▶ 재개를 다시 눌러 진행 상태로 만든다.
+    for _ in range(5):
+        pg.wait_for_timeout(250)
+        openm = pg.evaluate("() => document.getElementById('modalWrap').classList.contains('on')")
+        paused_now = pg.evaluate("() => !!window.paused")
+        if not openm and not paused_now:
+            break
+        if openm:
+            dismiss_modals(pg, 3)
+            pg.wait_for_timeout(200)
+        if pg.evaluate("() => !!window.paused"):
+            st_r = pg.evaluate("""() => {
+              document.getElementById('pauseBtn').click();
+              return { paused: !!window.paused, clockMin: S.clockMin, served: S.today.served,
+                       fatigue: S.staff.map(s => +(s.fatigue || 0).toFixed(4)),
+                       stress: S.staff.map(s => +(s.stress || 0).toFixed(4)) };
+            }""")
     pg.wait_for_timeout(250)
     hud_r = pg.evaluate(HUD_PAUSE_JS)
-    rec(f"[{label}] ▶ 재개 클릭 → paused=false · 배지 사라짐", (not st_r["paused"]) and (not hud_r["flagVisible"]) and "일시정지" in hud_r["label"],
-        {"paused": st_r["paused"], "flag": hud_r["flag"], "label": hud_r["label"]})
-    rec(f"[{label}] ③ 재개 직후 시계 = 멈춘 시점 그대로", abs(st_r["clockMin"] - pre_resume) < 1.0,
-        {"pausedAt": pre_resume, "resumedAt": st_r["clockMin"]})
-    # 진행 확인 — 도중에 뜨는 안내 모달은 닫아 주며 3초 이상 관찰한다.
+    rec(f"[{label}] ▶ 재개 클릭 → paused=false · 배지 사라짐", (not st_click["paused"]) and (not st_r["paused"]) and (not hud_r["flagVisible"]) and "일시정지" in hud_r["label"],
+        {"clicked": st_click["paused"], "paused": st_r["paused"], "flag": hud_r["flag"], "label": hud_r["label"]})
+    rec(f"[{label}] ③ 재개 직후 시계 = 멈춘 시점 그대로", abs(st_click["clockMin"] - pre_resume) < 1.0,
+        {"pausedAt": pre_resume, "resumedAt": st_click["clockMin"]})
+    # 진행 확인 — 도중에 뜨는 안내 모달·자동 일시정지는 닫고 다시 재개하며 3초 이상 관찰한다.
     st_a = st_r
     for _ in range(14):
         pg.wait_for_timeout(450)
         dismiss_modals(pg, 3)
+        if pg.evaluate("() => !!window.paused"):
+            pg.evaluate("() => document.getElementById('pauseBtn').click()")
+            pg.wait_for_timeout(150)
         st_a = pg.evaluate(SNAP_JS)
         if st_a["clockMin"] - pre_resume >= 10:
             break

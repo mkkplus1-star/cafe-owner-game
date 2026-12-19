@@ -6005,9 +6005,10 @@ const AdBridge = (function () {
   // ---------- ONE store interstitial — only twice, on late-game rank-up days ----------
   // 2026-12-16: early interstitials drive players away → ONE store build + late-game ranks only
   // (brand cafe grade 3 · franchise HQ grade 4), requested once per rank at rank-up settlement.
-  // Keep the 180-second cooldown and 3-per-local-day cap as safeguards.
-  const INT_GATE = { grades: [3, 4], minGapMs: 180000, dailyCap: 3, key: "cafeOwnerInt.v1_en" };
+  // 2026-12-20: 5-minute session warm-up · 300-second cooldown · 2-per-local-day cap.
+  const INT_GATE = { grades: [3, 4], minSessionMs: 300000, minGapMs: 300000, dailyCap: 2, key: "cafeOwnerInt.v1_en" };
   const intMem = { last: 0, date: "", count: 0, grades: [] };
+  const intSessionStart = Date.now();
 
   function intLoad() {
     let raw = null, usable = false;
@@ -6040,6 +6041,7 @@ const AdBridge = (function () {
       if (!b || typeof b.showInterstitial !== "function") return false;
       if (b.isSupported && !b.isSupported("interstitial")) return false;
       if (!onestorePlacement("interstitial")) return false;
+      if (Date.now() - (Number(window.__cafeIntSessionStart) || intSessionStart) < INT_GATE.minSessionMs) return false;   // 5-minute warm-up after game start
       const st = intLoad();
       const today = intDayKey();
       if (st.date !== today) { st.count = 0; }
@@ -6186,7 +6188,8 @@ const AdBridge = (function () {
   return { init: init, showRewarded: showRewarded, isOnestore: isOnestore, isLimited: isLimited,
            markLimited: markLimited, env: envName,
            interstitialCan: interstitialCan, interstitialOnGrade: interstitialOnGrade,
-           intMilestones: INT_GATE.grades };
+           intMilestones: INT_GATE.grades, intMinSessionMs: INT_GATE.minSessionMs,
+           intMinGapMs: INT_GATE.minGapMs, intDailyCap: INT_GATE.dailyCap };
 })();
 window.AdBridge = AdBridge;   // The game uses the window.AdBridge.showRewarded(placement) contract
 
