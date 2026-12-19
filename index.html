@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>카페 사장 키우기 — 카페 창업 운영 시뮬레이션 | 무료 웹게임</title>
-    <meta name="keywords" content="카페, 카페경영, 경영시뮬레이션, 타이쿤, 방치형, 알바, 창업, 키우기, 사장, 커피">
+    <meta name="keywords" content="카페, 카페경영, 경영시뮬레이션, 타이쿤, 방치형, 알바, 창업, 키우기, 사장, 커피, 방치형 카페 경영 게임, 카페 사장 키우기, 카페 창업 시뮬레이션, 카페 경영 게임, 무료 웹게임">
 <meta name="description" content="실제 카페 운영에서 겪는 무단결근·피크 공석·인건비를 그대로 담은 방치형 카페 경영 시뮬레이션. 요일별 알바·사장 시간표, 평일/주말 영업시간, 시간대별 매출, 알바 캐릭터 28명, 최대 4배속으로 창업 전에 미리 운영해 보세요. 무료 웹게임.">
     <meta property="og:title" content="카페 사장 키우기">
     <meta property="og:description" content="실제 카페 운영에서 겪는 무단결근·피크 공석·인건비를 그대로 담아 만든 카페 경영 시뮬레이션 — 알바 28명 면접·요일별 시간표·평일/주말 영업시간·시간대별 매출·최대 4배속으로 창업 준비까지.">
@@ -4708,7 +4708,7 @@ function renderManage(){
         '<span class="tag">미달성</span></div>';
      }).join("")+'</details>':"")+'</div>';
   html+='<div class="card"><h3>결과 공유</h3><p class="desc">지금 카페의 성과를 한 줄로 공유해 보세요.</p>'+
-   '<button class="btn block" onclick="act(\'share\')">성과 공유하기</button></div>';
+   '<button class="btn block" onclick="act(\'share\')">성과 공유하기</button>'+'<button class="btn block" onclick="act(\'shareCard\')" style="margin-top:6px">🖼️ 결과 카드 저장</button></div>';
   html+='<div class="card"><h3>다른 게임도 해보기</h3><div class="linkgrid">'+
    OTHER_GAMES.map(function(g){
      return '<a href="'+g.url+'" target="_blank" rel="noopener">'+g.name+'<small>'+g.desc+'</small></a>';
@@ -5535,14 +5535,15 @@ function act(name,a,b){
     toast("운영 지원금 "+won(reward)+"을 받았어요.");
   }
   if(name==="share"){
-    var text="「"+cafeNameOf(S)+"」 · 카페 사장 키우기 Day "+S.day+" · "+GRADES[S.grade].name+
-      " · 평판 "+Math.round(S.rep)+" · 누적 순이익 "+won(S.cumProfit)+
-      (S.branches?" · "+(S.branches+1)+"개 매장 운영 중":"");
-    if(navigator.share){navigator.share({title:"카페 사장 키우기",text:text}).catch(function(){});}
-    else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("성과 문구를 복사했어요.");});}
-    else toast(text);
+    var url="https://mkkplus1-star.github.io/cafe-owner-game/";
+    var text=cafeShareText();
+    if(navigator.share){navigator.share({title:"카페 사장 키우기",text:text,url:url}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text+"\n"+url).then(function(){toast("성과 문구와 링크를 복사했어요.");},function(){toast(text+"\n"+url);});}
+    else toast(text+"\n"+url);
     return;
   }
+  if(name==="shareCard"){ shareCafeCard(); return; }
+
   if(name==="order"||name==="orderRush"){
     var item=ITEMS[a];if(!item)return;
     var qty=name==="orderRush"?item.sizes[1]:item.sizes[b||0];
@@ -6274,6 +6275,178 @@ document.getElementById('save-transfer-import').addEventListener('click',functio
 <script id="ui-simplify-2026-12-19-js">
 /* Tap folded long text to expand/collapse. Delegated, so re-rendered cards keep working. */
 (function(){document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('button,a,input,select,textarea,summary,label'))return;var el=t.closest('.card .desc,.quote,.review .rtext');if(el)el.classList.toggle('ui-open');});})();
+</script>
+<script id="share-card-module">
+/* ===== 결과 공유 카드 (2026-12-20) — Canvas 1080×1350 PNG =====
+   게임 상태는 읽기만 하고 바꾸지 않는다. 브라우저에 Canvas·Blob 이 있으면 동작한다. */
+function _scRound(x, bx, by, bw, bh, r) {
+  x.beginPath();
+  x.moveTo(bx + r, by);
+  x.arcTo(bx + bw, by, bx + bw, by + bh, r);
+  x.arcTo(bx + bw, by + bh, bx, by + bh, r);
+  x.arcTo(bx, by + bh, bx, by, r);
+  x.arcTo(bx, by, bx + bw, by, r);
+  x.closePath();
+}
+function _scHexA(hex, a) {
+  var h = String(hex || '#2f6cf0').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function _scLighten(hex) {
+  var h = String(hex || '#2f6cf0').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  function mix(c) { return Math.round(c + (255 - c) * 0.55); }
+  return 'rgb(' + mix(r) + ',' + mix(g) + ',' + mix(b) + ')';
+}
+function _scFont(w, s) {
+  return w + ' ' + s + 'px "Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",sans-serif';
+}
+function _scWrap(x, text, size, maxW) {
+  x.font = _scFont(900, size);
+  var out = [], lines = String(text || '').split('\n');
+  for (var li = 0; li < lines.length; li++) {
+    var p = lines[li];
+    if (p === '') { out.push(''); continue; }
+    var line = '';
+    for (var i = 0; i < p.length; i++) {
+      var ch = p[i];
+      if (x.measureText(line + ch).width > maxW && line && !/[)\]!?.,:%;」』】〉》]/.test(ch)) {
+        out.push(line.replace(/\s+$/, ''));
+        line = ch === ' ' ? '' : ch;
+      } else line += ch;
+    }
+    if (line) out.push(line.replace(/\s+$/, ''));
+  }
+  return out;
+}
+function drawResultCard(o) {
+  o = o || {};
+  var W = 1080, H = 1350;
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d');
+  var acc = o.accent || '#2f6cf0';
+  var g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0a1221'); g.addColorStop(1, '#16223c');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,255,255,0.05)'; x.lineWidth = 2;
+  for (var gx = 0; gx < W; gx += 48) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); }
+  for (var gy = 0; gy < H; gy += 48) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); }
+  var rg = x.createRadialGradient(140, 80, 40, 140, 80, 640);
+  rg.addColorStop(0, _scHexA(acc, 0.5)); rg.addColorStop(1, _scHexA(acc, 0));
+  x.fillStyle = rg; x.fillRect(0, 0, W, 900);
+  x.fillStyle = acc; x.fillRect(0, 0, W, 14);
+
+  var pad = 84;
+  x.fillStyle = acc; _scRound(x, pad, 84, 120, 120, 30); x.fill();
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  var badge = String(o.badge || '🎮');
+  x.font = _scFont(900, /[\uac00-\ud7a3]/.test(badge) ? 66 : 62);
+  x.fillText(badge, pad + 60, 84 + 64);
+
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#f7faff'; x.font = _scFont(900, 40);
+  x.fillText(String(o.kicker || '무료 웹게임'), pad + 152, 136);
+  x.fillStyle = '#a6b6cc'; x.font = _scFont(500, 24);
+  x.fillText('CHEMTECH WEBTOOLS · ' + String(o.gameTitle || ''), pad + 152, 182);
+
+  var y = 300;
+  if (o.label) {
+    x.font = _scFont(700, 30);
+    var lw = Math.min(W - pad * 2, x.measureText(String(o.label)).width + 48);
+    x.fillStyle = _scHexA(acc, 0.28); _scRound(x, pad, y - 46, lw, 62, 31); x.fill();
+    x.fillStyle = _scLighten(acc); x.fillText(String(o.label), pad + 24, y - 2);
+    y += 94;
+  }
+  var hs = o.headlineSize || 86, lines = [];
+  for (;;) {
+    lines = _scWrap(x, o.headline || '', hs, W - pad * 2);
+    if ((lines.length <= 3) || hs <= 46) break;
+    hs -= 4;
+  }
+  x.fillStyle = '#ffffff'; x.font = _scFont(900, hs);
+  for (var i = 0; i < Math.min(lines.length, 3); i++) { x.fillText(lines[i], pad, y + hs - 8); y += Math.round(hs * 1.16); }
+  y += 22; x.fillStyle = acc; x.fillRect(pad, y, 110, 10); y += 56;
+
+  var st = (o.stats || []).slice(0, 4);
+  var gap = 22, bw = (W - pad * 2 - gap) / 2, bh = 150;
+  for (var j = 0; j < st.length; j++) {
+    var col = j % 2, row = Math.floor(j / 2);
+    var bx = pad + col * (bw + gap), by = y + row * (bh + gap);
+    x.fillStyle = 'rgba(255,255,255,0.06)'; _scRound(x, bx, by, bw, bh, 26); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; _scRound(x, bx, by, bw, bh, 26); x.stroke();
+    x.fillStyle = '#9fb1c9'; x.font = _scFont(500, 27);
+    var k = String(st[j][0]), val = String(st[j][1]);
+    while (x.measureText(k).width > bw - 56 && x.font) { x.font = _scFont(500, parseInt(x.font.match(/(\d+)px/)[1], 10) - 2); }
+    x.fillText(k, bx + 28, by + 52);
+    var vs = 44; x.font = _scFont(900, vs);
+    while (x.measureText(val).width > bw - 56 && vs > 24) { vs -= 2; x.font = _scFont(900, vs); }
+    x.fillStyle = '#f7faff'; x.fillText(val, bx + 28, by + 118);
+  }
+
+  x.strokeStyle = 'rgba(255,255,255,0.18)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(pad, H - 124); x.lineTo(W - pad, H - 124); x.stroke();
+  x.fillStyle = '#a6b6cc'; x.font = _scFont(500, 30);
+  x.fillText(String(o.link || 'mkkplus1-star.github.io'), pad, H - 72);
+  x.textAlign = 'right'; x.fillStyle = _scLighten(acc); x.font = _scFont(900, 30);
+  x.fillText('무료 · 설치 없음', W - pad, H - 72);
+  x.textAlign = 'left';
+  return c;
+}
+function shareResultCard(canvas, o) {
+  o = o || {};
+  return new Promise(function (resolve) {
+    try {
+      canvas.toBlob(async function (blob) {
+        if (!blob) { resolve({ ok: false, reason: 'no-blob' }); return; }
+        var file = null;
+        try { file = new File([blob], o.fileName || 'result-card.png', { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            var shareText = (o.text || '') + (o.url ? '\n' + o.url : '');
+            await navigator.share({ files: [file], title: o.shareTitle || o.gameTitle || '', text: shareText });
+            resolve({ ok: true, how: 'share' }); return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') { resolve({ ok: false, canceled: true }); return; }
+          }
+        }
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = o.fileName || 'result-card.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+          resolve({ ok: true, how: 'download' });
+        } catch (e) { resolve({ ok: false, reason: String(e) }); }
+      }, 'image/png');
+    } catch (e) { resolve({ ok: false, reason: String(e) }); }
+  });
+}
+
+
+function cafeShareText(){
+  if(!S) return '';
+  return "「"+cafeNameOf(S)+"」 · 카페 사장 키우기 Day "+S.day+" · "+GRADES[S.grade].name+" · 평판 "+Math.round(S.rep)+" · 누적 순이익 "+won(S.cumProfit)+(S.branches?" · "+(S.branches+1)+"개 매장 운영 중":"");
+}
+function shareCafeCard(){
+  if(!S) return;
+  var url="https://mkkplus1-star.github.io/cafe-owner-game/";
+  var text=cafeShareText();
+  var c=drawResultCard({
+    accent:"#f59e0b", badge:"☕", kicker:"무료 웹게임 · 카페 경영 시뮬레이션",
+    gameTitle:"카페 사장 키우기",
+    label:"Day "+S.day+" · "+GRADES[S.grade].name,
+    headline:"「"+cafeNameOf(S)+"」"+(S.branches?" "+(S.branches+1)+"개 매장 운영 중":" 운영 중"),
+    stats:[["등급", GRADES[S.grade].name], ["평판", String(Math.round(S.rep))], ["누적 순이익", won(S.cumProfit)], ["매장", (S.branches+1)+"개"]],
+    link:"mkkplus1-star.github.io/cafe-owner-game/"
+  });
+  shareResultCard(c,{fileName:"카페-사장-키우기-결과카드.png", gameTitle:"카페 사장 키우기", text:text, url:url}).then(function(r){
+    if(r&&r.canceled) return;
+    toast(r&&r.ok?(r.how==="share"?"결과 카드 이미지를 공유했어요.":"결과 카드 이미지를 저장했어요."):"결과 카드 생성에 실패했어요.");
+  });
+}
 </script>
 </body>
 </html>

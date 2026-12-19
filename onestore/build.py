@@ -458,6 +458,13 @@ html = must_replace(
 html = must_replace(html, '<a href="./privacy.html">개인정보처리방침</a>',
                     '<a href="../privacy.html">개인정보처리방침</a>', "privacy-link")
 
+# 검색 색인 제외(2026-12-20): 원스토어 Web 상품 실행 페이지는 본체 웹판과 같은 내용이라 중복 색인을 막는다.
+_ROBOTS_INDEX = '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'
+if _ROBOTS_INDEX in html:
+    html = html.replace(_ROBOTS_INDEX, '<meta name="robots" content="noindex,follow">', 1)
+else:
+    html = html.replace('</head>', '    <meta name="robots" content="noindex,follow">\n</head>', 1)
+
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 
 checks = [
