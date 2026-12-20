@@ -231,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
   font-weight:900;border-radius:99px;padding:0 6px;line-height:16px}
 #modalWrap{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(10,7,5,.72)}
 #modalWrap.on{display:flex}
-.modal{width:100%;max-width:448px;max-height:88dvh;overflow-y:auto;background:linear-gradient(180deg,#2e241e,#211913);
+.modal{position:relative;width:100%;max-width:448px;max-height:88dvh;overflow-y:auto;background:linear-gradient(180deg,#2e241e,#211913);
   border:1px solid var(--line2);border-bottom:none;border-radius:22px 22px 0 0;
   padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:up .28s ease}
 @keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
@@ -242,6 +242,13 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
 .modal .mbody p{margin:0 0 10px}
 .modal .choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .modal .choices .btn{width:100%;padding:13px;font-size:14.5px}
+/* 오클릭 방지 가드(0.8초): 모달이 막 뜬 순간엔 안쪽 버튼·배경 클릭을 잠근다(pointer-events + trusted 클릭 타임스탬프).
+   상단 막대가 0.8초에 걸쳐 차고, 버튼은 흐리게 시작해 가드가 풀리면 또렷해진다. */
+#modalWrap.arming .modal{pointer-events:none}
+#modalWrap.arming .modal::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--amber2),#fbbf24);transform-origin:left;animation:modalGuardBar .8s linear forwards;pointer-events:none}
+@keyframes modalGuardBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.modal .btn{transition:opacity .2s ease,filter .2s ease}
+#modalWrap.arming .modal .btn{opacity:.5;filter:saturate(.55)}
 .dlg{background:#1c1410;border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px;font-size:13.5px}
 .dlg .who{font-weight:900;color:var(--amber2);font-size:12px;margin-bottom:2px}
 .dlg.me .who{color:var(--info)}
@@ -399,6 +406,9 @@ select{font-family:inherit;background:#1c1410;border:1px solid var(--line2);colo
   .ad-demo-desc b { color: var(--amber2); }
   .ad-demo-bar { width: 100%; height: 6px; background: #1c1410; border-radius: 99px; overflow: hidden; }
   .ad-demo-cancel { background: none; border: 0; color: var(--mut); font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  /* 오클릭 방지 가드(0.8초): 보상형 데모 오버레이도 막 뜰 때 잠시 잠근다 */
+  .ad-demo-box { transition: opacity .2s ease; }
+  .ad-demo-overlay.arming .ad-demo-box { pointer-events: none; opacity: .55; }
   .site-foot { margin: 4px 0 0; text-align: center; color: var(--mut); font-size: 11.5px; line-height: 1.8; }
   .site-foot a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
 </style>
@@ -3765,6 +3775,7 @@ function maybeOpsEvent(S,rng,events){
 
 /* ---------------- UI ---------------- */
 var S=null, uiTab="home", modalQueue=[], modalOpen=false, modalCallbacks=[];
+var MODAL_GUARD_MS=800, modalOpenedAt=0, modalArmTimer=null;   /* 오클릭 방지: 모달이 막 뜬 뒤 0.8초 동안 안쪽 클릭을 잠근다 */
 var sliderActive=false, lastServedSeen=0, saveTimer=0, renderTimer=0;
 /* 화면 상태(세션 한정): 알바 시간표 접기/요일 선택, 영업시간 편집 중인 요일 유형, 시간대 매출 선택 */
 var schedOpenIds={}, schedDaySel={}, hoursEditType="", revViewType="today", revPickHour=-1;
@@ -3833,25 +3844,47 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");
   clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove("on");},2600);}
 
 /* ---------- 모달 큐 ---------- */
+function armModalGuard(){
+  modalOpenedAt=Date.now();
+  var w=$("modalWrap");if(!w)return;
+  w.classList.add("arming");
+  clearTimeout(modalArmTimer);
+  modalArmTimer=setTimeout(function(){var wr=$("modalWrap");if(wr&&wr.classList.contains("on"))wr.classList.remove("arming");},MODAL_GUARD_MS);
+}
+function disarmModalGuard(){
+  clearTimeout(modalArmTimer);modalArmTimer=null;
+  var w=$("modalWrap");if(w)w.classList.remove("arming");
+}
 function queueModal(html,callbacks){
   modalQueue.push({html:html,callbacks:callbacks||[]});
   if(!modalOpen)nextModal();
 }
 function nextModal(){
   var m=modalQueue.shift();
-  if(!m){modalOpen=false;$("modalWrap").classList.remove("on");return;}
+  if(!m){modalOpen=false;$("modalWrap").classList.remove("on");disarmModalGuard();return;}
   modalOpen=true;modalCallbacks=m.callbacks;
   $("modalBox").innerHTML=m.html;
   $("modalWrap").classList.add("on");
   $("modalBox").scrollTop=0;
+  armModalGuard();   /* 새 모달이 뜰 때마다 첫 0.8초 오클릭 방지 가드 */
 }
 function modalChoice(i){
   var cb=modalCallbacks[i];
-  modalOpen=false;$("modalWrap").classList.remove("on");
+  modalOpen=false;$("modalWrap").classList.remove("on");disarmModalGuard();
   if(cb)cb();
   if(modalQueue.length)nextModal();
   renderAll();
 }
+/* 오클릭 방지: 실제 사용자 클릭(isTrusted)은 가드 중(0.8초) 캡처 단계에서 막는다.
+   pointer-events:none 이 먼저 막고, 키보드 Enter 등 포인터를 거치지 않는 활성화도 여기서 막는다.
+   스크립트가 직접 부르는 클릭(el.click())은 isTrusted=false 라 기존 자동화·내부 호출에 영향이 없다. */
+document.addEventListener("click",function(e){
+  if(!e.isTrusted||!modalOpen)return;
+  if(Date.now()-modalOpenedAt<MODAL_GUARD_MS){
+    var w=e.target&&e.target.closest?e.target.closest("#modalWrap"):null;
+    if(w){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+  }
+},true);
 function choiceBtns(labels,primaryIdx){
   var h='<div class="choices">';
   for(var i=0;i<labels.length;i++)
@@ -3901,7 +3934,7 @@ function showRewardedAd(placement,onReward){
     if(b)b.style.width=Math.min(100,elapsed/sec*100)+"%";
     if(elapsed>=sec){
       clearInterval(showRewardedAd._t);
-      modalOpen=false;$("modalWrap").classList.remove("on");
+      modalOpen=false;$("modalWrap").classList.remove("on");disarmModalGuard();
       consumeAd(placement);onReward();saveNow();
       if(modalQueue.length)nextModal();
       renderAll();
@@ -6146,6 +6179,9 @@ const AdBridge = (function () {
           '<button type="button" id="ad-demo-cancel" class="ad-demo-cancel">그만 보기</button>' +
         '</div>';
       document.body.appendChild(overlay);
+      const demoOpenedAt = Date.now();
+      overlay.classList.add("arming");
+      setTimeout(function () { overlay.classList.remove("arming"); }, 800);
       let left = sec, closed = false;
       const tick = setInterval(function () {
         left -= 1;
@@ -6161,7 +6197,7 @@ const AdBridge = (function () {
         resolve({ ok: ok, reason: ok ? "demo" : "canceled" });
       }
       const cancelBtn = document.getElementById("ad-demo-cancel");
-      if (cancelBtn) cancelBtn.onclick = function () { finish(false); };
+      if (cancelBtn) cancelBtn.onclick = function () { if (Date.now() - demoOpenedAt < 800) return; finish(false); };
     });
   }
 
