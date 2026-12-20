@@ -80,7 +80,7 @@
     "hudTopSW": 364,
     "hudTopCW": 364,
     "gradeCW": 139,
-    "gradeSW": 160
+    "gradeSW": 139
    }
   },
   {
@@ -183,11 +183,11 @@
    "detail": {
     "tabs": {
      "x": 1,
-     "y": 178,
+     "y": 194,
      "w": 212,
      "h": 416,
      "right": 213,
-     "bottom": 594
+     "bottom": 610
     },
     "dir": "column"
    }
@@ -343,7 +343,7 @@
     "hudTopSW": 338,
     "hudTopCW": 338,
     "gradeCW": 117,
-    "gradeSW": 160
+    "gradeSW": 117
    }
   },
   {
@@ -471,7 +471,7 @@
     "hudTopSW": 364,
     "hudTopCW": 364,
     "gradeCW": 139,
-    "gradeSW": 160
+    "gradeSW": 139
    }
   },
   {
@@ -574,11 +574,11 @@
    "detail": {
     "tabs": {
      "x": 1,
-     "y": 118,
+     "y": 130,
      "w": 212,
      "h": 416,
      "right": 213,
-     "bottom": 534
+     "bottom": 546
     },
     "dir": "column"
    }

@@ -367,7 +367,7 @@
         "satHours": 5,
         "wage": 55000,
         "hoursToday": 5,
-        "expH": 5,
+        "expH": 4.9,
         "holidayPay": 0,
         "days": [
           1,
@@ -385,7 +385,7 @@
       "name": "[시뮬] 일요일 휴무가 주간 근무시간에 반영",
       "ok": true,
       "detail": {
-        "expH": 5,
+        "expH": 4.9,
         "sum": 34.5
       }
     },

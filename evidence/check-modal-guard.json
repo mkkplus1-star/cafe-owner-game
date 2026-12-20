@@ -10,7 +10,7 @@
    "name": "[웹 모바일 390] 가드 상수 800ms · 모달 열림 직후 armed",
    "ok": true,
    "detail": {
-    "elapsed": 125,
+    "elapsed": 111,
     "guardMs": 800
    }
   },
@@ -36,11 +36,11 @@
    }
   },
   {
-   "name": "[웹 모바일 390] 가드 중(185ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
+   "name": "[웹 모바일 390] 가드 중(160ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
    "ok": true,
    "detail": {
-    "elapsedAtClick": 185,
-    "elapsedAfter": 250,
+    "elapsedAtClick": 160,
+    "elapsedAfter": 224,
     "on": true,
     "title": "카페 이름 정하기"
    }
@@ -49,8 +49,8 @@
    "name": "[웹 모바일 390] 가드 중 버튼 흐리게(opacity<1)",
    "ok": true,
    "detail": {
-    "btnOpacity": 0.519737,
-    "elapsed": 250
+    "btnOpacity": 0.519728,
+    "elapsed": 224
    }
   },
   {
@@ -59,7 +59,7 @@
    "detail": {
     "on": true,
     "title": "카페 이름 정하기",
-    "elapsed": 307
+    "elapsed": 283
    }
   },
   {
@@ -68,7 +68,7 @@
    "detail": {
     "on": true,
     "title": "카페 이름 정하기",
-    "elapsed": 365,
+    "elapsed": 342,
     "arming": true
    }
   },
@@ -76,7 +76,7 @@
    "name": "[웹 모바일 390] 900ms 경과 → arming 해제 · pointer-events:auto",
    "ok": true,
    "detail": {
-    "elapsed": 902,
+    "elapsed": 903,
     "arming": false,
     "pointerEvents": "auto"
    }
@@ -93,15 +93,15 @@
    "ok": true,
    "detail": {
     "title": "카페 사장 키우기",
-    "elapsed": 102
+    "elapsed": 104
    }
   },
   {
-   "name": "[웹 모바일 390] 이어서 뜬 모달도 새 가드(arming·경과 102ms)",
+   "name": "[웹 모바일 390] 이어서 뜬 모달도 새 가드(arming·경과 104ms)",
    "ok": true,
    "detail": {
     "arming": true,
-    "elapsed": 102
+    "elapsed": 104
    }
   },
   {
@@ -110,7 +110,7 @@
    "detail": {
     "on": true,
     "title": "카페 사장 키우기",
-    "elapsed": 203,
+    "elapsed": 218,
     "seenPrologue": false
    }
   },
@@ -131,7 +131,7 @@
     "on": true,
     "arming": true,
     "title": "가드 테스트 팝업",
-    "elapsed": 33
+    "elapsed": 45
    }
   },
   {
@@ -140,7 +140,7 @@
    "detail": {
     "on": true,
     "gClosed": 0,
-    "elapsed": 212
+    "elapsed": 208
    }
   },
   {
@@ -158,7 +158,7 @@
     "on": true,
     "arming": true,
     "title": "처음부터 시작할까요?",
-    "elapsed": 33
+    "elapsed": 34
    }
   },
   {
@@ -167,7 +167,7 @@
    "detail": {
     "on": true,
     "title": "처음부터 시작할까요?",
-    "elapsed": 199
+    "elapsed": 203
    }
   },
   {
@@ -184,7 +184,7 @@
    "detail": {
     "on": true,
     "arming": true,
-    "elapsed": 32
+    "elapsed": 33
    }
   },
   {
@@ -194,7 +194,7 @@
     "on": true,
     "title": "처음부터 시작할까요?",
     "day": 1,
-    "elapsed": 201
+    "elapsed": 210
    }
   },
   {
@@ -205,7 +205,7 @@
     "day": 1,
     "title": "카페 이름 정하기",
     "arming": true,
-    "elapsed": 170
+    "elapsed": 171
    }
   },
   {
@@ -229,7 +229,7 @@
    "name": "[웹 PC 1280] 가드 상수 800ms · 모달 열림 직후 armed",
    "ok": true,
    "detail": {
-    "elapsed": 101,
+    "elapsed": 94,
     "guardMs": 800
    }
   },
@@ -247,7 +247,7 @@
    "detail": {
     "found": true,
     "x": 640,
-    "y": 771.6,
+    "y": 788.9,
     "w": 650,
     "h": 44,
     "text": "기본 이름으로 건너뛰기",
@@ -255,11 +255,11 @@
    }
   },
   {
-   "name": "[웹 PC 1280] 가드 중(223ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
+   "name": "[웹 PC 1280] 가드 중(116ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
    "ok": true,
    "detail": {
-    "elapsedAtClick": 223,
-    "elapsedAfter": 287,
+    "elapsedAtClick": 116,
+    "elapsedAfter": 182,
     "on": true,
     "title": "카페 이름 정하기"
    }
@@ -268,8 +268,8 @@
    "name": "[웹 PC 1280] 가드 중 버튼 흐리게(opacity<1)",
    "ok": true,
    "detail": {
-    "btnOpacity": 0.5,
-    "elapsed": 287
+    "btnOpacity": 0.598689,
+    "elapsed": 182
    }
   },
   {
@@ -278,7 +278,7 @@
    "detail": {
     "on": true,
     "title": "카페 이름 정하기",
-    "elapsed": 341
+    "elapsed": 238
    }
   },
   {
@@ -287,7 +287,7 @@
    "detail": {
     "on": true,
     "title": "카페 이름 정하기",
-    "elapsed": 397,
+    "elapsed": 295,
     "arming": true
    }
   },
@@ -295,7 +295,7 @@
    "name": "[웹 PC 1280] 900ms 경과 → arming 해제 · pointer-events:auto",
    "ok": true,
    "detail": {
-    "elapsed": 902,
+    "elapsed": 903,
     "arming": false,
     "pointerEvents": "auto"
    }
@@ -312,15 +312,15 @@
    "ok": true,
    "detail": {
     "title": "카페 사장 키우기",
-    "elapsed": 101
+    "elapsed": 103
    }
   },
   {
-   "name": "[웹 PC 1280] 이어서 뜬 모달도 새 가드(arming·경과 101ms)",
+   "name": "[웹 PC 1280] 이어서 뜬 모달도 새 가드(arming·경과 103ms)",
    "ok": true,
    "detail": {
     "arming": true,
-    "elapsed": 101
+    "elapsed": 103
    }
   },
   {
@@ -329,7 +329,7 @@
    "detail": {
     "on": true,
     "title": "카페 사장 키우기",
-    "elapsed": 179,
+    "elapsed": 187,
     "seenPrologue": false
    }
   },
@@ -350,7 +350,7 @@
     "on": true,
     "arming": true,
     "title": "가드 테스트 팝업",
-    "elapsed": 33
+    "elapsed": 35
    }
   },
   {
@@ -359,7 +359,7 @@
    "detail": {
     "on": true,
     "gClosed": 0,
-    "elapsed": 179
+    "elapsed": 180
    }
   },
   {
@@ -386,7 +386,7 @@
    "detail": {
     "on": true,
     "title": "처음부터 시작할까요?",
-    "elapsed": 176
+    "elapsed": 179
    }
   },
   {
@@ -413,7 +413,7 @@
     "on": true,
     "title": "처음부터 시작할까요?",
     "day": 1,
-    "elapsed": 176
+    "elapsed": 179
    }
   },
   {
@@ -424,7 +424,7 @@
     "day": 1,
     "title": "카페 이름 정하기",
     "arming": true,
-    "elapsed": 168
+    "elapsed": 173
    }
   },
   {
@@ -448,7 +448,7 @@
    "name": "[원스토어 모바일 390] 가드 상수 800ms · 모달 열림 직후 armed",
    "ok": true,
    "detail": {
-    "elapsed": 70,
+    "elapsed": 81,
     "guardMs": 800
    }
   },
@@ -466,7 +466,7 @@
    "detail": {
     "found": true,
     "x": 195,
-    "y": 818,
+    "y": 815.6,
     "w": 360,
     "h": 44,
     "text": "기본 이름으로 건너뛰기",
@@ -474,11 +474,11 @@
    }
   },
   {
-   "name": "[원스토어 모바일 390] 가드 중(180ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
+   "name": "[원스토어 모바일 390] 가드 중(209ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
    "ok": true,
    "detail": {
-    "elapsedAtClick": 180,
-    "elapsedAfter": 244,
+    "elapsedAtClick": 209,
+    "elapsedAfter": 273,
     "on": true,
     "title": "카페 이름 정하기"
    }
@@ -488,7 +488,7 @@
    "ok": true,
    "detail": {
     "btnOpacity": 0.5,
-    "elapsed": 244
+    "elapsed": 273
    }
   },
   {
@@ -497,7 +497,7 @@
    "detail": {
     "on": true,
     "title": "카페 이름 정하기",
-    "elapsed": 297
+    "elapsed": 328
    }
   },
   {
@@ -506,15 +506,15 @@
    "detail": {
     "on": true,
     "title": "카페 이름 정하기",
-    "elapsed": 352,
+    "elapsed": 385,
     "arming": true
    }
   },
   {
-   "name": "[원스토어 모바일 390] 902ms 경과 → arming 해제 · pointer-events:auto",
+   "name": "[원스토어 모바일 390] 900ms 경과 → arming 해제 · pointer-events:auto",
    "ok": true,
    "detail": {
-    "elapsed": 904,
+    "elapsed": 903,
     "arming": false,
     "pointerEvents": "auto"
    }
@@ -531,15 +531,15 @@
    "ok": true,
    "detail": {
     "title": "카페 사장 키우기",
-    "elapsed": 101
+    "elapsed": 103
    }
   },
   {
-   "name": "[원스토어 모바일 390] 이어서 뜬 모달도 새 가드(arming·경과 101ms)",
+   "name": "[원스토어 모바일 390] 이어서 뜬 모달도 새 가드(arming·경과 103ms)",
    "ok": true,
    "detail": {
     "arming": true,
-    "elapsed": 101
+    "elapsed": 103
    }
   },
   {
@@ -548,7 +548,7 @@
    "detail": {
     "on": true,
     "title": "카페 사장 키우기",
-    "elapsed": 203,
+    "elapsed": 205,
     "seenPrologue": false
    }
   },
@@ -569,7 +569,7 @@
     "on": true,
     "arming": true,
     "title": "가드 테스트 팝업",
-    "elapsed": 34
+    "elapsed": 33
    }
   },
   {
@@ -578,7 +578,7 @@
    "detail": {
     "on": true,
     "gClosed": 0,
-    "elapsed": 197
+    "elapsed": 212
    }
   },
   {
@@ -596,7 +596,7 @@
     "on": true,
     "arming": true,
     "title": "처음부터 시작할까요?",
-    "elapsed": 33
+    "elapsed": 34
    }
   },
   {
@@ -605,7 +605,7 @@
    "detail": {
     "on": true,
     "title": "처음부터 시작할까요?",
-    "elapsed": 199
+    "elapsed": 214
    }
   },
   {
@@ -622,7 +622,7 @@
    "detail": {
     "on": true,
     "arming": true,
-    "elapsed": 32
+    "elapsed": 33
    }
   },
   {
@@ -632,7 +632,7 @@
     "on": true,
     "title": "처음부터 시작할까요?",
     "day": 1,
-    "elapsed": 199
+    "elapsed": 201
    }
   },
   {
@@ -643,7 +643,7 @@
     "day": 1,
     "title": "카페 이름 정하기",
     "arming": true,
-    "elapsed": 167
+    "elapsed": 170
    }
   },
   {

@@ -59,7 +59,7 @@
       {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797732262811-d0rsbi8s"
+        "requestId": "cafe-1797802565839-xyezqscr"
       }
     ],
     "events": [
@@ -96,8 +96,8 @@
     "capped": false,
     "totalCalls": 3,
     "stored": {
-      "last": 1797731963855,
-      "date": "2026-12-20",
+      "last": 1797802266888,
+      "date": "2026-12-21",
       "count": 2,
       "days": [
         7,
@@ -111,7 +111,7 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797732271452-3xu6mqxh"
+          "requestId": "cafe-1797802574012-33xlcswd"
         }
       ],
       "toast": "오프라인 수익 240,000원을 받았어요.",
@@ -122,24 +122,24 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797732271452-3xu6mqxh"
+          "requestId": "cafe-1797802574012-33xlcswd"
         },
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797732272598-6f0vszqt"
+          "requestId": "cafe-1797802575159-xnj8e163"
         }
       ],
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "rushUntil": 17754,
-      "now": 17730
+      "now": 17728.5
     },
     "hire": {
       "calls": [
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797732274396-dhodeakp"
+          "requestId": "cafe-1797802576956-i9nvsj19"
         }
       ],
       "toast": "새 면접 후보가 도착했어요.",
@@ -164,12 +164,12 @@
         }
       ],
       "day": 15,
-      "int": "{\"last\":1797732277436,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
+      "int": "{\"last\":1797802580011,\"date\":\"2026-12-21\",\"count\":1,\"days\":[14]}"
     },
     "day21Cooldown": {
       "calls": [],
       "day": 22,
-      "int": "{\"last\":1797732277436,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
+      "int": "{\"last\":1797802580011,\"date\":\"2026-12-21\",\"count\":1,\"days\":[14]}"
     }
   },
   "results": [
@@ -347,7 +347,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797732262811-d0rsbi8s"
+        "requestId": "cafe-1797802565839-xyezqscr"
       }
     },
     {
@@ -470,8 +470,8 @@
       "name": "[발급] 저장값 = days·count·last 기록",
       "ok": true,
       "detail": {
-        "last": 1797731963855,
-        "date": "2026-12-20",
+        "last": 1797802266888,
+        "date": "2026-12-21",
         "count": 2,
         "days": [
           7,
@@ -487,7 +487,7 @@
     {
       "name": "[발급] 게임 진입 HUD·탭 정상",
       "ok": true,
-      "detail": "원스토어카페 동네 카페 · 카페 사장 키우기 · Day 1 3,000,000원 보유 자금 🔄 처음부터 일시정"
+      "detail": "원스토어카페 3,000,000원 보유 자금 🔄 처음부터 동네 카페 · 카페 사장 키우기 · Day 1 일시정"
     },
     {
       "name": "[발급] 가로 넘침 0",
@@ -531,7 +531,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAU-D7HW-XQDH-YP7B",
-        "requestId": "cafe-1797732271452-3xu6mqxh"
+        "requestId": "cafe-1797802574012-33xlcswd"
       }
     },
     {
@@ -554,7 +554,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAU-D7HW-XQDH-YP7B",
-        "requestId": "cafe-1797732272598-6f0vszqt"
+        "requestId": "cafe-1797802575159-xnj8e163"
       }
     },
     {
@@ -562,7 +562,7 @@
       "ok": true,
       "detail": {
         "rushUntil": 17754,
-        "now": 17730,
+        "now": 17728.5,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
     },
@@ -577,7 +577,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAU-D7HW-XQDH-YP7B",
-        "requestId": "cafe-1797732274396-dhodeakp"
+        "requestId": "cafe-1797802576956-i9nvsj19"
       }
     },
     {
@@ -635,8 +635,8 @@
       "name": "[정산] Day 14 노출 기록(days=[14]·count=1)",
       "ok": true,
       "detail": {
-        "last": 1797732277436,
-        "date": "2026-12-20",
+        "last": 1797802580011,
+        "date": "2026-12-21",
         "count": 1,
         "days": [
           14
