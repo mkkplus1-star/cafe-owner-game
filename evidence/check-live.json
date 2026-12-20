@@ -421,16 +421,50 @@
         ],
         "candidates": [
           {
-            "id": "c1_894663",
-            "charId": "jung-woojin",
-            "name": "정우진",
+            "id": "c1_338584",
+            "charId": "yoon-dohyun",
+            "name": "윤도현",
             "female": false,
-            "age": "30대 초반",
-            "exp": 3,
-            "speed": 66,
-            "kind": 96,
-            "diligence": 92,
-            "wage": 12200,
+            "age": "20대 중반",
+            "exp": 0,
+            "speed": 36,
+            "kind": 55,
+            "diligence": 43,
+            "wage": 10320,
+            "pref": "close",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": true
+            },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1320
+              }
+            ],
+            "tags": [
+              "느긋함",
+              "여유"
+            ],
+            "quote": "급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c2_538544",
+            "charId": "jung-mikyung",
+            "name": "정미경",
+            "female": true,
+            "age": "40대 초반",
+            "exp": 2,
+            "speed": 59,
+            "kind": 73,
+            "diligence": 93,
+            "wage": 11270,
             "pref": "open",
             "shifts": {
               "open": true,
@@ -444,82 +478,44 @@
               }
             ],
             "tags": [
-              "전직 호텔리어",
-              "격식 있는 응대"
+              "성실",
+              "책임감"
             ],
-            "quote": "호텔에서 6년 일했습니다. 손님 한 분 한 분, 격식 있게 모시는 게 몸에 배었어요.",
+            "quote": "아이 키우면서 일해왔어요. 약속한 시간은 꼭 지킵니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
-              "speed"
+              "kind"
             ]
           },
           {
-            "id": "c2_836353",
-            "charId": "yoon-dohyun",
-            "name": "윤도현",
+            "id": "c3_397662",
+            "charId": "choi-hyunwoo",
+            "name": "최현우",
             "female": false,
-            "age": "20대 중반",
-            "exp": 0,
-            "speed": 40,
-            "kind": 59,
-            "diligence": 48,
-            "wage": 10320,
-            "pref": "close",
+            "age": "20대 후반",
+            "exp": 3,
+            "speed": 83,
+            "kind": 79,
+            "diligence": 62,
+            "wage": 11970,
+            "pref": "mid",
             "shifts": {
               "open": false,
-              "mid": false,
+              "mid": true,
               "close": true
             },
             "sched": [
               {
-                "start": 1020,
+                "start": 720,
                 "end": 1320
               }
             ],
             "tags": [
-              "느긋함",
-              "여유"
+              "경력 바리스타",
+              "자신감"
             ],
-            "quote": "급하게는 못 하지만, 화내는 일은 없어요. 천천히 정확히 할게요.",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "speed"
-            ]
-          },
-          {
-            "id": "c3_224314",
-            "charId": "seo-jihye",
-            "name": "서지혜",
-            "female": true,
-            "age": "40대 초반",
-            "exp": 2,
-            "speed": 61,
-            "kind": 76,
-            "diligence": 95,
-            "wage": 11400,
-            "pref": "open",
-            "shifts": {
-              "open": true,
-              "mid": false,
-              "close": true
-            },
-            "sched": [
-              {
-                "start": 420,
-                "end": 720
-              },
-              {
-                "start": 1020,
-                "end": 1320
-              }
-            ],
-            "tags": [
-              "전직 교사",
-              "꼼꼼함"
-            ],
-            "quote": "교사 출신이라 재고랑 장부 정리는 자신 있어요. 아이들 가르치던 버릇이 남아서 잔소리가 좀 많을 수 있어요.",
+            "quote": "라떼아트 대회 입상 경력 있어요. 조건만 맞으면 오래 일하고 싶습니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -643,7 +639,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797725802078,
+        "lastSeen": 1797732334293,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -1003,15 +999,15 @@
         ],
         "candidates": [
           {
-            "id": "c1_232252",
+            "id": "c1_594147",
             "charId": "jung-woojin",
             "name": "정우진",
             "female": false,
             "age": "30대 초반",
             "exp": 3,
-            "speed": 68,
-            "kind": 96,
-            "diligence": 89,
+            "speed": 62,
+            "kind": 94,
+            "diligence": 90,
             "wage": 12200,
             "pref": "open",
             "shifts": {
@@ -1033,71 +1029,75 @@
             "interviewed": false,
             "hidden": [
               "diligence",
+              "kind"
+            ]
+          },
+          {
+            "id": "c2_103689",
+            "charId": "lee-jimin",
+            "name": "이지민",
+            "female": true,
+            "age": "30대 초반",
+            "exp": 2,
+            "speed": 65,
+            "kind": 72,
+            "diligence": 80,
+            "wage": 11240,
+            "pref": "mid",
+            "shifts": {
+              "open": false,
+              "mid": true,
+              "close": false
+            },
+            "sched": [
+              {
+                "start": 720,
+                "end": 1020
+              }
+            ],
+            "tags": [
+              "꼼꼼함",
+              "예민"
+            ],
+            "quote": "주문 실수는 거의 없어요. 대신 한꺼번에 몰리면 조금 예민해져요.",
+            "interviewed": false,
+            "hidden": [
+              "diligence",
               "speed"
             ]
           },
           {
-            "id": "c2_809243",
-            "charId": "moon-jihoon",
-            "name": "문지훈",
-            "female": false,
-            "age": "20대 초반",
-            "exp": 1,
-            "speed": 92,
-            "kind": 66,
-            "diligence": 68,
-            "wage": 10920,
+            "id": "c3_351204",
+            "charId": "jung-mikyung",
+            "name": "정미경",
+            "female": true,
+            "age": "40대 초반",
+            "exp": 2,
+            "speed": 54,
+            "kind": 71,
+            "diligence": 93,
+            "wage": 11240,
             "pref": "open",
             "shifts": {
               "open": true,
               "mid": false,
-              "close": false
+              "close": true
             },
             "sched": [
               {
                 "start": 420,
                 "end": 720
-              }
-            ],
-            "tags": [
-              "운동부 출신",
-              "에너지"
-            ],
-            "quote": "체력 하나는 자신 있습니다. 피크 시간대 맡겨주세요!",
-            "interviewed": false,
-            "hidden": [
-              "diligence",
-              "kind"
-            ]
-          },
-          {
-            "id": "c3_182049",
-            "charId": "lim-jaehyun",
-            "name": "임재현",
-            "female": false,
-            "age": "20대 중반",
-            "exp": 0,
-            "speed": 44,
-            "kind": 82,
-            "diligence": 56,
-            "wage": 10450,
-            "pref": "close",
-            "shifts": {
-              "open": false,
-              "mid": false,
-              "close": true
-            },
-            "sched": [
+              },
               {
                 "start": 1020,
                 "end": 1320
               }
             ],
             "tags": [
-              "음악 전공",
-              "감성"
+              "성실",
+              "책임감"
             ],
-            "quote": "음악 전공이에요. 매장 플레이리스트, 제가 짜면 분위기가 달라져요.",
+            "quote": "아이 키우면서 일해왔어요. 약속한 시간은 꼭 지킵니다.",
             "interviewed": false,
             "hidden": [
               "diligence",
@@ -1221,7 +1221,7 @@
         "adDay": "",
         "adCounts": {},
         "dailyRewardDay": "",
-        "lastSeen": 1797725810509,
+        "lastSeen": 1797732343242,
         "pendingOffline": null,
         "seenPrologue": true,
         "totalServed": 0,
@@ -1428,7 +1428,7 @@
     },
     "rush": {
       "rushUntil": 460.5,
-      "absMin": 435,
+      "absMin": 436.5,
       "toast": "30분간 러시 부스트가 적용됩니다.",
       "log": "러시 아워 부스트 시작! 손님도, 처리 속도도 오릅니다."
     },

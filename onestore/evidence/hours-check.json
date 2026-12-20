@@ -243,7 +243,7 @@
           "dow": 0
         },
         "report": {
-          "rev": 424412,
+          "rev": 440558,
           "hourly": true
         }
       }
@@ -261,7 +261,7 @@
       "name": "[시뮬] 정산 리포트에 시간대별 매출 포함",
       "ok": true,
       "detail": {
-        "rev": 424412,
+        "rev": 440558,
         "hourly": true
       }
     },

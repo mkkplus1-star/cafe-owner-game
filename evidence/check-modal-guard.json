@@ -1,0 +1,667 @@
+{
+ "url": {
+  "web": "https://mkkplus1-star.github.io/cafe-owner-game/",
+  "onestore": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/"
+ },
+ "ok": true,
+ "guardMs": 800,
+ "rows": [
+  {
+   "name": "[웹 모바일 390] 가드 상수 800ms · 모달 열림 직후 armed",
+   "ok": true,
+   "detail": {
+    "elapsed": 125,
+    "guardMs": 800
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 중 .modal pointer-events:none",
+   "ok": true,
+   "detail": {
+    "pointerEvents": "none",
+    "title": "카페 이름 정하기"
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 이름 모달 '건너뛰기' 버튼 위치 확보(뷰포트 안)",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "x": 195,
+    "y": 827.6,
+    "w": 360,
+    "h": 44,
+    "text": "기본 이름으로 건너뛰기",
+    "inView": true
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 중(185ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
+   "ok": true,
+   "detail": {
+    "elapsedAtClick": 185,
+    "elapsedAfter": 250,
+    "on": true,
+    "title": "카페 이름 정하기"
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 중 버튼 흐리게(opacity<1)",
+   "ok": true,
+   "detail": {
+    "btnOpacity": 0.519737,
+    "elapsed": 250
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 중 배경(backdrop) 클릭 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "elapsed": 307
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 중 키보드 Enter 활성화 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "elapsed": 365,
+    "arming": true
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 900ms 경과 → arming 해제 · pointer-events:auto",
+   "ok": true,
+   "detail": {
+    "elapsed": 902,
+    "arming": false,
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 해제 뒤 버튼 또렷해짐(opacity≈1)",
+   "ok": true,
+   "detail": {
+    "btnOpacity": 1
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 900ms 뒤 클릭 → 정상 동작(프롤로그 모달로 전환)",
+   "ok": true,
+   "detail": {
+    "title": "카페 사장 키우기",
+    "elapsed": 102
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 이어서 뜬 모달도 새 가드(arming·경과 102ms)",
+   "ok": true,
+   "detail": {
+    "arming": true,
+    "elapsed": 102
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 프롤로그 모달 가드 중 클릭 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 사장 키우기",
+    "elapsed": 203,
+    "seenPrologue": false
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 프롤로그 모달 900ms 뒤 클릭 → 영업 시작(모달 닫힘)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "modalOpen": false,
+    "seenPrologue": true,
+    "day": 1
+   }
+  },
+  {
+   "name": "[웹 모바일 390] queueModal 팝업 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "title": "가드 테스트 팝업",
+    "elapsed": 33
+   }
+  },
+  {
+   "name": "[웹 모바일 390] queueModal 팝업 가드 중 클릭 → 무반응(콜백 미실행)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "gClosed": 0,
+    "elapsed": 212
+   }
+  },
+  {
+   "name": "[웹 모바일 390] queueModal 팝업 900ms 뒤 클릭 → 정상 동작(콜백 1회·닫힘)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "gClosed": 1
+   }
+  },
+  {
+   "name": "[웹 모바일 390] act('reset') 확인 모달 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "title": "처음부터 시작할까요?",
+    "elapsed": 33
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 확인 모달 가드 중 '취소' 클릭 → 무반응(모달 유지)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "처음부터 시작할까요?",
+    "elapsed": 199
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 확인 모달 900ms 뒤 '취소' 클릭 → 닫힘·상태 유지(Day 1)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "day": 1
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 확인 모달 다시 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "elapsed": 32
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 확인 모달 가드 중 '처음부터 시작' 클릭 → 무반응(초기화 안 됨)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "처음부터 시작할까요?",
+    "day": 1,
+    "elapsed": 201
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 900ms 뒤 '처음부터 시작' → Day 1 초기화 + 카페 이름 모달 · 새 가드",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "day": 1,
+    "title": "카페 이름 정하기",
+    "arming": true,
+    "elapsed": 170
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가드 해제 뒤 배경(backdrop) 클릭 → 닫히지 않음(명시적 버튼으로만)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "arming": false
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 상수 800ms · 모달 열림 직후 armed",
+   "ok": true,
+   "detail": {
+    "elapsed": 101,
+    "guardMs": 800
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 중 .modal pointer-events:none",
+   "ok": true,
+   "detail": {
+    "pointerEvents": "none",
+    "title": "카페 이름 정하기"
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 이름 모달 '건너뛰기' 버튼 위치 확보(뷰포트 안)",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "x": 640,
+    "y": 771.6,
+    "w": 650,
+    "h": 44,
+    "text": "기본 이름으로 건너뛰기",
+    "inView": true
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 중(223ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
+   "ok": true,
+   "detail": {
+    "elapsedAtClick": 223,
+    "elapsedAfter": 287,
+    "on": true,
+    "title": "카페 이름 정하기"
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 중 버튼 흐리게(opacity<1)",
+   "ok": true,
+   "detail": {
+    "btnOpacity": 0.5,
+    "elapsed": 287
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 중 배경(backdrop) 클릭 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "elapsed": 341
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 중 키보드 Enter 활성화 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "elapsed": 397,
+    "arming": true
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 900ms 경과 → arming 해제 · pointer-events:auto",
+   "ok": true,
+   "detail": {
+    "elapsed": 902,
+    "arming": false,
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 해제 뒤 버튼 또렷해짐(opacity≈1)",
+   "ok": true,
+   "detail": {
+    "btnOpacity": 1
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 900ms 뒤 클릭 → 정상 동작(프롤로그 모달로 전환)",
+   "ok": true,
+   "detail": {
+    "title": "카페 사장 키우기",
+    "elapsed": 101
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 이어서 뜬 모달도 새 가드(arming·경과 101ms)",
+   "ok": true,
+   "detail": {
+    "arming": true,
+    "elapsed": 101
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 프롤로그 모달 가드 중 클릭 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 사장 키우기",
+    "elapsed": 179,
+    "seenPrologue": false
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 프롤로그 모달 900ms 뒤 클릭 → 영업 시작(모달 닫힘)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "modalOpen": false,
+    "seenPrologue": true,
+    "day": 1
+   }
+  },
+  {
+   "name": "[웹 PC 1280] queueModal 팝업 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "title": "가드 테스트 팝업",
+    "elapsed": 33
+   }
+  },
+  {
+   "name": "[웹 PC 1280] queueModal 팝업 가드 중 클릭 → 무반응(콜백 미실행)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "gClosed": 0,
+    "elapsed": 179
+   }
+  },
+  {
+   "name": "[웹 PC 1280] queueModal 팝업 900ms 뒤 클릭 → 정상 동작(콜백 1회·닫힘)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "gClosed": 1
+   }
+  },
+  {
+   "name": "[웹 PC 1280] act('reset') 확인 모달 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "title": "처음부터 시작할까요?",
+    "elapsed": 32
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 확인 모달 가드 중 '취소' 클릭 → 무반응(모달 유지)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "처음부터 시작할까요?",
+    "elapsed": 176
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 확인 모달 900ms 뒤 '취소' 클릭 → 닫힘·상태 유지(Day 1)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "day": 1
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 확인 모달 다시 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "elapsed": 33
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 확인 모달 가드 중 '처음부터 시작' 클릭 → 무반응(초기화 안 됨)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "처음부터 시작할까요?",
+    "day": 1,
+    "elapsed": 176
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 900ms 뒤 '처음부터 시작' → Day 1 초기화 + 카페 이름 모달 · 새 가드",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "day": 1,
+    "title": "카페 이름 정하기",
+    "arming": true,
+    "elapsed": 168
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가드 해제 뒤 배경(backdrop) 클릭 → 닫히지 않음(명시적 버튼으로만)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "arming": false
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 상수 800ms · 모달 열림 직후 armed",
+   "ok": true,
+   "detail": {
+    "elapsed": 70,
+    "guardMs": 800
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 중 .modal pointer-events:none",
+   "ok": true,
+   "detail": {
+    "pointerEvents": "none",
+    "title": "카페 이름 정하기"
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 이름 모달 '건너뛰기' 버튼 위치 확보(뷰포트 안)",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "x": 195,
+    "y": 818,
+    "w": 360,
+    "h": 44,
+    "text": "기본 이름으로 건너뛰기",
+    "inView": true
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 중(180ms) 실제 클릭 → 무반응(모달 유지·이름 모달 그대로)",
+   "ok": true,
+   "detail": {
+    "elapsedAtClick": 180,
+    "elapsedAfter": 244,
+    "on": true,
+    "title": "카페 이름 정하기"
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 중 버튼 흐리게(opacity<1)",
+   "ok": true,
+   "detail": {
+    "btnOpacity": 0.5,
+    "elapsed": 244
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 중 배경(backdrop) 클릭 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "elapsed": 297
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 중 키보드 Enter 활성화 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "elapsed": 352,
+    "arming": true
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 902ms 경과 → arming 해제 · pointer-events:auto",
+   "ok": true,
+   "detail": {
+    "elapsed": 904,
+    "arming": false,
+    "pointerEvents": "auto"
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 해제 뒤 버튼 또렷해짐(opacity≈1)",
+   "ok": true,
+   "detail": {
+    "btnOpacity": 1
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 900ms 뒤 클릭 → 정상 동작(프롤로그 모달로 전환)",
+   "ok": true,
+   "detail": {
+    "title": "카페 사장 키우기",
+    "elapsed": 101
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 이어서 뜬 모달도 새 가드(arming·경과 101ms)",
+   "ok": true,
+   "detail": {
+    "arming": true,
+    "elapsed": 101
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 프롤로그 모달 가드 중 클릭 → 무반응",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 사장 키우기",
+    "elapsed": 203,
+    "seenPrologue": false
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 프롤로그 모달 900ms 뒤 클릭 → 영업 시작(모달 닫힘)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "modalOpen": false,
+    "seenPrologue": true,
+    "day": 1
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] queueModal 팝업 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "title": "가드 테스트 팝업",
+    "elapsed": 34
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] queueModal 팝업 가드 중 클릭 → 무반응(콜백 미실행)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "gClosed": 0,
+    "elapsed": 197
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] queueModal 팝업 900ms 뒤 클릭 → 정상 동작(콜백 1회·닫힘)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "gClosed": 1
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] act('reset') 확인 모달 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "title": "처음부터 시작할까요?",
+    "elapsed": 33
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 확인 모달 가드 중 '취소' 클릭 → 무반응(모달 유지)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "처음부터 시작할까요?",
+    "elapsed": 199
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 확인 모달 900ms 뒤 '취소' 클릭 → 닫힘·상태 유지(Day 1)",
+   "ok": true,
+   "detail": {
+    "on": false,
+    "day": 1
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 확인 모달 다시 열림 → armed",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "arming": true,
+    "elapsed": 32
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 확인 모달 가드 중 '처음부터 시작' 클릭 → 무반응(초기화 안 됨)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "처음부터 시작할까요?",
+    "day": 1,
+    "elapsed": 199
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 900ms 뒤 '처음부터 시작' → Day 1 초기화 + 카페 이름 모달 · 새 가드",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "day": 1,
+    "title": "카페 이름 정하기",
+    "arming": true,
+    "elapsed": 167
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가드 해제 뒤 배경(backdrop) 클릭 → 닫히지 않음(명시적 버튼으로만)",
+   "ok": true,
+   "detail": {
+    "on": true,
+    "title": "카페 이름 정하기",
+    "arming": false
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  }
+ ]
+}

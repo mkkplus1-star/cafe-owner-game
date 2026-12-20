@@ -59,7 +59,7 @@
       {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797725773662-ucfuo94n"
+        "requestId": "cafe-1797732262811-d0rsbi8s"
       }
     ],
     "events": [
@@ -96,7 +96,7 @@
     "capped": false,
     "totalCalls": 3,
     "stored": {
-      "last": 1797725474702,
+      "last": 1797731963855,
       "date": "2026-12-20",
       "count": 2,
       "days": [
@@ -111,7 +111,7 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797725780935-r7be63hz"
+          "requestId": "cafe-1797732271452-3xu6mqxh"
         }
       ],
       "toast": "오프라인 수익 240,000원을 받았어요.",
@@ -122,16 +122,16 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797725780935-r7be63hz"
+          "requestId": "cafe-1797732271452-3xu6mqxh"
         },
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797725782018-31drk1vn"
+          "requestId": "cafe-1797732272598-6f0vszqt"
         }
       ],
       "toast": "30분간 러시 부스트가 적용됩니다.",
-      "rushUntil": 17755.5,
+      "rushUntil": 17754,
       "now": 17730
     },
     "hire": {
@@ -139,11 +139,11 @@
         {
           "kind": "rewarded",
           "placementId": "xAAAU-D7HW-XQDH-YP7B",
-          "requestId": "cafe-1797725783794-p2ja7h2e"
+          "requestId": "cafe-1797732274396-dhodeakp"
         }
       ],
       "toast": "새 면접 후보가 도착했어요.",
-      "label": "새 후보 보기  광고 · 무료까지 177분"
+      "label": "새 후보 보기  광고 · 무료까지 176분"
     }
   },
   "dayEnd": {
@@ -164,12 +164,12 @@
         }
       ],
       "day": 15,
-      "int": "{\"last\":1797725786849,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
+      "int": "{\"last\":1797732277436,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
     },
     "day21Cooldown": {
       "calls": [],
       "day": 22,
-      "int": "{\"last\":1797725786849,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
+      "int": "{\"last\":1797732277436,\"date\":\"2026-12-20\",\"count\":1,\"days\":[14]}"
     }
   },
   "results": [
@@ -347,7 +347,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "test-rwd",
-        "requestId": "cafe-1797725773662-ucfuo94n"
+        "requestId": "cafe-1797732262811-d0rsbi8s"
       }
     },
     {
@@ -470,7 +470,7 @@
       "name": "[발급] 저장값 = days·count·last 기록",
       "ok": true,
       "detail": {
-        "last": 1797725474702,
+        "last": 1797731963855,
         "date": "2026-12-20",
         "count": 2,
         "days": [
@@ -531,7 +531,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAU-D7HW-XQDH-YP7B",
-        "requestId": "cafe-1797725780935-r7be63hz"
+        "requestId": "cafe-1797732271452-3xu6mqxh"
       }
     },
     {
@@ -554,14 +554,14 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAU-D7HW-XQDH-YP7B",
-        "requestId": "cafe-1797725782018-31drk1vn"
+        "requestId": "cafe-1797732272598-6f0vszqt"
       }
     },
     {
       "name": "[보상2] 시청 후 30분 부스트 적용",
       "ok": true,
       "detail": {
-        "rushUntil": 17755.5,
+        "rushUntil": 17754,
         "now": 17730,
         "toast": "30분간 러시 부스트가 적용됩니다."
       }
@@ -577,7 +577,7 @@
       "detail": {
         "kind": "rewarded",
         "placementId": "xAAAU-D7HW-XQDH-YP7B",
-        "requestId": "cafe-1797725783794-p2ja7h2e"
+        "requestId": "cafe-1797732274396-dhodeakp"
       }
     },
     {
@@ -635,7 +635,7 @@
       "name": "[정산] Day 14 노출 기록(days=[14]·count=1)",
       "ok": true,
       "detail": {
-        "last": 1797725786849,
+        "last": 1797732277436,
         "date": "2026-12-20",
         "count": 1,
         "days": [
