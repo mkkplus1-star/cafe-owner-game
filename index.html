@@ -67,13 +67,19 @@ img{display:block}
   border-left:1px solid var(--line);border-right:1px solid var(--line);background:rgba(23,18,15,.6)}
 #hud{position:sticky;top:0;z-index:30;background:rgba(27,21,18,.96);backdrop-filter:blur(6px);
   border-bottom:1px solid var(--line);padding:10px 14px 9px}
-.hud-top{display:flex;align-items:center;gap:10px}
-.hud-grade{font-family:"Noto Serif KR",serif;font-weight:900;font-size:16px;color:var(--cream);white-space:nowrap}
-.hud-grade small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:10.5px;color:var(--mut)}
-.hud-cash{margin-left:auto;text-align:right}
+.hud-top{display:flex;align-items:center;gap:8px}
+.hud-grade{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Serif KR",serif;font-weight:900;font-size:16px;color:var(--cream);white-space:nowrap}
+.hud-grade small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-cash{flex:none;margin-left:auto;text-align:right;white-space:nowrap}
 .hud-cash .amt{font-weight:900;font-size:18px;color:var(--amber2);font-variant-numeric:tabular-nums}
 .hud-cash .amt.neg{color:var(--bad)}
 .hud-cash small{display:block;font-size:10.5px;color:var(--mut)}
+/* 상단 HUD 우측 '처음부터' — 경영 탭 맨 아래 묻혀 있던 초기화를 언제나 한눈에 보이는 자리로(확인 모달은 act('reset') 그대로 유지) */
+.hud-reset{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  background:#1c1410;border:1px solid var(--line2);border-radius:999px;color:var(--sub);
+  padding:0 8px;min-height:34px;font-size:11px;font-weight:800;white-space:nowrap;
+  touch-action:manipulation}
+.hud-reset:active{transform:translateY(1px)}
 .hud-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);
   border-radius:999px;padding:3px 10px;font-size:12px;color:var(--sub);min-height:26px}
@@ -551,6 +557,7 @@ select{min-height:42px;padding:8px 10px}
   .schedtime{min-width:42px;font-size:12.5px}
   .schedrow .slab{min-width:40px}
   .hud-cash .amt{font-size:16px}
+  .hud-reset{font-size:10.5px;padding:0 7px}
 }
 </style>
 </head>
@@ -4029,7 +4036,8 @@ function renderHud(){
    '<div class="hud-top"><div class="hud-grade">'+esc(cafeNameOf(S))+
    '<small>'+GRADES[S.grade].name+' · 카페 사장 키우기 · Day '+S.day+(S.branches?' · '+(S.branches+1)+'개 매장':'')+'</small></div>'+
    '<div class="hud-cash"><span class="amt'+(S.cash<0?" neg":"")+'">'+won(S.cash)+'</span>'+
-   '<small>'+(S.loan>0?"대출 "+won(S.loan):"보유 자금")+'</small></div></div>'+
+   '<small>'+(S.loan>0?"대출 "+won(S.loan):"보유 자금")+'</small></div>'+
+   '<button type="button" class="hud-reset" onclick="act(\'reset\')" aria-label="처음부터 시작하기" title="저장 기록을 지우고 처음부터 다시 시작">🔄 처음부터</button></div>'+
    '<div class="hud-row">'+
    '<span class="ctrlpill">'+pauseBtnHtml()+speedBtnHtml()+'</span>'+
    (paused?'<span class="chip pauseon" id="pauseFlag" role="status">'+ICON.pause+'<b>일시정지 중</b></span>':"")+
