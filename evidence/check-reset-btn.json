@@ -1,0 +1,663 @@
+{
+ "url": {
+  "web": "https://mkkplus1-star.github.io/cafe-owner-game/",
+  "onestore": "https://mkkplus1-star.github.io/cafe-owner-game/onestore/"
+ },
+ "ok": true,
+ "rows": [
+  {
+   "name": "[웹 모바일 390] 상단 HUD '🔄 처음부터' 버튼 표시",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 302,
+     "y": 75,
+     "w": 75,
+     "h": 34,
+     "right": 377,
+     "bottom": 109
+    },
+    "text": "🔄 처음부터",
+    "minH": "34px"
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 버튼이 화면 안 우측 상단",
+   "ok": true,
+   "detail": {
+    "x": 302,
+    "y": 75,
+    "w": 75,
+    "h": 34,
+    "right": 377,
+    "bottom": 109
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 가로 넘침 0 (문서)",
+   "ok": true,
+   "detail": {
+    "docSW": 390,
+    "vw": 390
+   }
+  },
+  {
+   "name": "[웹 모바일 390] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 364,
+    "cw": 364
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 모바일 하단 가로 메뉴 유지",
+   "ok": true,
+   "detail": {
+    "tabs": {
+     "x": 0,
+     "y": 785,
+     "w": 390,
+     "h": 59,
+     "right": 390,
+     "bottom": 844
+    },
+    "dir": "row"
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 실플레이 세이브 로드 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1021723
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 큰 자금·긴 이름에서도 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 390,
+    "hudTopSW": 364,
+    "hudTopCW": 364,
+    "gradeCW": 139,
+    "gradeSW": 160
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 클릭 시 확인 모달 유지",
+   "ok": true,
+   "detail": {
+    "title": "처음부터 시작할까요?",
+    "btns": [
+     "처음부터 시작",
+     "취소"
+    ]
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 취소 시 진행 상태 유지 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1256723,
+    "modalOn": false
+   }
+  },
+  {
+   "name": "[웹 모바일 390] '처음부터 시작' → Day 1·시작 자금 초기화",
+   "ok": true,
+   "detail": {
+    "day": 1,
+    "cash": 3000000,
+    "modalOn": true,
+    "title": "카페 이름 정하기",
+    "hasNameInput": true,
+    "savedDay": 1,
+    "savedCash": 3000000
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 초기화 뒤 카페 이름 모달",
+   "ok": true,
+   "detail": {
+    "title": "카페 이름 정하기",
+    "modalOn": true,
+    "hasNameInput": true
+   }
+  },
+  {
+   "name": "[웹 모바일 390] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 상단 HUD '🔄 처음부터' 버튼 표시",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 1192,
+     "y": 75,
+     "w": 75,
+     "h": 34,
+     "right": 1267,
+     "bottom": 109
+    },
+    "text": "🔄 처음부터",
+    "minH": "34px"
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 버튼이 화면 안 우측 상단",
+   "ok": true,
+   "detail": {
+    "x": 1192,
+    "y": 75,
+    "w": 75,
+    "h": 34,
+    "right": 1267,
+    "bottom": 109
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 가로 넘침 0 (문서)",
+   "ok": true,
+   "detail": {
+    "docSW": 1280,
+    "vw": 1280
+   }
+  },
+  {
+   "name": "[웹 PC 1280] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 1254,
+    "cw": 1254
+   }
+  },
+  {
+   "name": "[웹 PC 1280] PC 왼쪽 세로 메뉴 유지",
+   "ok": true,
+   "detail": {
+    "tabs": {
+     "x": 1,
+     "y": 178,
+     "w": 212,
+     "h": 416,
+     "right": 213,
+     "bottom": 594
+    },
+    "dir": "column"
+   }
+  },
+  {
+   "name": "[웹 PC 1280] PC HUD 칩 1줄 정렬 유지",
+   "ok": true,
+   "detail": {
+    "hudRowH": 42
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 실플레이 세이브 로드 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1021723
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 큰 자금·긴 이름에서도 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 1280,
+    "hudTopSW": 1254,
+    "hudTopCW": 1254,
+    "gradeCW": 1029,
+    "gradeSW": 1029
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 클릭 시 확인 모달 유지",
+   "ok": true,
+   "detail": {
+    "title": "처음부터 시작할까요?",
+    "btns": [
+     "처음부터 시작",
+     "취소"
+    ]
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 취소 시 진행 상태 유지 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1256723,
+    "modalOn": false
+   }
+  },
+  {
+   "name": "[웹 PC 1280] '처음부터 시작' → Day 1·시작 자금 초기화",
+   "ok": true,
+   "detail": {
+    "day": 1,
+    "cash": 3000000,
+    "modalOn": true,
+    "title": "카페 이름 정하기",
+    "hasNameInput": true,
+    "savedDay": 1,
+    "savedCash": 3000000
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 초기화 뒤 카페 이름 모달",
+   "ok": true,
+   "detail": {
+    "title": "카페 이름 정하기",
+    "modalOn": true,
+    "hasNameInput": true
+   }
+  },
+  {
+   "name": "[웹 PC 1280] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 상단 HUD '🔄 처음부터' 버튼 표시",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 277,
+     "y": 73,
+     "w": 72,
+     "h": 34,
+     "right": 349,
+     "bottom": 107
+    },
+    "text": "🔄 처음부터",
+    "minH": "34px"
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 버튼이 화면 안 우측 상단",
+   "ok": true,
+   "detail": {
+    "x": 277,
+    "y": 73,
+    "w": 72,
+    "h": 34,
+    "right": 349,
+    "bottom": 107
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 가로 넘침 0 (문서)",
+   "ok": true,
+   "detail": {
+    "docSW": 360,
+    "vw": 360
+   }
+  },
+  {
+   "name": "[웹 좁은 360] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 338,
+    "cw": 338
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 모바일 하단 가로 메뉴 유지",
+   "ok": true,
+   "detail": {
+    "tabs": {
+     "x": 0,
+     "y": 741,
+     "w": 360,
+     "h": 59,
+     "right": 360,
+     "bottom": 800
+    },
+    "dir": "row"
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 실플레이 세이브 로드 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1021723
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 큰 자금·긴 이름에서도 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 360,
+    "hudTopSW": 338,
+    "hudTopCW": 338,
+    "gradeCW": 117,
+    "gradeSW": 160
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 클릭 시 확인 모달 유지",
+   "ok": true,
+   "detail": {
+    "title": "처음부터 시작할까요?",
+    "btns": [
+     "처음부터 시작",
+     "취소"
+    ]
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 취소 시 진행 상태 유지 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1256723,
+    "modalOn": false
+   }
+  },
+  {
+   "name": "[웹 좁은 360] '처음부터 시작' → Day 1·시작 자금 초기화",
+   "ok": true,
+   "detail": {
+    "day": 1,
+    "cash": 3000000,
+    "modalOn": true,
+    "title": "카페 이름 정하기",
+    "hasNameInput": true,
+    "savedDay": 1,
+    "savedCash": 3000000
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 초기화 뒤 카페 이름 모달",
+   "ok": true,
+   "detail": {
+    "title": "카페 이름 정하기",
+    "modalOn": true,
+    "hasNameInput": true
+   }
+  },
+  {
+   "name": "[웹 좁은 360] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 상단 HUD '🔄 처음부터' 버튼 표시",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 302,
+     "y": 11,
+     "w": 75,
+     "h": 34,
+     "right": 377,
+     "bottom": 45
+    },
+    "text": "🔄 처음부터",
+    "minH": "34px"
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 버튼이 화면 안 우측 상단",
+   "ok": true,
+   "detail": {
+    "x": 302,
+    "y": 11,
+    "w": 75,
+    "h": 34,
+    "right": 377,
+    "bottom": 45
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 가로 넘침 0 (문서)",
+   "ok": true,
+   "detail": {
+    "docSW": 390,
+    "vw": 390
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 364,
+    "cw": 364
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 모바일 하단 가로 메뉴 유지",
+   "ok": true,
+   "detail": {
+    "tabs": {
+     "x": 0,
+     "y": 785,
+     "w": 390,
+     "h": 59,
+     "right": 390,
+     "bottom": 844
+    },
+    "dir": "row"
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 실플레이 세이브 로드 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1021723
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 큰 자금·긴 이름에서도 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 390,
+    "hudTopSW": 364,
+    "hudTopCW": 364,
+    "gradeCW": 139,
+    "gradeSW": 160
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 클릭 시 확인 모달 유지",
+   "ok": true,
+   "detail": {
+    "title": "처음부터 시작할까요?",
+    "btns": [
+     "처음부터 시작",
+     "취소"
+    ]
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 취소 시 진행 상태 유지 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1256723,
+    "modalOn": false
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] '처음부터 시작' → Day 1·시작 자금 초기화",
+   "ok": true,
+   "detail": {
+    "day": 1,
+    "cash": 3000000,
+    "modalOn": true,
+    "title": "카페 이름 정하기",
+    "hasNameInput": true,
+    "savedDay": 1,
+    "savedCash": 3000000
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 초기화 뒤 카페 이름 모달",
+   "ok": true,
+   "detail": {
+    "title": "카페 이름 정하기",
+    "modalOn": true,
+    "hasNameInput": true
+   }
+  },
+  {
+   "name": "[원스토어 모바일 390] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 상단 HUD '🔄 처음부터' 버튼 표시",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 1192,
+     "y": 11,
+     "w": 75,
+     "h": 34,
+     "right": 1267,
+     "bottom": 45
+    },
+    "text": "🔄 처음부터",
+    "minH": "34px"
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 버튼이 화면 안 우측 상단",
+   "ok": true,
+   "detail": {
+    "x": 1192,
+    "y": 11,
+    "w": 75,
+    "h": 34,
+    "right": 1267,
+    "bottom": 45
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 가로 넘침 0 (문서)",
+   "ok": true,
+   "detail": {
+    "docSW": 1280,
+    "vw": 1280
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 1254,
+    "cw": 1254
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] PC 왼쪽 세로 메뉴 유지",
+   "ok": true,
+   "detail": {
+    "tabs": {
+     "x": 1,
+     "y": 118,
+     "w": 212,
+     "h": 416,
+     "right": 213,
+     "bottom": 534
+    },
+    "dir": "column"
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] PC HUD 칩 1줄 정렬 유지",
+   "ok": true,
+   "detail": {
+    "hudRowH": 42
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 실플레이 세이브 로드 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1021723
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 큰 자금·긴 이름에서도 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 1280,
+    "hudTopSW": 1254,
+    "hudTopCW": 1254,
+    "gradeCW": 1029,
+    "gradeSW": 1029
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 클릭 시 확인 모달 유지",
+   "ok": true,
+   "detail": {
+    "title": "처음부터 시작할까요?",
+    "btns": [
+     "처음부터 시작",
+     "취소"
+    ]
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 취소 시 진행 상태 유지 (Day 13)",
+   "ok": true,
+   "detail": {
+    "day": 13,
+    "cash": 1256723,
+    "modalOn": false
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] '처음부터 시작' → Day 1·시작 자금 초기화",
+   "ok": true,
+   "detail": {
+    "day": 1,
+    "cash": 3000000,
+    "modalOn": true,
+    "title": "카페 이름 정하기",
+    "hasNameInput": true,
+    "savedDay": 1,
+    "savedCash": 3000000
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 초기화 뒤 카페 이름 모달",
+   "ok": true,
+   "detail": {
+    "title": "카페 이름 정하기",
+    "modalOn": true,
+    "hasNameInput": true
+   }
+  },
+  {
+   "name": "[원스토어 PC 1280] 콘솔 에러 0 · 페이지 예외 0",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "perrs": []
+   }
+  }
+ ]
+}
