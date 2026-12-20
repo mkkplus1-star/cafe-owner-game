@@ -26,10 +26,11 @@ img{display:block}
   border-left:1px solid var(--line);border-right:1px solid var(--line);background:rgba(23,18,15,.6)}
 #hud{position:sticky;top:0;z-index:30;background:rgba(27,21,18,.96);backdrop-filter:blur(6px);
   border-bottom:1px solid var(--line);padding:10px 14px 9px}
-.hud-top{display:flex;align-items:center;gap:8px}
-.hud-grade{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Serif KR",serif;font-weight:900;font-size:16px;color:var(--cream);white-space:nowrap}
-.hud-grade small{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hud-cash{flex:none;margin-left:auto;text-align:right;white-space:nowrap}
+/* 최상단 HUD(2026-12-21): 카페 이름·자금·처음부터는 1줄 그리드, 등급·Day 안내(.hud-sub)는 그 아래 전체 폭 한 줄 — 말줄임(...) 없이 줄바꿈 허용 */
+.hud-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name cash reset" "sub sub sub";align-items:center;column-gap:8px;row-gap:2px}
+.hud-grade{grid-area:name;min-width:0;font-family:"Noto Serif KR",serif;font-weight:900;font-size:16px;line-height:1.3;color:var(--cream);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hud-sub{grid-area:sub;min-width:0;font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:10.5px;line-height:1.35;color:var(--mut);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hud-cash{grid-area:cash;justify-self:end;flex:none;margin-left:auto;text-align:right;white-space:nowrap}
 .hud-cash .amt{font-weight:900;font-size:18px;color:var(--amber2);font-variant-numeric:tabular-nums}
 .hud-cash .amt.neg{color:var(--bad)}
 .hud-cash small{display:block;font-size:10.5px;color:var(--mut)}
@@ -3847,11 +3848,11 @@ function renderHud(){
   var w=weatherOf(S), ws=workingStaff(S);
   var prog=clamp((S.clockMin-S.openHour*60)/((S.closeHour-S.openHour)*60)*100,0,100);
   var html=
-   '<div class="hud-top"><div class="hud-grade">'+esc(cafeNameOf(S))+
-   '<small>'+GRADES[S.grade].name+' · 카페 사장 키우기 · Day '+S.day+(S.branches?' · '+(S.branches+1)+'개 매장':'')+'</small></div>'+
+   '<div class="hud-top"><div class="hud-grade">'+esc(cafeNameOf(S))+'</div>'+
    '<div class="hud-cash"><span class="amt'+(S.cash<0?" neg":"")+'">'+won(S.cash)+'</span>'+
    '<small>'+(S.loan>0?"대출 "+won(S.loan):"보유 자금")+'</small></div>'+
-   '<button type="button" class="hud-reset" onclick="act(\'reset\')" aria-label="처음부터 시작하기" title="저장 기록을 지우고 처음부터 다시 시작">🔄 처음부터</button></div>'+
+   '<button type="button" class="hud-reset" onclick="act(\'reset\')" aria-label="처음부터 시작하기" title="저장 기록을 지우고 처음부터 다시 시작">🔄 처음부터</button>'+
+   '<div class="hud-sub">'+GRADES[S.grade].name+' · 카페 사장 키우기 · Day '+S.day+(S.branches?' · '+(S.branches+1)+'개 매장':'')+'</div></div>'+
    '<div class="hud-row">'+
    '<span class="ctrlpill">'+pauseBtnHtml()+speedBtnHtml()+'</span>'+
    (paused?'<span class="chip pauseon" id="pauseFlag" role="status">'+ICON.pause+'<b>일시정지 중</b></span>':"")+
