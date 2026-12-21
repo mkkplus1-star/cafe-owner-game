@@ -28,7 +28,7 @@ JSONLD = (
     '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", '
     '"name": "Coffee Shop Tycoon: US Edition", "alternateName": "카페 사장 키우기", "url": "' + URL_EN + '", '
     '"description": "An idle cafe management sim with the real headaches of running a coffee shop: no-shows, '
-    'understaffed rushes, and payroll. Staff and owner schedules by day, weekday/weekend hours, hourly sales, and 2x speed.", '
+    'understaffed rushes, and payroll. Staff and owner schedules by day, weekday/weekend hours, hourly sales, and 4x speed.", '
     '"image": "' + URL_EN + 'og-image.png", "inLanguage": "en-US", '
     '"genre": ["Management Simulation", "Idle"], "applicationCategory": "Game", "operatingSystem": "Web", '
     '"playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, '
@@ -54,6 +54,25 @@ PLAYGAMA_HELPER = """  function adConfigured() { return !!AD_CONFIG.adsenseClien
   function playgamaOn() {
     return !!(window.PlaygamaAds && typeof window.PlaygamaAds.enabled === "function" && window.PlaygamaAds.enabled());
   }
+"""
+
+CROSS_PROMO_CSS = """<style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
+<style id="cross-promo-fold-2026-12-20">/* Footer 'More Games' links folded (2026-12-20): one-line chip (~38px) by default, tap to expand */
+details.cross-promo-fold{display:block;text-align:center;font-size:12px!important;line-height:1.35!important;padding:6px 0 0!important;margin:0 auto!important;color:#94a3b8}
+details.cross-promo-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:4px 14px;border:1px solid rgba(148,163,184,.45);border-radius:999px;background:rgba(15,23,42,.55);color:#94a3b8;font-size:12px;font-weight:700;line-height:1.2;user-select:none}
+details.cross-promo-fold>summary::-webkit-details-marker{display:none}
+details.cross-promo-fold>summary::marker{content:""}
+details.cross-promo-fold[open]>summary{color:#cbd5e1;border-color:rgba(148,163,184,.65)}
+details.cross-promo-fold .cross-promo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:7px;padding:0 2px}
+details.cross-promo-fold .cross-promo-row a{display:inline-block;padding:2px 9px!important;margin:0!important;font-size:11px!important;line-height:1.5!important;border:1px solid rgba(148,163,184,.45)!important;border-radius:999px;text-decoration:none!important;white-space:nowrap;color:#cbd5e1}
+details.cross-promo-fold+.site-foot{margin-top:6px!important;font-size:10.5px!important;line-height:1.5!important}
+</style>
+"""
+
+MORE_GAMES_FOOTER = """    <details class="cross-promo cross-promo-fold">
+      <summary>🎮 More Games (1)</summary>
+      <div class="cross-promo-row"><a href="https://mkkplus1-star.github.io/human-or-ai-game/en/" target="_blank" rel="noopener">Human or AI?</a></div>
+    </details>
 """
 
 PLAYGAMA_BANNER = """  function renderWebBanner(which) {
@@ -173,13 +192,14 @@ def main() -> int:
         "showRewarded",
     )
 
-    # 7) 개인정보처리방침은 저장소 루트의 privacy.html
+    # 7) 개인정보처리방침은 저장소 루트의 privacy.html + 하단 'More Games' 접힘 칩 + 접기 CSS
     html = must_replace(
         html,
-        '<a href="./privacy.html">Privacy Policy</a>',
-        '<a href="../privacy.html">Privacy Policy</a>',
-        "privacy-link",
+        '<p class="site-foot"><a href="./privacy.html">Privacy Policy</a></p>',
+        MORE_GAMES_FOOTER + '    <p class="site-foot"><a href="../privacy.html">Privacy Policy</a></p>',
+        "site-foot+more-games",
     )
+    html = must_replace(html, "</head>", CROSS_PROMO_CSS + "</head>", "cross-promo-css")
 
     OUT.write_text(html, encoding="utf-8")
 
@@ -201,6 +221,8 @@ def main() -> int:
         ("원스토어 분기 보존", "__ONESTORE_ADS__" in html and "isOnestore" in html),
         ("한국어판 링크 없음", 'hreflang="ko">한국어</a>' not in html and "More games" not in html),
         ("개인정보처리방침 ../", 'href="../privacy.html"' in html and 'href="./privacy.html"' not in html),
+        ("More Games 접힘 칩", 'details class="cross-promo cross-promo-fold"' in html and "🎮 More Games" in html and "details.cross-promo-fold" in html),
+        ("JSON-LD 4x", "and 4x speed" in html),
         ("한글 잔여: 별칭뿐",
          not any("\uac00" <= ch <= "\ud7a3" for ch in html.replace("카페 사장 키우기", ""))),
     ]

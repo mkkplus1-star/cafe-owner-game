@@ -165,7 +165,7 @@ def run_view(pw, label, viewport, mobile):
 
     # 사장(Owner on the Floor) 요일별 시간표
     o_open = pg.evaluate(
-        """() => { const b = Array.from(document.querySelectorAll('#tab-staff #ownerSchedBox button')).find(x => /Edit coverage|Collapse/.test(x.innerText)); if (!b) return false; b.click(); return true; }"""
+        """() => { const b = Array.from(document.querySelectorAll('#tab-staff #ownerSchedBox button')).find(x => /Edit your shifts|Edit coverage|Collapse/.test(x.innerText)); if (!b) return false; b.click(); return true; }"""
     )
     pg.wait_for_timeout(600)
     odays = pg.query_selector_all("#tab-staff #ownerSchedBox .dayseg button")

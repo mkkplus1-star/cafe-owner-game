@@ -1,0 +1,64 @@
+[
+  {
+    "viewport": "1440x900",
+    "label": "desktop",
+    "title": "Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game",
+    "removed_ok": true,
+    "ad_placeholder_visible": false,
+    "external_requests": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap",
+      "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2"
+    ],
+    "tabs": 7,
+    "modal_on_load": true,
+    "hud_text": "Maple Street Coffee | $30,000 | Cash on hand | 🔄 Restart | Neighborhood Cafe · Coffee Shop Tycoon · Day 1 | Pause | 1× | 2× | 4× | 7:01 AM | Morning commute ru",
+    "home_len": 2218,
+    "overflow": 0,
+    "active_tab_at_shot": "Operations",
+    "tab_names": [
+      "Operations",
+      "Staff",
+      "Hire",
+      "Stock",
+      "Equipment",
+      "Manage",
+      "Reviews"
+    ],
+    "tabs_ok": true,
+    "console_errors": [],
+    "page_errors": [],
+    "http_4xx": []
+  },
+  {
+    "viewport": "390x844",
+    "label": "mobile",
+    "title": "Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game",
+    "removed_ok": true,
+    "ad_placeholder_visible": false,
+    "external_requests": [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap",
+      "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2"
+    ],
+    "tabs": 7,
+    "modal_on_load": true,
+    "hud_text": "The Reading Cafe | $30,000 | Cash on hand | 🔄 Restart | Neighborhood Cafe · Coffee Shop Tycoon · Day 1 | Pause | 1× | 2× | 4× | 7:01 AM | Morning commute rush ",
+    "home_len": 2278,
+    "overflow": 0,
+    "active_tab_at_shot": "Operations",
+    "tab_names": [
+      "Operations",
+      "Staff",
+      "Hire",
+      "Stock",
+      "Equipment",
+      "Manage",
+      "Reviews"
+    ],
+    "tabs_ok": true,
+    "console_errors": [],
+    "page_errors": [],
+    "http_4xx": []
+  }
+]

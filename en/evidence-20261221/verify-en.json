@@ -1,0 +1,256 @@
+{
+  "url": "http://127.0.0.1:8765/en/index.html",
+  "ok": true,
+  "rows": [
+    {
+      "name": "[desktop] HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "[desktop] 영문 title",
+      "ok": true,
+      "detail": "Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game"
+    },
+    {
+      "name": "[desktop] HUD 표시",
+      "ok": true,
+      "detail": "Where the Sun Lingers | $30,000 | Cash on hand | 🔄 Restart | Neighbo"
+    },
+    {
+      "name": "[desktop] 애드센스 대기 슬롯",
+      "ok": true,
+      "detail": "AD Web · ad slot (pending approval) · shows a"
+    },
+    {
+      "name": "[desktop] 첫 방문 이름 입력",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 첫 화면 가로 넘침 0",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "[desktop] 영업 시작(시계 진행)",
+      "ok": true,
+      "detail": "day=1 clock=436.5 cash=$12000000"
+    },
+    {
+      "name": "[desktop] 게임 화면 가로 넘침 0",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "[desktop] Pause 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 시간 멈추기 3초 정지",
+      "ok": true,
+      "detail": "clock 436.5→436.5 served 2→2"
+    },
+    {
+      "name": "[desktop] 재개 후 다시 진행",
+      "ok": true,
+      "detail": "clock 436.5→450"
+    },
+    {
+      "name": "[desktop] 2× 배속 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 2× 배속 적용",
+      "ok": true,
+      "detail": "speed=2"
+    },
+    {
+      "name": "[desktop] 1× 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 탭 7종(영문)",
+      "ok": true,
+      "detail": "['Operations', 'Staff', 'Hire', 'Stock', 'Equipment', 'Manage', 'Reviews']"
+    },
+    {
+      "name": "[desktop] 미국 노무 규칙(임금·팁·오버타임)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] 사장 요일별 시간표 7칸",
+      "ok": true,
+      "detail": "days=7"
+    },
+    {
+      "name": "[desktop] 사장 시간표 요일 적용(Sat Full-time)",
+      "ok": true,
+      "detail": "[{\"start\":690,\"end\":750},{\"start\":1020,\"end\":1320}] → [{\"start\":420,\"end\":1140}]"
+    },
+    {
+      "name": "[desktop] 직원 요일별 시간표 7칸",
+      "ok": true,
+      "detail": "days=7"
+    },
+    {
+      "name": "[desktop] 직원 시간표 Sun=Off 적용",
+      "ok": true,
+      "detail": "[{\"start\":420,\"end\":690},{\"start\":750,\"end\":1020}] → []"
+    },
+    {
+      "name": "[desktop] Manage 탭 렌더",
+      "ok": true,
+      "detail": "Business overview"
+    },
+    {
+      "name": "[desktop] 운영·메뉴·이벤트 UI",
+      "ok": true,
+      "detail": "7:43 AM · Morning commute rush · Traffic x1.4"
+    },
+    {
+      "name": "[desktop] 전체 가로 넘침 0",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "[desktop] 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[desktop] pageerror 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[mobile] HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "[mobile] 영문 title",
+      "ok": true,
+      "detail": "Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game"
+    },
+    {
+      "name": "[mobile] HUD 표시",
+      "ok": true,
+      "detail": "Today's Forecast Cafe | $30,000 | Cash on hand | 🔄 Restart | Neighbo"
+    },
+    {
+      "name": "[mobile] 애드센스 대기 슬롯",
+      "ok": true,
+      "detail": "AD Web · ad slot (pending approval) · shows a"
+    },
+    {
+      "name": "[mobile] 첫 방문 이름 입력",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 첫 화면 가로 넘침 0",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "[mobile] 영업 시작(시계 진행)",
+      "ok": true,
+      "detail": "day=1 clock=436.5 cash=$12000000"
+    },
+    {
+      "name": "[mobile] 게임 화면 가로 넘침 0",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "[mobile] Pause 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 시간 멈추기 3초 정지",
+      "ok": true,
+      "detail": "clock 436.5→436.5 served 2→2"
+    },
+    {
+      "name": "[mobile] 재개 후 다시 진행",
+      "ok": true,
+      "detail": "clock 436.5→448.5"
+    },
+    {
+      "name": "[mobile] 2× 배속 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 2× 배속 적용",
+      "ok": true,
+      "detail": "speed=2"
+    },
+    {
+      "name": "[mobile] 1× 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 탭 7종(영문)",
+      "ok": true,
+      "detail": "['Operations', 'Staff', 'Hire', 'Stock', 'Equipment', 'Manage', 'Reviews']"
+    },
+    {
+      "name": "[mobile] 미국 노무 규칙(임금·팁·오버타임)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] 사장 요일별 시간표 7칸",
+      "ok": true,
+      "detail": "days=7"
+    },
+    {
+      "name": "[mobile] 사장 시간표 요일 적용(Sat Full-time)",
+      "ok": true,
+      "detail": "[{\"start\":690,\"end\":750},{\"start\":1020,\"end\":1320}] → [{\"start\":420,\"end\":1140}]"
+    },
+    {
+      "name": "[mobile] 직원 요일별 시간표 7칸",
+      "ok": true,
+      "detail": "days=7"
+    },
+    {
+      "name": "[mobile] 직원 시간표 Sun=Off 적용",
+      "ok": true,
+      "detail": "[{\"start\":420,\"end\":690},{\"start\":750,\"end\":1020}] → []"
+    },
+    {
+      "name": "[mobile] Manage 탭 렌더",
+      "ok": true,
+      "detail": "Business overview"
+    },
+    {
+      "name": "[mobile] 운영·메뉴·이벤트 UI",
+      "ok": true,
+      "detail": "7:42 AM · Morning commute rush · Traffic x1.4"
+    },
+    {
+      "name": "[mobile] 전체 가로 넘침 0",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "[mobile] 콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[mobile] pageerror 0",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

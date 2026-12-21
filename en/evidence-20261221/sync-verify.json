@@ -1,0 +1,648 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "name": "[m360] 첫 방문 모달(카페 이름 입력)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 새 모달 열리면 .arming 가드 켜짐",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 모달 0.8초 가드: 열린 직후 실제 클릭 무반응",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 0.9초 뒤 가드 해제(arming 제거)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 0.9초 뒤 정상 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 최상단 HUD 말줄임/잘림 0건",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m360] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 338,
+    "cw": 338
+   }
+  },
+  {
+   "name": "[m360] 문서 가로 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 360,
+    "vw": 360
+   }
+  },
+  {
+   "name": "[m360] 카페 이름 온전 표시",
+   "ok": true,
+   "detail": {
+    "text": "Morning Brew Caf"
+   }
+  },
+  {
+   "name": "[m360] 등급·Day 안내(.hud-sub) 온전 표시",
+   "ok": true,
+   "detail": {
+    "text": "Neighborhood Cafe · Coffee Shop Tycoon · Day 1"
+   }
+  },
+  {
+   "name": "[m360] 🔄 Restart 버튼 우측 상단",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 280,
+     "y": 73,
+     "w": 69,
+     "h": 34,
+     "right": 349,
+     "bottom": 107
+    },
+    "text": "🔄 Restart"
+   }
+  },
+  {
+   "name": "[m360] 이름·자금·Restart 겹침 없음",
+   "ok": true,
+   "detail": {
+    "name": {
+     "x": 11,
+     "y": 80,
+     "w": 185,
+     "h": 20,
+     "right": 196,
+     "bottom": 100
+    },
+    "cash": {
+     "x": 204,
+     "y": 71,
+     "w": 68,
+     "h": 38,
+     "right": 272,
+     "bottom": 109
+    },
+    "btn": {
+     "x": 280,
+     "y": 73,
+     "w": 69,
+     "h": 34,
+     "right": 349,
+     "bottom": 107
+    }
+   }
+  },
+  {
+   "name": "[m360] 스트레스(긴 이름·최고 등급·지점·큰 자금·대출) 잘림 0건",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m360] 🔄 Restart → 확인 모달 + 0.8초 가드",
+   "ok": true,
+   "detail": "Start over from scratch? |  | Your cafe’s cash, staff, and equip"
+  },
+  {
+   "name": "[m360] 알바 시간표 편집 열기 → autoPause",
+   "ok": true,
+   "detail": {
+    "opened": true,
+    "paused": true,
+    "openIds": "{\"s_first\":true}"
+   }
+  },
+  {
+   "name": "[m360] 오늘 요일 칩 기본 선택 + 오늘 안내 문구",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "todayIdx": 0,
+    "dotText": "Mon",
+    "selText": "Mon",
+    "note": true
+   }
+  },
+  {
+   "name": "[m360] 당일 알바 시간표 즉시 반영(syncTodayScheduleEdit)",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "ivs": 1,
+    "ivs2": 1,
+    "att": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   }
+  },
+  {
+   "name": "[m360] 일시정지 중 배속 버튼 → 재개",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 모달 가드: 100ms 내 실제 클릭 차단",
+   "ok": true,
+   "detail": {
+    "box": {
+     "x": 180,
+     "y": 729.060546875
+    }
+   }
+  },
+  {
+   "name": "[m360] 모달 가드: 0.9초 뒤 정상 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m360] 하단 🎮 More Games 접힘 칩(1줄·약 38px)",
+   "ok": true,
+   "detail": {
+    "text": "🎮 More Games (1)",
+    "summaryH": 32,
+    "blockH": 38,
+    "openBefore": false,
+    "openAfter": true,
+    "links": 1
+   }
+  },
+  {
+   "name": "[m360] 콘솔 에러 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m360] pageerror 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m360] 공석 있는 상태에서 Staff 탭 진입 → autoPause + 배지",
+   "ok": true,
+   "detail": {
+    "gap": {
+     "vac": 1
+    },
+    "res": {
+     "paused": true,
+     "toast": "There's a staffing gap today — time is paused. Adjust the schedule, then hit ▶ Resume.",
+     "badge": true,
+     "tab": "staff"
+    }
+   }
+  },
+  {
+   "name": "[m360] Phase B 콘솔/페이지 에러 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m390] 첫 방문 모달(카페 이름 입력)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 새 모달 열리면 .arming 가드 켜짐",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 모달 0.8초 가드: 열린 직후 실제 클릭 무반응",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 0.9초 뒤 가드 해제(arming 제거)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 0.9초 뒤 정상 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 최상단 HUD 말줄임/잘림 0건",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m390] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 364,
+    "cw": 364
+   }
+  },
+  {
+   "name": "[m390] 문서 가로 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 390,
+    "vw": 390
+   }
+  },
+  {
+   "name": "[m390] 카페 이름 온전 표시",
+   "ok": true,
+   "detail": {
+    "text": "Morning Brew Caf"
+   }
+  },
+  {
+   "name": "[m390] 등급·Day 안내(.hud-sub) 온전 표시",
+   "ok": true,
+   "detail": {
+    "text": "Neighborhood Cafe · Coffee Shop Tycoon · Day 1"
+   }
+  },
+  {
+   "name": "[m390] 🔄 Restart 버튼 우측 상단",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 303,
+     "y": 75,
+     "w": 74,
+     "h": 34,
+     "right": 377,
+     "bottom": 109
+    },
+    "text": "🔄 Restart"
+   }
+  },
+  {
+   "name": "[m390] 이름·자금·Restart 겹침 없음",
+   "ok": true,
+   "detail": {
+    "name": {
+     "x": 13,
+     "y": 82,
+     "w": 203,
+     "h": 20,
+     "right": 216,
+     "bottom": 102
+    },
+    "cash": {
+     "x": 224,
+     "y": 72,
+     "w": 71,
+     "h": 40,
+     "right": 295,
+     "bottom": 112
+    },
+    "btn": {
+     "x": 303,
+     "y": 75,
+     "w": 74,
+     "h": 34,
+     "right": 377,
+     "bottom": 109
+    }
+   }
+  },
+  {
+   "name": "[m390] 스트레스(긴 이름·최고 등급·지점·큰 자금·대출) 잘림 0건",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m390] 🔄 Restart → 확인 모달 + 0.8초 가드",
+   "ok": true,
+   "detail": "Start over from scratch? |  | Your cafe’s cash, staff, and equip"
+  },
+  {
+   "name": "[m390] 알바 시간표 편집 열기 → autoPause",
+   "ok": true,
+   "detail": {
+    "opened": true,
+    "paused": true,
+    "openIds": "{\"s_first\":true}"
+   }
+  },
+  {
+   "name": "[m390] 오늘 요일 칩 기본 선택 + 오늘 안내 문구",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "todayIdx": 0,
+    "dotText": "Mon",
+    "selText": "Mon",
+    "note": true
+   }
+  },
+  {
+   "name": "[m390] 당일 알바 시간표 즉시 반영(syncTodayScheduleEdit)",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "ivs": 1,
+    "ivs2": 1,
+    "att": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   }
+  },
+  {
+   "name": "[m390] 일시정지 중 배속 버튼 → 재개",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 모달 가드: 100ms 내 실제 클릭 차단",
+   "ok": true,
+   "detail": {
+    "box": {
+     "x": 195,
+     "y": 773.0540771484375
+    }
+   }
+  },
+  {
+   "name": "[m390] 모달 가드: 0.9초 뒤 정상 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[m390] 하단 🎮 More Games 접힘 칩(1줄·약 38px)",
+   "ok": true,
+   "detail": {
+    "text": "🎮 More Games (1)",
+    "summaryH": 32,
+    "blockH": 38,
+    "openBefore": false,
+    "openAfter": true,
+    "links": 1
+   }
+  },
+  {
+   "name": "[m390] 콘솔 에러 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m390] pageerror 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[m390] 공석 있는 상태에서 Staff 탭 진입 → autoPause + 배지",
+   "ok": true,
+   "detail": {
+    "gap": {
+     "vac": 1
+    },
+    "res": {
+     "paused": true,
+     "toast": "There's a staffing gap today — time is paused. Adjust the schedule, then hit ▶ Resume.",
+     "badge": true,
+     "tab": "staff"
+    }
+   }
+  },
+  {
+   "name": "[m390] Phase B 콘솔/페이지 에러 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[desk1440] 첫 방문 모달(카페 이름 입력)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 새 모달 열리면 .arming 가드 켜짐",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 모달 0.8초 가드: 열린 직후 실제 클릭 무반응",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 0.9초 뒤 가드 해제(arming 제거)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 0.9초 뒤 정상 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 최상단 HUD 말줄임/잘림 0건",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[desk1440] hud-top 내부 넘침 0",
+   "ok": true,
+   "detail": {
+    "sw": 1294,
+    "cw": 1294
+   }
+  },
+  {
+   "name": "[desk1440] 문서 가로 넘침 0",
+   "ok": true,
+   "detail": {
+    "docSW": 1440,
+    "vw": 1440
+   }
+  },
+  {
+   "name": "[desk1440] 카페 이름 온전 표시",
+   "ok": true,
+   "detail": {
+    "text": "Morning Brew Caf"
+   }
+  },
+  {
+   "name": "[desk1440] 등급·Day 안내(.hud-sub) 온전 표시",
+   "ok": true,
+   "detail": {
+    "text": "Neighborhood Cafe · Coffee Shop Tycoon · Day 1"
+   }
+  },
+  {
+   "name": "[desk1440] 🔄 Restart 버튼 우측 상단",
+   "ok": true,
+   "detail": {
+    "btn": {
+     "x": 1293,
+     "y": 75,
+     "w": 74,
+     "h": 34,
+     "right": 1367,
+     "bottom": 109
+    },
+    "text": "🔄 Restart"
+   }
+  },
+  {
+   "name": "[desk1440] 이름·자금·Restart 겹침 없음",
+   "ok": true,
+   "detail": {
+    "name": {
+     "x": 73,
+     "y": 82,
+     "w": 1133,
+     "h": 20,
+     "right": 1206,
+     "bottom": 102
+    },
+    "cash": {
+     "x": 1214,
+     "y": 72,
+     "w": 71,
+     "h": 40,
+     "right": 1285,
+     "bottom": 112
+    },
+    "btn": {
+     "x": 1293,
+     "y": 75,
+     "w": 74,
+     "h": 34,
+     "right": 1367,
+     "bottom": 109
+    }
+   }
+  },
+  {
+   "name": "[desk1440] 스트레스(긴 이름·최고 등급·지점·큰 자금·대출) 잘림 0건",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[desk1440] 🔄 Restart → 확인 모달 + 0.8초 가드",
+   "ok": true,
+   "detail": "Start over from scratch? |  | Your cafe’s cash, staff, and equip"
+  },
+  {
+   "name": "[desk1440] 알바 시간표 편집 열기 → autoPause",
+   "ok": true,
+   "detail": {
+    "opened": true,
+    "paused": true,
+    "openIds": "{\"s_first\":true}"
+   }
+  },
+  {
+   "name": "[desk1440] 오늘 요일 칩 기본 선택 + 오늘 안내 문구",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "todayIdx": 0,
+    "dotText": "Mon",
+    "selText": "Mon",
+    "note": true
+   }
+  },
+  {
+   "name": "[desk1440] 당일 알바 시간표 즉시 반영(syncTodayScheduleEdit)",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "ivs": 1,
+    "ivs2": 1,
+    "att": {
+     "status": "ok",
+     "lateMin": 0
+    }
+   }
+  },
+  {
+   "name": "[desk1440] 일시정지 중 배속 버튼 → 재개",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 모달 가드: 100ms 내 실제 클릭 차단",
+   "ok": true,
+   "detail": {
+    "box": {
+     "x": 720,
+     "y": 829.067626953125
+    }
+   }
+  },
+  {
+   "name": "[desk1440] 모달 가드: 0.9초 뒤 정상 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "[desk1440] 하단 🎮 More Games 접힘 칩(1줄·약 38px)",
+   "ok": true,
+   "detail": {
+    "text": "🎮 More Games (1)",
+    "summaryH": 32,
+    "blockH": 38,
+    "openBefore": false,
+    "openAfter": true,
+    "links": 1
+   }
+  },
+  {
+   "name": "[desk1440] PC 왼쪽 sticky 세로 메뉴 + 2단 그리드",
+   "ok": true,
+   "detail": {
+    "pos": "sticky",
+    "dir": "column",
+    "left": 61,
+    "w": 212,
+    "mainLeft": 273,
+    "cols": 2,
+    "before": "\"Cafe Menu\""
+   }
+  },
+  {
+   "name": "[desk1440] 콘솔 에러 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[desk1440] pageerror 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "[desk1440] 공석 있는 상태에서 Staff 탭 진입 → autoPause + 배지",
+   "ok": true,
+   "detail": {
+    "gap": {
+     "vac": 1
+    },
+    "res": {
+     "paused": true,
+     "toast": "Counter gap alert — time is paused. Adjust the schedule, then hit ▶ Resume.",
+     "badge": true,
+     "tab": "staff"
+    }
+   }
+  },
+  {
+   "name": "[desk1440] Phase B 콘솔/페이지 에러 0",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

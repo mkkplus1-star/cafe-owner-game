@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Coffee Shop Tycoon: US Edition — Coffee Shop Management Sim | Free Web Game</title>
-    <meta name="description" content="An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Set staff and owner schedules by day, weekday/weekend hours, and track hourly sales at up to 4x speed — try running one before you open your own. Free web game.">
+    <meta name="keywords" content="cafe tycoon, coffee shop game, management sim, idle game, business simulation, free browser game">
+<meta name="description" content="An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Set staff and owner schedules by day, weekday/weekend hours, and hire from 28 staff characters, track hourly sales at up to 4x speed — try running one before you open your own. Free web game.">
     <meta property="og:title" content="Coffee Shop Tycoon: US Edition">
-    <meta property="og:description" content="A cafe management sim built around the real headaches of running a coffee shop — no-shows, understaffed rushes, and payroll — with daily schedules, weekday/weekend hours, hourly sales, and up to 4x speed.">
+    <meta property="og:description" content="A cafe management sim built around the real headaches of running a coffee shop — no-shows, understaffed rushes, and payroll — with 28 staff characters, daily schedules, weekday/weekend hours, hourly sales, and up to 4x speed.">
     <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChemiTech Web Tools">
 <meta property="og:image" content="https://mkkplus1-star.github.io/cafe-owner-game/og-image.png">
@@ -60,13 +61,20 @@ img{display:block}
   border-left:1px solid var(--line);border-right:1px solid var(--line);background:rgba(23,18,15,.6)}
 #hud{position:sticky;top:0;z-index:30;background:rgba(27,21,18,.96);backdrop-filter:blur(6px);
   border-bottom:1px solid var(--line);padding:10px 14px 9px}
-.hud-top{display:flex;align-items:center;gap:10px}
-.hud-grade{font-family:"Playfair Display",serif;font-weight:900;font-size:16px;color:var(--cream);white-space:nowrap}
-.hud-grade small{display:block;font-family:'Inter',system-ui,sans-serif;font-weight:500;font-size:10.5px;color:var(--mut)}
-.hud-cash{margin-left:auto;text-align:right}
+/* Top HUD (2026-12-21): cafe name, cash and Restart sit on one grid row; tier/Day line (.hud-sub) drops to a full-width row below — no ellipsis, wrapping allowed */
+.hud-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name cash reset" "sub sub sub";align-items:center;column-gap:8px;row-gap:2px}
+.hud-grade{grid-area:name;min-width:0;font-family:"Playfair Display",serif;font-weight:900;font-size:16px;line-height:1.3;color:var(--cream);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hud-sub{grid-area:sub;min-width:0;font-family:'Inter',system-ui,sans-serif;font-weight:500;font-size:10.5px;line-height:1.35;color:var(--mut);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hud-cash{grid-area:cash;justify-self:end;flex:none;margin-left:auto;text-align:right;white-space:nowrap}
 .hud-cash .amt{font-weight:900;font-size:18px;color:var(--amber2);font-variant-numeric:tabular-nums}
 .hud-cash .amt.neg{color:var(--bad)}
 .hud-cash small{display:block;font-size:10.5px;color:var(--mut)}
+/* Restart at the top right — the reset buried at the bottom of Manage is now always one tap away (confirm modal via act('reset') unchanged) */
+.hud-reset{grid-area:reset;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  background:#1c1410;border:1px solid var(--line2);border-radius:999px;color:var(--sub);
+  padding:0 8px;min-height:34px;font-size:11px;font-weight:800;white-space:nowrap;
+  touch-action:manipulation}
+.hud-reset:active{transform:translateY(1px)}
 .hud-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);
   border-radius:999px;padding:3px 10px;font-size:12px;color:var(--sub);min-height:26px}
@@ -218,7 +226,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
   font-weight:900;border-radius:99px;padding:0 6px;line-height:16px}
 #modalWrap{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(10,7,5,.72)}
 #modalWrap.on{display:flex}
-.modal{width:100%;max-width:448px;max-height:88dvh;overflow-y:auto;background:linear-gradient(180deg,#2e241e,#211913);
+.modal{position:relative;width:100%;max-width:448px;max-height:88dvh;overflow-y:auto;background:linear-gradient(180deg,#2e241e,#211913);
   border:1px solid var(--line2);border-bottom:none;border-radius:22px 22px 0 0;
   padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));animation:up .28s ease}
 @keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
@@ -229,6 +237,13 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
 .modal .mbody p{margin:0 0 10px}
 .modal .choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .modal .choices .btn{width:100%;padding:13px;font-size:14.5px}
+/* Misclick guard (0.8s): right as a modal appears, inner buttons and the backdrop are locked (pointer-events + trusted click timestamp).
+   A bar fills over 0.8s at the top; buttons start dimmed and sharpen when the guard lifts. */
+#modalWrap.arming .modal{pointer-events:none}
+#modalWrap.arming .modal::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--amber2),#fbbf24);transform-origin:left;animation:modalGuardBar .8s linear forwards;pointer-events:none}
+@keyframes modalGuardBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.modal .btn{transition:opacity .2s ease,filter .2s ease}
+#modalWrap.arming .modal .btn{opacity:.5;filter:saturate(.55)}
 .dlg{background:#1c1410;border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px;font-size:13.5px}
 .dlg .who{font-weight:900;color:var(--amber2);font-size:12px;margin-bottom:2px}
 .dlg.me .who{color:var(--info)}
@@ -287,6 +302,12 @@ input[type=range]{width:100%;accent-color:var(--amber);height:36px;margin:0}
   color:var(--sub);font-size:12.5px;font-weight:900}
 .dayseg button.empty{color:var(--mut)}
 .dayseg button.on{background:linear-gradient(180deg,#d97706,#b45309);border-color:#92400e;color:#fff7e6}
+/* Today's weekday chip: dot at top-right (no text length change) + past hours dimmed in the timeline */
+.dayseg button.today{position:relative}
+.dayseg button.today::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#fbbf24}
+.dayseg button.today.on::after{background:#fff7e6}
+.tlrow.past{opacity:.5}
+.tlrow.now .th{color:#fbbf24;font-weight:800}
 .schedhead{display:flex;align-items:center;gap:8px}
 .schedhead .small{word-break:keep-all;line-height:1.35}
 /* Hourly sales — mini bars (fixed px height; tap a bar for that hour's amount) */
@@ -384,20 +405,35 @@ select{font-family:inherit;background:#1c1410;border:1px solid var(--line2);colo
   .site-foot a { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
 button,.chip,.kv .v{overflow-wrap:break-word} .btn{white-space:normal;line-height:1.25}
 </style>
-<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged */
+<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged — 2026-12-20 PC menu optimization (left vertical menu) */
 @media (min-width:1024px){button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
-#app{max-width:1320px!important}
-#tabs{max-width:1320px!important;padding-left:16px;padding-right:16px}
-#tabs button{font-size:14px!important;padding-top:10px;padding-bottom:10px}
-main{padding:18px 20px 110px!important}
-#hud{padding-left:20px;padding-right:20px}
+#app{max-width:1320px!important;display:grid!important;grid-template-columns:212px minmax(0,1fr);grid-template-rows:auto auto 1fr}
+#ad-top{grid-column:1/-1}
+#hud{grid-column:1/-1;padding-left:20px;padding-right:20px}
+#hud .hud-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#hud .hud-row::-webkit-scrollbar{display:none}
+#hud .hud-row>*{flex:none}
+main{grid-column:2;grid-row:3;min-width:0;padding:18px 20px 24px!important}
+#tabs{grid-column:1;grid-row:3;position:sticky!important;top:118px;align-self:start;display:flex!important;flex-direction:column;gap:4px;
+  width:auto!important;max-width:none!important;max-height:calc(100vh - 132px);overflow-y:auto;
+  left:auto!important;bottom:auto!important;transform:none!important;z-index:20;
+  border-top:none!important;border-right:1px solid var(--line);background:transparent;
+  padding:14px 10px 14px!important;border-radius:0}
+#tabs::before{content:"Cafe Menu";display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mut);padding:0 10px 8px}
+#tabs button{flex:none!important;flex-direction:row!important;justify-content:flex-start;gap:10px;width:100%;
+  padding:11px 12px!important;min-height:48px;border-radius:12px;font-size:14px!important;text-align:left}
+#tabs button svg{width:20px;height:20px;flex:none}
+#tabs button.on{box-shadow:inset 3px 0 0 var(--amber)}
+#tabs .badge{top:50%!important;right:12px!important;transform:translateY(-50%)}
 .tabpage.on{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.tabpage.on>*{margin-bottom:0!important}
 .tabpage.on>.card{margin:0!important}
 .tabpage.on>.sec-title,.tabpage.on>.banner,.tabpage.on>.floor{grid-column:1/-1}
 .card{padding:18px!important}
 .modal{max-width:680px!important}
 .btn:hover{filter:brightness(1.15)}
 .kv{font-size:14px}
+#toast{bottom:24px}
 }
 </style>
 <style id="ui-simplify-2026-12-19">
@@ -513,6 +549,7 @@ select{min-height:42px;padding:8px 10px}
   .schedtime{min-width:42px;font-size:12.5px}
   .schedrow .slab{min-width:40px}
   .hud-cash .amt{font-size:16px}
+  .hud-reset{font-size:10.5px;padding:0 7px}
 }
 </style>
 </head>
@@ -1703,7 +1740,7 @@ function startDay(S,rng,first){
   if(S.trust===undefined)S.trust=100;
   ensureOwnerSched(S);
   S.staff.forEach(function(st){ensureSched(S,st);});
-  if(first)pushLog(S,null,"Emma Wilson works a split shift (7:00-11:30 AM and 12:30-5:00 PM) with a lunch break, and you're covering her break plus the closing shift. Whenever no staff are scheduled, you will need to work the counter yourself. Hire more staff through interviews and you can take a break.","imp");
+  if(first)pushLog(S,null,"After Emma Wilson's shift ends you're covering the closing hours on your own · hire more staff and you can take a break","imp");
   S.guestDoneToday=false;
   ensureReviewPromo(S);
   S.nextReviewAt=absMin(S)+150;
@@ -1713,10 +1750,10 @@ function startDay(S,rng,first){
   var dt0=dateOfDay(S), dtTomorrow=dateOfDay(S,S.day+1);
   checkFivePlusTransition(S);
   if(dt0.isMajorHoliday)pushLog(S,null,dt0.holidayName+" is today. Delivery orders can surge, so check your stock and staffing.","imp");
-  else if(dt0.isHoliday)pushLog(S,null,dt0.holidayName+" holiday today. Like a weekend, expect more brunch-to-afternoon traffic and delivery.","imp");
+  else if(dt0.isHoliday)pushLog(S,null,dt0.holidayName+" holiday today · more brunch-to-afternoon and delivery traffic, like a weekend","imp");
   else if(dtTomorrow.isMajorHoliday)pushLog(S,null,"Tomorrow is "+dtTomorrow.holidayName+". Delivery orders may pile up, so stock up ahead of time.","imp");
-  else if(dtTomorrow.isHoliday)pushLog(S,null,"Tomorrow is the "+dtTomorrow.holidayName+" holiday. Expect a weekend-style bump in customers.","imp");
-  if(dt0.isWeekend&&!dt0.isHoliday)pushLog(S,null,"Weekend service. Expect a rush of brunch-to-afternoon customers and delivery orders.","imp");
+  else if(dtTomorrow.isHoliday)pushLog(S,null,"Tomorrow: "+dtTomorrow.holidayName+" holiday · weekend-style crowds expected","imp");
+  if(dt0.isWeekend&&!dt0.isHoliday)pushLog(S,null,"Weekend service · brunch-to-afternoon walk-ins and delivery orders up","imp");
   else if(dt0.dow===1&&!dt0.isHoliday)pushLog(S,null,"Mondays tend to be quiet overall. A good day to check inventory and schedules.","");
   else if(dt0.dow===5)pushLog(S,null,"It is Friday. Evening traffic may pick up.","imp");
   for(var fd=3;fd<=5;fd++){var fdt=dateOfDay(S,S.day+fd);
@@ -3784,6 +3821,7 @@ function maybeOpsEvent(S,rng,events){
 
 /* ---------------- UI ---------------- */
 var S=null, uiTab="home", modalQueue=[], modalOpen=false, modalCallbacks=[];
+var MODAL_GUARD_MS=800, modalOpenedAt=0, modalArmTimer=null;   /* misclick guard: lock clicks inside a modal for its first 0.8 seconds */
 var sliderActive=false, lastServedSeen=0, saveTimer=0, renderTimer=0;
 /* screen state (session only): staff schedule collapse/day selection, day type being edited for hours, hourly sales selection */
 var schedOpenIds={}, schedDaySel={}, hoursEditType="", revViewType="today", revPickHour=-1;
@@ -3852,25 +3890,47 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");
   clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove("on");},2600);}
 
 /* ---------- modal queue ---------- */
+function armModalGuard(){
+  modalOpenedAt=Date.now();
+  var w=$("modalWrap");if(!w)return;
+  w.classList.add("arming");
+  clearTimeout(modalArmTimer);
+  modalArmTimer=setTimeout(function(){var wr=$("modalWrap");if(wr&&wr.classList.contains("on"))wr.classList.remove("arming");},MODAL_GUARD_MS);
+}
+function disarmModalGuard(){
+  clearTimeout(modalArmTimer);modalArmTimer=null;
+  var w=$("modalWrap");if(w)w.classList.remove("arming");
+}
 function queueModal(html,callbacks){
   modalQueue.push({html:html,callbacks:callbacks||[]});
   if(!modalOpen)nextModal();
 }
 function nextModal(){
   var m=modalQueue.shift();
-  if(!m){modalOpen=false;$("modalWrap").classList.remove("on");return;}
+  if(!m){modalOpen=false;$("modalWrap").classList.remove("on");disarmModalGuard();return;}
   modalOpen=true;modalCallbacks=m.callbacks;
   $("modalBox").innerHTML=m.html;
   $("modalWrap").classList.add("on");
   $("modalBox").scrollTop=0;
+  armModalGuard();   /* every fresh modal gets the 0.8s misclick guard */
 }
 function modalChoice(i){
   var cb=modalCallbacks[i];
-  modalOpen=false;$("modalWrap").classList.remove("on");
+  modalOpen=false;$("modalWrap").classList.remove("on");disarmModalGuard();
   if(cb)cb();
   if(modalQueue.length)nextModal();
   renderAll();
 }
+/* Misclick guard: real user clicks (isTrusted) during the 0.8s window are blocked at the capture phase.
+   pointer-events:none blocks first; keyboard Enter and other pointer-free activation is caught here too.
+   Scripted clicks (el.click()) are isTrusted=false, so existing automation and internal calls are unaffected. */
+document.addEventListener("click",function(e){
+  if(!e.isTrusted||!modalOpen)return;
+  if(Date.now()-modalOpenedAt<MODAL_GUARD_MS){
+    var w=e.target&&e.target.closest?e.target.closest("#modalWrap"):null;
+    if(w){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+  }
+},true);
 function choiceBtns(labels,primaryIdx){
   var h='<div class="choices">';
   for(var i=0;i<labels.length;i++)
@@ -3920,7 +3980,7 @@ function showRewardedAd(placement,onReward){
     if(b)b.style.width=Math.min(100,elapsed/sec*100)+"%";
     if(elapsed>=sec){
       clearInterval(showRewardedAd._t);
-      modalOpen=false;$("modalWrap").classList.remove("on");
+      modalOpen=false;$("modalWrap").classList.remove("on");disarmModalGuard();
       consumeAd(placement);onReward();saveNow();
       if(modalQueue.length)nextModal();
       renderAll();
@@ -3982,6 +4042,18 @@ function syncPauseBanner(){
 }
 var PAUSE_BANNER_HTML="⏸ Paused — time is frozen. Take your time adjusting staff schedules, hours, orders, and equipment, then hit <b>▶ Resume</b> up top to pick up right where you left off.";
 function togglePause(){setPaused(!paused);}
+/* Auto-pause — freezes time the moment a staffing gap or schedule edit needs attention. Uses the same paused state as manual pause,
+   so the HUD Paused badge, ▶ Resume button and 1×/2×/4× speed buttons all stay in sync. */
+function autoPause(reason){
+  if(paused)return false;
+  paused=true;
+  _lastHudHtml="";
+  renderHud();
+  syncPauseBanner();
+  syncSpeedBanner();
+  if(reason)toast(reason);
+  return true;
+}
 /* ---------- Speed (1×/2×/4×) ---------- */
 function speedBtnHtml(){
   function btn(v,label,title){
@@ -3998,11 +4070,14 @@ function speedBtnHtml(){
 }
 function setSpeed(v){
   speed=(v===4)?4:((v===2)?2:1);
+  var wasPaused=paused;
+  if(wasPaused)paused=false; /* pressing a speed button while paused resumes at that speed */
   _lastHudHtml="";
   renderHud();
+  syncPauseBanner();
   syncSpeedBanner();
   if(!paused&&!modalOpen&&!sliderActive&&!isFormInteracting())renderAll();
-  toast(speed>1?speed+"× speed — time, customers, and staff fatigue now run "+speed+" times as fast.":"1× speed — back to normal pace.");
+  toast(wasPaused?(speed+"× speed — time is flowing again."):(speed>1?speed+"× speed — time, customers, and staff fatigue now run "+speed+" times as fast.":"1× speed — back to normal pace."));
 }
 /* Same for the speed banner on the Operations tab: insert/remove only the element so form input is never overwritten (same approach as syncPauseBanner). */
 function speedBannerHtml(){return "⏩ Running at "+speed+"× — time, customers, and fatigue at "+speed+"x speed. Hit <b>1×</b> up top for normal speed.";}
@@ -4037,10 +4112,11 @@ function renderHud(){
   var w=weatherOf(S), ws=workingStaff(S);
   var prog=clamp((S.clockMin-S.openHour*60)/((S.closeHour-S.openHour)*60)*100,0,100);
   var html=
-   '<div class="hud-top"><div class="hud-grade">'+esc(cafeNameOf(S))+
-   '<small>'+GRADES[S.grade].name+' · Coffee Shop Tycoon · Day '+S.day+(S.branches?' · '+(S.branches+1)+' locations':'')+'</small></div>'+
+   '<div class="hud-top"><div class="hud-grade">'+esc(cafeNameOf(S))+'</div>'+
    '<div class="hud-cash"><span class="amt'+(S.cash<0?" neg":"")+'">'+won(S.cash)+'</span>'+
-   '<small>'+(S.loan>0?"Loan "+won(S.loan):"Cash on hand")+'</small></div></div>'+
+   '<small>'+(S.loan>0?"Loan "+won(S.loan):"Cash on hand")+'</small></div>'+
+   '<button type="button" class="hud-reset" onclick="act(\'reset\')" aria-label="Start over" title="Erase your save and start over">🔄 Restart</button>'+
+   '<div class="hud-sub">'+GRADES[S.grade].name+' · Coffee Shop Tycoon · Day '+S.day+(S.branches?' · '+(S.branches+1)+' locations':'')+'</div></div>'+
    '<div class="hud-row">'+
    '<span class="ctrlpill">'+pauseBtnHtml()+speedBtnHtml()+'</span>'+
    (paused?'<span class="chip pauseon" id="pauseFlag" role="status">'+ICON.pause+'<b>Paused</b></span>':"")+
@@ -4085,12 +4161,12 @@ function floorHtml(){
   if(ownerDutyOn(S))chips+='<span class="staffchip" style="border-color:#92400e;background:#33230f"><span class="ava">You</span>You, behind the counter · Stamina '+Math.round(S.ownerStamina)+'</span>';
   if(helping)chips+='<span class="staffchip" style="border-color:#92400e;background:#33230f"><span class="ava">You</span>You\'re helping out · '+Math.max(0,Math.ceil(S.helpUntil-now))+' min left</span>';
   if(S.kiosks>0)chips+='<span class="staffchip"><span class="ava" style="background:linear-gradient(135deg,#334155,#64748b)">K</span>Kiosks: '+(S.kiosks-S.kioskBroken)+''+(S.kioskBroken?' (broken: '+S.kioskBroken+')':'')+'</span>';
-  if(!chips)chips='<span class="small mut">Nobody is at the counter. You are handling customers solo.</span>';
+  if(!chips)chips='<span class="small mut">Counter empty · you\'re handling customers solo</span>';
   var qIcons=S.queue.slice(0,28).map(function(c){
     return '<span class="cust'+(c.wait>c.patience*0.65?" impatient":"")+'">'+ICON.user+'</span>';
   }).join("");
   if(S.queue.length>28)qIcons+='<span class="small sub">+'+(S.queue.length-28)+'</span>';
-  if(!S.queue.length)qIcons='<span class="small mut">No one is waiting. Nice and quiet right now.</span>';
+  if(!S.queue.length)qIcons='<span class="small mut">No one in line · nice and quiet</span>';
   var cap=capacityPerMin(S);
   var waitEst=S.queue.length?Math.ceil(S.queue.length/Math.max(0.05,cap)):0;
   var seated=clamp(Math.round(S.seated||0),0,S.seats);
@@ -4169,8 +4245,7 @@ function deliveryCardHtml(){
   var dl=S.delivery;
   if(!dl||!dl.unlocked){
     return '<div class="card"><h3>Delivery App Listing <span class="tag">Locked</span></h3>'+
-     '<p class="desc" style="margin:0">Once your cafe reaches '+GRADES[DELIVERY_UNLOCK_GRADE].name+' rank, a third-party delivery app will offer to list you. '+
-     'Delivery boosts sales, but the 15% commission plus a per-order delivery fee of '+won(DELIVERY_FEE_SHARE)+' keeps margins thin.</p></div>';
+     '<p class="desc" style="margin:0">Offered from '+GRADES[DELIVERY_UNLOCK_GRADE].name+' rank · sales up, 15% commission + '+won(DELIVERY_FEE_SHARE)+' delivery fee per order</p></div>';
   }
   var status=!dl.on?"Off":(S.orderStopped?"Paused because orders are paused":(S.deliveryPaused?"Auto-paused for the rush":"Accepting orders"));
   return '<div class="card"><h3>Delivery App · '+status+'</h3>'+
@@ -4192,7 +4267,7 @@ function orderPolicyCardHtml(){
   var pol=S.orderPolicy||"staff";
   var btn=function(id,label){return '<button class="'+(pol===id?"on":"")+'" onclick="act(\'orderPolicy\',\''+id+'\')">'+label+'</button>';};
   return '<div class="card"><h3>Order Intake Policy</h3>'+
-   '<p class="desc">Sets when staff stop taking new orders during a rush. Depending on personality, some cut orders off early and some keep taking them to the end. Pausing orders also pauses delivery.</p>'+
+   '<p class="desc">When staff stop taking orders on a rush · varies by personality · pausing orders also pauses delivery</p>'+
    '<div class="seg">'+btn("staff","Staff call")+btn("always","Always accept")+btn("limit","Line limit")+'</div>'+
    (pol==="limit"?'<div class="row" style="justify-content:space-between;margin-top:10px"><span class="small sub">Max people in line</span>'+
      '<span class="stepper"><button onclick="act(\'orderLimit\',-1)">−</button><span class="val">'+S.orderLimit+'</span>'+
@@ -4234,7 +4309,7 @@ function menuCardHtml(){
      devCd?"Seasonal special development on cooldown":
      "Develop seasonal special · "+won(SEASON_DEV_COST)+" ("+SEASON_DEV_DAYS+" days of extra buzz for lemonade and strawberry lattes)")+'</button>':"";
   return '<div class="card"><h3>Menu · Beans</h3>'+
-   '<p class="desc">Value pricing, like a budget coffee chain. Every item has its own cost and popularity, and what sells shifts with the season. Prices can move ±30% from base. Average ticket <b>'+won(Math.round(avgMenuPrice(S)))+'</b> · average cost '+won(Math.round(avgMenuCost(S)))+'</p>'+
+   '<p class="desc">Prices adjustable ±30% from base · favorites shift by season · avg ticket <b>'+won(Math.round(avgMenuPrice(S)))+'</b> · avg cost '+won(Math.round(avgMenuCost(S)))+'</p>'+
    rows+
    (devBtn?'<div class="row" style="margin-top:8px">'+devBtn+'</div>':"")+
    '<div class="seg" style="margin-top:10px">'+Object.keys(BEANS).map(function(k){
@@ -4255,7 +4330,7 @@ function renderHome(){
   $("tab-home").innerHTML=
    '<div id="floorBox">'+floorHtml()+'</div>'+
    '<div class="card"><h3>Jump In and Help</h3>'+
-   '<p class="desc">Jump in for 60 minutes — faster service, less staff stress, more loyalty. Tap again to extend; 30-minute break afterward.</p>'+
+   '<p class="desc">60 minutes on the floor · faster service, less stress, more loyalty · tap again to extend, then a 30-min break</p>'+
    '<div class="bars" style="margin:0 0 10px"><span>Your stamina</span><div class="gauge g-fatigue"><i style="width:'+S.ownerStamina+'%"></i></div><span class="bv">'+Math.round(S.ownerStamina)+'</span></div>'+
    '<div class="row"><button class="btn primary grow" '+(canHelp?"":"disabled")+' onclick="act(\'help\')">'+
      (helping?("Helping out · "+helpRemain+" min left"+(S.ownerStamina>=HELP_STAMINA_COST?" · tap to extend 60 min (20 stamina)":" · not enough stamina to extend"))
@@ -4263,7 +4338,7 @@ function renderHome(){
    '<button class="btn grow" onclick="act(\'rush\')">Rush Boost<br><span class="tiny mut">Ad · '+adRemaining("rush_boost")+' left today</span></button></div></div>'+
    menuCardHtml()+
    '<div class="card" id="hoursCard"><h3>Hours</h3>'+
-   '<p class="desc">Set weekday and weekend hours separately, in 30-minute steps. Changes apply from the next matching business day.</p>'+
+   '<p class="desc">Weekday and weekend hours set separately · 30-min steps · apply from the next matching business day</p>'+
    (function(){
      var et=hoursEditTypeOf(), eh=hoursOfType(S,et);
      return '<div class="typeseg">'+["wd","we"].map(function(t){
@@ -4284,7 +4359,7 @@ function renderHome(){
      '<span class="grow"></span><span class="tiny mut">6:00–11:00 PM</span></div>'+
      '<p class="tiny mut" style="margin:7px 0 0">Today: '+hourText(S.openHour)+'–'+hourText(S.closeHour)+' · '+
        hourSpanText(S.openHour,S.closeHour)+
-       (hourChanged(S)?' · new hours start the next matching business day':'')+'<br>Staff time outside business hours does not count. Minimum 6 hours.</p>';
+       (hourChanged(S)?' · new hours start the next matching business day':'')+'<br>Staff time outside business hours does not count · minimum 6 hours</p>';
    })()+
    '<div class="statgrid" style="margin-top:10px">'+
    '<div class="stat"><div class="k">Est. labor (today)</div><div class="v" style="font-size:14px">'+won(wageEst)+'</div></div>'+
@@ -4359,26 +4434,42 @@ function schedWeekHoursOf(days){
   var m=0;for(var i=0;i<7;i++)m+=intervalsMinutes((days&&days[i])||[]);return m/60;
 }
 function schedWeekHours(st){return schedWeekHoursOf(st.schedD);}
+/* Default weekday chip = today — opening the editor shows today's schedule first, and edits apply to today right away */
+function schedSelOf(key){
+  var v=schedDaySel[key];
+  if(v===undefined||v===null)return schedDayIndex(dateOfDay(S).dow);
+  return clamp(+v||0,0,6);
+}
+/* Editing today's schedule applies to today's shift immediately — if attendance is missing or late, mark it on time ("ok").
+   A no-show (absent) is that day's event, so leave it. Past hours' work and pay records are untouched. */
+function syncTodayScheduleEdit(st,dayIdx){
+  if(!st||dayIdx!==schedDayIndex(dateOfDay(S).dow))return;
+  var att=attendanceOf(st);
+  if(att&&att.status==="absent")return;
+  st.attendance={status:"ok",lateMin:0};
+}
 /* Day chips + editor for that day (shared by staff and owner) */
 function dayEditorHtml(scopeBase,editorId,days,sel,copyArgs,label){
   var h=hoursOfType(S,dayTypeOf((sel+1)%7));
+  var todayIdx=schedDayIndex(dateOfDay(S).dow);
   var chips='<div class="dayseg">'+DAY_NAMES.map(function(n,i){
     var has=(days[i]&&days[i].length)?1:0;
-    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+'" onclick="act(\'schedDay\',\''+scopeBase+':'+i+'\')" '+
-      'aria-pressed="'+(i===sel?"true":"false")+'">'+n+'</button>';
+    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+(i===todayIdx?" today":"")+'" onclick="act(\'schedDay\',\''+scopeBase+':'+i+'\')" '+
+      'aria-pressed="'+(i===sel?"true":"false")+'"'+(i===todayIdx?' title="'+n+' · today" aria-label="'+n+' (today)"':"")+'>'+n+'</button>';
   }).join("")+'</div>';
-  var body=intervalEditorHtml("d",editorId,days[sel]||[],label||DAY_NAMES[sel],h.open,h.close);
+  var note=(sel===todayIdx)?'<div class="tiny amber" style="margin:0 0 4px">Today\'s ('+DAY_NAMES[sel]+') schedule — changes apply from now on. Past hours stay as they were.</div>':"";
+  var body=intervalEditorHtml("d",editorId,days[sel]||[],(label||DAY_NAMES[sel])+(sel===todayIdx?" (today)":""),h.open,h.close);
   var copy='<div class="row" style="margin-top:8px;flex-wrap:wrap">'+
     '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':wd\')">Apply to weekdays</button>'+
     '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':we\')">Apply to weekends</button>'+
     '<button class="presetbtn" onclick="act(\''+copyArgs[0]+'\',\''+copyArgs[1]+':all\')">Apply to all days</button></div>';
-  return chips+body+copy;
+  return chips+note+body+copy;
 }
 /* Owner coverage card — same style as staff (one-line summary + [Edit coverage]) */
 function ownerSchedBlockHtml(){
   ensureOwnerSched(S);
   var open=schedOpenIds["owner"]===true;
-  var sel=clamp(schedDaySel["owner"]||0,0,6);
+  var sel=schedSelOf("owner");
   var wk=schedWeekHoursOf(S.ownerSchedD);
   var head='<div class="schedhead"><div class="grow"><div class="small">'+schedWeekLineOf(S.ownerSchedD)+'</div>'+
     '<div class="tiny mut">Week: '+wk.toFixed(1).replace(/\.0$/,"")+' hrs/week behind the counter · today '+schedShort(ownerIntervalsForDay(S,S.day))+'</div></div>'+
@@ -4391,7 +4482,7 @@ function ownerSchedBlockHtml(){
 function schedBlockHtml(st){
   ensureSched(S,st);
   var open=schedOpenIds[st.id]===true;
-  var sel=clamp(schedDaySel[st.id]||0,0,6);
+  var sel=schedSelOf(st.id);
   var wk=schedWeekHours(st);
   var ex=(S.examLeave&&S.examLeave.staffId===st.id)?S.examLeave:null;
   var exTxt="";
@@ -4406,19 +4497,21 @@ function schedBlockHtml(st){
     '<div class="tiny mut">'+wk.toFixed(1).replace(/\.0$/,"")+' hrs/week'+(wk>=15?' · overtime 1.5x past 40 hrs':' · under 40 hrs')+'</div>'+
     (exTxt?'<div class="tiny amber">'+exTxt+'</div>':"")+'</div>'+
     '<button class="btn sm" onclick="act(\'schedOpen\',\''+st.id+'\')">'+(open?"Collapse":"Edit schedule")+'</button></div>';
-  if(!open)return '<div class="schedbox">'+head+'</div>';
+  if(!open)return '<div class="schedbox" id="schedBox-'+st.id+'">'+head+'</div>';
   var h=hoursOfType(S,dayTypeOf((sel+1)%7));
+  var todayIdx=schedDayIndex(dateOfDay(S).dow);
   var chips='<div class="dayseg">'+DAY_NAMES.map(function(n,i){
     var has=(st.schedD[i]&&st.schedD[i].length)?1:0;
-    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+'" onclick="act(\'schedDay\',\''+st.id+':'+i+'\')" '+
-      'aria-pressed="'+(i===sel?"true":"false")+'">'+n+'</button>';
+    return '<button class="'+(i===sel?"on":"")+(has?"":" empty")+(i===todayIdx?" today":"")+'" onclick="act(\'schedDay\',\''+st.id+':'+i+'\')" '+
+      'aria-pressed="'+(i===sel?"true":"false")+'"'+(i===todayIdx?' title="'+n+' · today" aria-label="'+n+' (today)"':"")+'>'+n+'</button>';
   }).join("")+'</div>';
-  var body=intervalEditorHtml("d",st.id+":"+sel,st.schedD[sel]||[],DAY_NAMES[sel],h.open,h.close);
+  var note=(sel===todayIdx)?'<div class="tiny amber" style="margin:0 0 4px">Today\'s ('+DAY_NAMES[sel]+') schedule — changes apply from now on. Past hours stay as they were.</div>':"";
+  var body=intervalEditorHtml("d",st.id+":"+sel,st.schedD[sel]||[],DAY_NAMES[sel]+(sel===todayIdx?" (today)":""),h.open,h.close);
   var copy='<div class="row" style="margin-top:8px;flex-wrap:wrap">'+
     '<button class="presetbtn" onclick="act(\'schedCopy\',\''+st.id+':'+sel+':wd\')">Apply to weekdays</button>'+
     '<button class="presetbtn" onclick="act(\'schedCopy\',\''+st.id+':'+sel+':we\')">Apply to weekends</button>'+
     '<button class="presetbtn" onclick="act(\'schedCopy\',\''+st.id+':'+sel+':all\')">Apply to all days</button></div>';
-  return '<div class="schedbox">'+head+chips+body+copy+'</div>';
+  return '<div class="schedbox" id="schedBox-'+st.id+'">'+head+chips+note+body+copy+'</div>';
 }
 function presetNameOf(ivs,openH,closeH){
   openH=(openH===undefined)?(S.openHour||7):openH; closeH=(closeH===undefined)?(S.closeHour||22):closeH;
@@ -4485,7 +4578,7 @@ function renderStaff(){
   var tlMax=Math.max(2,tl.reduce(function(m,c){return Math.max(m,c.count);},0));
   html+='<div class="card"><h3>Staffing by Hour Today</h3>'+
    tl.map(function(c){
-     return '<div class="tlrow'+(c.vacant?" vac":"")+'"><span class="th">'+fmtClock(c.start)+'</span>'+
+     return '<div class="tlrow'+(c.vacant?" vac":"")+(c.end<=S.clockMin?" past":(S.clockMin>=c.start?" now":""))+'"'+(c.end<=S.clockMin?' title="Past hour"':(S.clockMin>=c.start?' title="Right now"':""))+'>'+'<span class="th">'+fmtClock(c.start)+'</span>'+
       '<span class="tlbar"><i style="width:'+Math.round(c.count/tlMax*100)+'%"></i></span>'+
       '<span class="tc '+(c.vacant?"bad":"")+'">Staff '+c.staff+' people'+(c.owner?" + owner":"")+
       (c.vacant?" · unstaffed":"")+'</span></div>';
@@ -4599,10 +4692,11 @@ function renderFacility(){
 /* ---------- Render: Stock tab ---------- */
 function renderStock(){
   var cap=warehouseCap(S);
-  var html='<div class="sec-title">Stock · Ordering<small>Every drink uses beans, milk, syrup, and a cup. Milk spoils after 3 days and desserts after 2. Beans lose freshness the longer they sit.</small></div>';
+  var html='<div class="sec-title">Stock · Ordering<small>Milk spoils in 3 days · desserts in 2 · beans lose freshness over time</small></div>'+
+   '<p class="tiny mut" style="margin:-4px 2px 8px">Standard orders arrive in about 4 hours · rush orders in 15 minutes (rush costs 35% more per unit)</p>';
   var byStaff=delegateStaff(S);
   html+='<div class="card"><h3>Ordering Lead</h3>'+
-   '<p class="desc">Pick who handles auto-ordering. Detail-oriented staff order just the right amount and veterans even land supplier discounts, but laid-back or free-spirited staff may forget orders or over-order. If your lead is absent or quits, auto-ordering stops.</p>'+
+   '<p class="desc">Detail-oriented and veteran staff get it right (and earn discounts); laid-back or free-spirited staff may miss or over-order · absences or quits stop auto-ordering</p>'+
    '<select onchange="act(\'delegate\',this.value)" aria-label="Assign ordering lead">'+
    '<option value="owner"'+(!byStaff?" selected":"")+'>Handle it myself</option>'+
    S.staff.map(function(st){
@@ -4627,8 +4721,8 @@ function renderStock(){
      (out?' <span class="tag bad">Out</span>':low?' <span class="tag amber">Low</span>':"")+'</h3>'+
      '<b class="num" style="font-size:16px;color:'+(out||low?"var(--bad)":"var(--amber2)")+'">'+fmt(qty)+it.unit+'</b></div>'+
      '<div class="stockbar'+(low?" low":"")+'"><i style="width:'+pct+'%"></i></div>'+
-     '<div class="small sub">Par level '+fmt(it.par)+it.unit+' · storage cap '+fmt(cap)+it.unit+
-     (pend?' · incoming '+fmt(pend)+it.unit:"")+' · unit price '+won(it.unitPrice)+'/'+it.unit+
+     '<div class="small sub">Target '+fmt(it.par)+' · cap '+fmt(cap)+
+     (pend?' · incoming '+fmt(pend)+it.unit:"")+' · '+won(it.unitPrice)+'/'+it.unit+
      (shelfNote?' · '+shelfNote:"")+'</div>'+
      '<div class="orderbtns">'+orderBtns+
      '<button class="btn sm danger" '+(S.cash<rushCost?"disabled":"")+' onclick="act(\'orderRush\',\''+id+'\')">Rush order (medium)<br><span class="tiny mut">'+won(rushCost)+' · 15 min</span></button></div>'+
@@ -4638,13 +4732,13 @@ function renderStock(){
        '<span class="val">'+fmt(cfg.threshold)+'</span><button onclick="act(\'autoThresh\',\''+id+'\',1)">+</button></span>'+
      '<span>Top up to</span><span class="stepper"><button onclick="act(\'autoTarget\',\''+id+'\',-1)">−</button>'+
        '<span class="val">'+fmt(cfg.target)+'</span><button onclick="act(\'autoTarget\',\''+id+'\',1)">+</button></span></div>'+
-     '<p class="tiny mut" style="margin:6px 0 0">Standard orders arrive in about 4 hours. Rush orders arrive in 15 minutes but cost 35% more per unit.</p></div>';
+     '</div>';
   }).join("");
   var whNext=WAREHOUSES[(S.warehouse||0)+1];
   html+='<div class="card"><h3>Storage · '+WAREHOUSES[S.warehouse||0].name+'</h3>'+
-   '<p class="desc">You can store up to '+fmt(cap)+' of each item. Bigger storage lets you order more at once, but excess milk and desserts will expire and go to waste.</p>'+
+   '<p class="desc">Up to '+fmt(cap)+' per item · excess milk and desserts go to waste</p>'+
    (whNext?'<button class="btn primary block" '+(S.cash<whNext.cost?"disabled":"")+' onclick="act(\'warehouse\')">'+
-     whNext.name+' upgrade (cap '+fmt(whNext.cap)+') · '+won(whNext.cost)+'</button>'
+     whNext.name+' (cap '+fmt(whNext.cap)+') · '+won(whNext.cost)+'</button>'
      :'<p class="desc" style="margin:0">This is your largest storage option.</p>')+'</div>';
   if(S.orders&&S.orders.length){
     html+='<div class="card"><h3>Incoming deliveries</h3>'+S.orders.map(function(o){
@@ -4662,7 +4756,7 @@ function renderManage(){
   html+='<div class="card"><h3>Cafe tier · '+GRADES[S.grade].name+'</h3>';
   if(next){
     var repP=clamp(S.rep/next.rep*100,0,100), cumP=clamp(S.cumProfit/next.cum*100,0,100);
-    html+='<p class="desc">Reach the next tier, “'+next.name+'” by meeting both the reputation and lifetime profit goals. Higher tiers bring more customers, but rent goes up too.</p>'+
+    html+='<p class="desc">To reach “'+next.name+'”: meet both reputation and lifetime profit · higher tiers bring more customers and higher rent</p>'+
      '<div class="bars" style="margin:0"><span>Reputation</span><div class="gauge g-rep"><i style="width:'+repP+'%"></i></div><span class="bv">'+Math.round(S.rep)+' / '+next.rep+'</span>'+
      '<span>Lifetime profit</span><div class="gauge g-rep"><i style="width:'+cumP+'%"></i></div><span class="bv">'+won(S.cumProfit)+' / '+won(next.cum)+'</span></div>';
   }else html+='<p class="desc">You have reached the top tier. Now grow the brand by opening more locations.</p>';
@@ -4671,7 +4765,7 @@ function renderManage(){
    '<div class="kv"><span class="k">Served / walked out so far</span><span class="v">'+S.totalServed+' / '+S.totalLeft+'</span></div></div>';
   var bc=branchCost(S.branches), canBranch=S.grade>=2;
   html+='<div class="card"><h3>'+(S.branches?("Running "+S.branches+" extra location(s)"):"Open a second location")+'</h3>'+
-   '<p class="desc">Your main cafe keeps running as is, with no reset. Each extra location adds 55% of the daily profit of the main cafe as location income (and shares the pain on losing days). Available from the Hot Spot tier.</p>'+
+   '<p class="desc">Main cafe keeps running · each extra location adds 55% of the main cafe\'s daily profit (shares losses too)</p>'+
    '<button class="btn primary block" '+((!canBranch||S.cash<bc)?"disabled":"")+' onclick="act(\'branch\')">'+
    (!canBranch?"Unlocks at the Hot Spot tier":"Open location #"+(S.branches+2)+" · "+won(bc))+'</button></div>';
   if(S.loan>0)
@@ -4680,28 +4774,36 @@ function renderManage(){
      '<div class="row"><button class="btn grow" '+(S.cash<1000000?"disabled":"")+' onclick="act(\'repay\',1000000)">Repay $2,500</button>'+
      '<button class="btn grow" '+(S.cash<S.loan?"disabled":"")+' onclick="act(\'repay\',0)">Pay off in full</button></div></div>';
   html+='<div class="card"><h3>Cafe name · '+esc(cafeNameOf(S))+'</h3>'+
-   '<p class="desc">Changing the sign costs '+won(CAFE_RENAME_COST)+'. The name shows up in the HUD, daily reports, reviews, and share messages.</p>'+
+   '<p class="desc">Shown in the HUD, daily reports, reviews, and share messages</p>'+
    '<button class="btn block" onclick="act(\'renameCafe\')">Rename cafe · new sign '+won(CAFE_RENAME_COST)+'</button></div>';
   var todayStr=new Date().toDateString(), reward=150000+S.grade*100000+S.branches*50000;
-  html+='<div class="card"><h3>Daily reward</h3><p class="desc">Claim a daily bonus of '+won(reward)+' once a day.</p>'+
+  html+='<div class="card"><h3>Daily reward</h3><p class="desc">Claim '+won(reward)+' once a day</p>'+
    '<button class="btn primary block" '+(S.dailyRewardDay===todayStr?"disabled":"")+' onclick="act(\'dailyReward\')">'+
    (S.dailyRewardDay===todayStr?"Reward claimed for today":"Claim daily bonus")+'</button></div>';
   html+=fixedCardHtml()+promoCardHtml();
-  html+='<div class="card"><h3>Achievements '+Object.keys(S.achievements).length+' / '+ACHIEVEMENTS.length+'</h3>'+
-   ACHIEVEMENTS.map(function(a){
-     var done=!!S.achievements[a.id];
-     return '<div class="ach'+(done?" done":"")+'"><div class="ic">'+ICON.trophy+'</div>'+
+  var achDone=ACHIEVEMENTS.filter(function(a){return !!S.achievements[a.id];});
+  var achMiss=ACHIEVEMENTS.filter(function(a){return !S.achievements[a.id];});
+  html+='<div class="card"><h3>Achievements '+achDone.length+' / '+ACHIEVEMENTS.length+'</h3>'+
+   achDone.map(function(a){
+     return '<div class="ach done"><div class="ic">'+ICON.trophy+'</div>'+
       '<div class="grow"><b>'+a.name+'</b><div class="small mut">'+a.desc+'</div></div>'+
-      (done?'<span class="tag amber">Day '+S.achievements[a.id]+' earned</span>':'<span class="tag">Not yet</span>')+'</div>';
-   }).join("")+'</div>';
+      '<span class="tag amber">Day '+S.achievements[a.id]+' earned</span></div>';
+   }).join("")+
+   (achMiss.length?'<details class="ach-more"><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--sub)">Show '+achMiss.length+' not-yet achievements</summary>'+
+     achMiss.map(function(a){
+       return '<div class="ach"><div class="ic">'+ICON.trophy+'</div>'+
+        '<div class="grow"><b>'+a.name+'</b><div class="small mut">'+a.desc+'</div></div>'+
+        '<span class="tag">Not yet</span></div>';
+     }).join("")+'</details>':"")+'</div>';
   html+='<div class="card"><h3>Share your results</h3><p class="desc">Share a one-line snapshot of how your cafe is doing.</p>'+
-   '<button class="btn block" onclick="act(\'share\')">Share results</button></div>';
+   '<button class="btn block" onclick="act(\'share\')">Share results</button>'+
+   '<button class="btn block" onclick="act(\'shareCard\')" style="margin-top:6px">🖼️ Save result card</button></div>';
   html+='<div class="card"><h3>About Coffee Shop Tycoon</h3>'+
-   '<p class="desc" style="margin:0">Made by someone who has actually run a cafe. Checking whether a hire will show up, scheduling around the rush, weighing labor costs against kiosk upkeep, deciding whether to extend your hours — the everyday calls an owner makes are all in here. Your cafe keeps running while you are away.</p></div>';
-  html+='<div class="card"><h3>Data</h3><p class="desc">Progress saves automatically, so you can pick up where you left off.</p>'+
+   '<p class="desc" style="margin:0">Based on the creator\'s real cafe-running experience — interviews, schedules, labor costs, kiosks, and hours decisions. Your cafe keeps running while you are away.</p></div>';
+  html+='<div class="card"><h3>Data</h3><p class="desc">Progress saves automatically · pick up where you left off</p>'+
    '<div class="row"><button class="btn grow" onclick="act(\'save\')">Save now</button>'+
    '<button class="btn danger grow" onclick="act(\'reset\')">Start over</button></div>'+
-   '<p class="tiny mut" style="margin:8px 0 0">Starting over keeps your achievements and special regulars you have met.</p></div>';
+   '<p class="tiny mut" style="margin:8px 0 0">Starting over keeps achievements and special regulars</p></div>';
   $("tab-manage").innerHTML=html;
 }
 
@@ -4712,7 +4814,7 @@ function fixedCardHtml(){
   var fx=fixedCostsDaily(S),dt=dateOfDay(S);
   var ledCost=800000;
   var html='<div class="card"><h3>Fixed costs · '+dt.month+'/'+dt.date+' ('+seasonName(dt.season)+')</h3>'+
-   '<p class="desc">On top of rent, electricity, water, gas, internet, and insurance/equipment rental are charged daily on a prorated basis. Electric bills spike with summer cooling and winter heating, and longer hours mean higher utilities. You will get a month-end statement with the total.</p>'+
+   '<p class="desc">Electricity, water, gas, internet, insurance/rental billed daily · rises in summer, winter, and with longer hours · month-end statement</p>'+
    '<div class="kv"><span class="k">Rent ('+won(GRADES[S.grade].rentMonthly)+'/month, prorated daily)</span><span class="v">'+won(fx.rent)+'</span></div>'+
    '<div class="kv"><span class="k">Electricity'+(fx.season==="summer"?" (cooling)":fx.season==="winter"?" (heating)":"")+'</span><span class="v">'+won(fx.electric)+'</span></div>'+
    '<div class="kv"><span class="k">Water</span><span class="v">'+won(fx.water)+'</span></div>'+
@@ -4737,7 +4839,7 @@ function promoCardHtml(){
   var pr=S.promo, couponOn=promoCouponActive(S), evOn=promoEventActive(S);
   var evCost=promoEventCost(S), evCd=Math.max(0,(pr.eventCooldownUntilDay||0)-S.day);
   var html='<div class="card"><h3>Coupons & events</h3>'+
-   '<p class="desc">Promotions trade short-term traffic for margin. Run one on a day when you are short on stock or staff and long waits or sellouts can hurt your reviews. Discount losses and event costs show up in the daily report.</p>'+
+   '<p class="desc">Short-term traffic up, margin down · low stock or staff can hurt reviews with waits and sellouts · costs show in the daily report</p>'+
    '<div class="kv"><span class="k">Loyalty punch card (buy 10 drinks, get 1 free)</span><span class="v">'+
      (pr.stampOn?("Punches · "+pr.stamps+" / 10"+(pr.freeNext?" · next drink free":"")):"Off")+'</span></div>'+
    '<div class="row" style="margin:8px 0"><button class="toggle'+(pr.stampOn?" on":"")+'" onclick="act(\'stampToggle\')">'+
@@ -4754,7 +4856,7 @@ function promoCardHtml(){
    '<div class="small sub" style="margin:12px 0 2px">Special event · big one-day traffic boost, 7-day cooldown</div>'+
    '<button class="btn primary block" '+((evOn||evCd>0||S.cash<evCost)?"disabled":"")+' onclick="act(\'promoEvent\')">'+
      (evOn?"Special event in progress":evCd>0?("Next event in "+evCd+" day(s)"):"Host a special event · cost "+won(evCost))+'</button>'+
-   '<p class="tiny mut" style="margin:8px 0 0">Events work best started in the morning. Check your peak staffing and stock first.</p></div>';
+   '<p class="tiny mut" style="margin:8px 0 0">Start it in the morning and check peak staffing and stock first</p></div>';
   return html;
 }
 /* ---------- Render: Reviews tab ---------- */
@@ -5241,6 +5343,8 @@ function act(name,a,b){
   if(name==="tab"){uiTab=a;
     if(a==="review"){ensureReviewPromo(S);S.reviewUnread=0;
       S.reviews.forEach(function(r){r.read=true;});saveNow();}
+    if(a==="staff"&&vacancyIntervals(S).length)
+      autoPause("There's a staffing gap today — time is paused. Adjust the schedule, then hit ▶ Resume.");
     renderAll();window.scrollTo(0,0);return;}
   if(name==="menuPrice"){
     ensureMenus(S);
@@ -5302,6 +5406,10 @@ function act(name,a,b){
     var ux=isOwner?null:S.staff.filter(function(x){return x.id===uid;})[0];
     if(!isOwner&&!ux)return;
     var ukey=isOwner?"owner":ux.id;
+    if(name==="schedDay"||!schedOpenIds[ukey])
+      autoPause("Editing the schedule — time is paused. Hit ▶ Resume when you're done.");
+    if(schedDaySel[ukey]===undefined||schedDaySel[ukey]===null)
+      schedDaySel[ukey]=schedDayIndex(dateOfDay(S).dow);   /* first open defaults to today */
     if(name==="schedDay"){
       schedDaySel[ukey]=clamp(+ua[1]||0,0,6);
       schedOpenIds[ukey]=true;
@@ -5319,12 +5427,11 @@ function act(name,a,b){
     var targets=where==="wd"?[0,1,2,3,4]:(where==="we"?[5,6]:[0,1,2,3,4,5,6]);
     targets.forEach(function(i){days[i]=cloneIvs(days[src]);});
     if(isOwnerCopy)ensureOwnerSched(S);else ensureSched(S,cst);
-    if(!isOwnerCopy&&targets.indexOf(schedDayIndex(dateOfDay(S).dow))>=0&&!attendanceOf(cst)&&
-       schedIntervalsForDay(S,cst,S.day).length)
-      cst.attendance=attendanceRoll(cst.diligence,Math.random,
-        {person:cst,hours:intervalsMinutes(schedIntervalsForDay(S,cst,S.day))/60});
+    var copyToday=targets.indexOf(schedDayIndex(dateOfDay(S).dow))>=0;
+    if(!isOwnerCopy&&copyToday) syncTodayScheduleEdit(cst,schedDayIndex(dateOfDay(S).dow));
     toast((isOwnerCopy?"Your shifts":cst.name+"")+" "+(where==="wd"?"weekday":where==="we"?"weekend":"Mon–Sun")+
-      " hours set to match "+DAY_NAMES[src]+" · "+schedShort(days[src]));
+      " hours set to match "+DAY_NAMES[src]+" · "+schedShort(days[src])+
+      (copyToday?" · applies to today":""));
   }
   if(name==="schedPreset"||name==="schedStep"||name==="schedAdd"||name==="schedDel"){
     var parts=String(a).split(":"), scope=parts[0], rest=parts.slice(1).join(":");
@@ -5378,11 +5485,13 @@ function act(name,a,b){
     }
     setIvs(ivs);
     var nowIvs=getIvs();
-    toast(who+": "+schedSummary(nowIvs)+((!isOwnerDay&&target&&!nowIvs.length)?" (day off)":""));
-    if(!isOwnerDay&&target&&nowIvs.length&&!attendanceOf(target)&&
-       schedIntervalsForDay(S,target,S.day).length)
-      target.attendance=attendanceRoll(target.diligence,Math.random,
-        {person:target,hours:intervalsMinutes(schedIntervalsForDay(S,target,S.day))/60});
+    var todayIdx=schedDayIndex(dateOfDay(S).dow), todayNote="";
+    if(!isOwnerDay&&target){
+      var preAtt=attendanceOf(target);
+      syncTodayScheduleEdit(target,dayIdx);
+      if(dayIdx===todayIdx) todayNote=(preAtt&&preAtt.status==="absent")?" · no-show recorded for today":" · applies to today";
+    }else if(isOwnerDay&&dayIdx===todayIdx) todayNote=" · applies to today";
+    toast(who+": "+schedSummary(nowIvs)+((!isOwnerDay&&target&&!nowIvs.length)?" (day off)":"")+todayNote);
   }
   if(name==="rush"){
     if(now<S.rushUntil){toast("A rush boost is already active.");return;}
@@ -5512,14 +5621,13 @@ function act(name,a,b){
     toast("Received a daily bonus of "+won(reward)+".");
   }
   if(name==="share"){
-    var text="'"+cafeNameOf(S)+"' · Coffee Shop Tycoon: US Edition, Day "+S.day+" · "+GRADES[S.grade].name+
-      " · Reputation "+Math.round(S.rep)+" · Lifetime net profit "+won(S.cumProfit)+
-      (S.branches?" · "+(S.branches+1)+" locations up and running":"");
-    if(navigator.share){navigator.share({title:"Coffee Shop Tycoon: US Edition",text:text}).catch(function(){});}
-    else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("Copied your results to share.");});}
-    else toast(text);
+    var text=cafeShareText();
+    if(navigator.share){navigator.share({title:"Coffee Shop Tycoon: US Edition",text:text,url:SHARE_URL}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text+(SHARE_URL?"\n"+SHARE_URL:"")).then(function(){toast("Copied your results and link.");},function(){toast(text+(SHARE_URL?"\n"+SHARE_URL:""));});}
+    else toast(text+(SHARE_URL?"\n"+SHARE_URL:""));
     return;
   }
+  if(name==="shareCard"){ shareCafeCard(); return; }
   if(name==="order"||name==="orderRush"){
     var item=ITEMS[a];if(!item)return;
     var qty=name==="orderRush"?item.sizes[1]:item.sizes[b||0];
@@ -5693,7 +5801,20 @@ function vacancyWarnModal(ev){
    '<div class="mbody"><p>'+esc(ev.msg)+'</p>'+
    '<p class="small sub">With nobody scheduled, the cafe temporarily closes for that stretch — no walk-ins, no delivery, but fixed costs keep running. Close too often and your reputation for being open takes a hit, thinning future crowds.</p></div>'+
    choiceBtns(["Adjust staff schedules","Cover it yourself","Jump in and help","Leave it to the kiosks"],0),
-   [function(){uiTab="staff";renderAll();},
+   [function(){
+      uiTab="staff";
+      /* Open today's schedule editor for the staff member working right up to the gap */
+      var pickSt=null;
+      S.staff.forEach(function(st){
+        if(pickSt)return;
+        if(schedIntervalsForDay(S,st,S.day).some(function(iv){return iv.start<ev.start&&iv.end>=ev.start;}))pickSt=st;
+      });
+      if(!pickSt&&S.staff.length)pickSt=S.staff[0];
+      if(pickSt){schedDaySel[pickSt.id]=schedDayIndex(dateOfDay(S).dow);schedOpenIds[pickSt.id]=true;}
+      renderAll();
+      var box=pickSt?document.getElementById("schedBox-"+pickSt.id):null;
+      if(box)setTimeout(function(){box.scrollIntoView({block:"center"});},30);
+    },
     function(){
       ensureOwnerSched(S);
       S.ownerSchedD=S.ownerSchedD.map(function(list){
@@ -5729,8 +5850,14 @@ function handleEvents(events){
     else if(ev.type==="leaveNotice")leaveNoticeModal(ev.staffId);
     else if(ev.type==="lifeQuit")lifeQuitModal(ev.staff,ev.reason);
     else if(ev.type==="firstNoShow")firstNoShowModal(ev.staff,ev.refund);
-    else if(ev.type==="vacancyWarn")vacancyWarnModal(ev);
-    else if(ev.type==="incident")incidentModal(ev);
+    else if(ev.type==="vacancyWarn"){
+      autoPause("Counter gap alert — time is paused. Adjust the schedule, then hit ▶ Resume.");
+      vacancyWarnModal(ev);
+    }
+    else if(ev.type==="incident"){
+      if(ev.key==="vacancy"||ev.key==="absent")autoPause("A staff member is missing — time is paused. Adjust the schedule, then hit ▶ Resume.");
+      incidentModal(ev);
+    }
     else if(ev.type==="stressCritical"){
       var st=S.staff.filter(function(s){return s.id===ev.staffId;})[0];
       if(st)toast(st.name+" is close to their limit. Jump in to help or add more staff.");
@@ -6202,11 +6329,11 @@ function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(
 function collect(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
  if(PREFIXES.some(function(p){return k.indexOf(p)===0;})&&!/Ads|\.int\.|Int\./.test(k))d[k]=localStorage.getItem(k);}return d;}
 document.getElementById('save-transfer-export').addEventListener('click',function(){
- var d=collect();if(!Object.keys(d).length){msg(KO?'내보낼 세이브가 없습니다. 게임을 먼저 진행하세요.':'No save found yet. Play first.');return;}
+ var d=collect();if(!Object.keys(d).length){msg('No save found yet. Play first.');return;}
  var body=btoa(unescape(encodeURIComponent(JSON.stringify({g:GAME,v:1,t:Date.now(),d:d}))));
  var code='SAVE1:'+body+'.'+hash(body);var ta=document.getElementById('save-transfer-code');ta.value=code;ta.select();
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){msg(KO?'복사했습니다. 다른 기기에 붙여넣으세요.':'Copied. Paste it on the other device.');},function(){msg(KO?'코드를 직접 복사하세요.':'Copy the code manually.');});
- else msg(KO?'코드를 직접 복사하세요.':'Copy the code manually.');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){msg('Copied. Paste it on the other device.');},function(){msg('Copy the code manually.');});
+ else msg('Copy the code manually.');
 });
 document.getElementById('save-transfer-import').addEventListener('click',function(){
  var code=document.getElementById('save-transfer-code').value.trim();
@@ -6216,15 +6343,15 @@ document.getElementById('save-transfer-import').addEventListener('click',functio
   if(hash(body)!==rest.slice(dot+1))throw 0;
   var o=JSON.parse(decodeURIComponent(escape(atob(body))));
   if(o.g!==GAME||!o.d||typeof o.d!=='object')throw 0;
-  if(!confirm(KO?'현재 기기 세이브를 이 코드로 덮어쓸까요?':'Overwrite this device save with this code?'))return;
+  if(!confirm('Overwrite this device save with this code?'))return;
   Object.keys(o.d).forEach(function(k){
    if(!PREFIXES.some(function(p){return k.indexOf(p)===0;}))return;
    var key=k;
    if(GAME==='human-or-ai'){key=KO?k.replace(/_en$/,''):(/_en$/.test(k)?k:k+'_en');}
    localStorage.setItem(key,o.d[k]);
   });
-  msg(KO?'불러왔습니다. 새로고침합니다.':'Imported. Reloading.');setTimeout(function(){location.reload();},400);
- }catch(e){msg(KO?'코드가 올바르지 않습니다.':'Invalid save code.');}
+  msg('Imported. Reloading.');setTimeout(function(){location.reload();},400);
+ }catch(e){msg('Invalid save code.');}
 });
 })();
 </script>
@@ -6232,6 +6359,176 @@ document.getElementById('save-transfer-import').addEventListener('click',functio
 <script id="ui-simplify-2026-12-19-js">
 /* Tap folded long text to expand/collapse. Delegated, so re-rendered cards keep working. */
 (function(){document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('button,a,input,select,textarea,summary,label'))return;var el=t.closest('.card .desc,.quote,.review .rtext');if(el)el.classList.toggle('ui-open');});})();
+</script>
+<script id="share-card-module">
+/* ===== Result share card (2026-12-20) — Canvas 1080×1350 PNG =====
+   Reads game state only; never changes it. Works whenever the browser has Canvas and Blob. */
+var SHARE_URL = "https://mkkplus1-star.github.io/cafe-owner-game/en/";
+function _scRound(x, bx, by, bw, bh, r) {
+  x.beginPath();
+  x.moveTo(bx + r, by);
+  x.arcTo(bx + bw, by, bx + bw, by + bh, r);
+  x.arcTo(bx + bw, by + bh, bx, by + bh, r);
+  x.arcTo(bx, by + bh, bx, by, r);
+  x.arcTo(bx, by, bx + bw, by, r);
+  x.closePath();
+}
+function _scHexA(hex, a) {
+  var h = String(hex || "#2f6cf0").replace("#", "");
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16);
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+}
+function _scLighten(hex) {
+  var h = String(hex || "#2f6cf0").replace("#", "");
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var n = parseInt(h, 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  function mix(c) { return Math.round(c + (255 - c) * 0.55); }
+  return "rgb(" + mix(r) + "," + mix(g) + "," + mix(b) + ")";
+}
+function _scFont(w, s) {
+  return w + " " + s + 'px "Inter","Helvetica Neue",Arial,sans-serif';
+}
+function _scWrap(x, text, size, maxW) {
+  x.font = _scFont(900, size);
+  var out = [], lines = String(text || "").split("\n");
+  for (var li = 0; li < lines.length; li++) {
+    var p = lines[li];
+    if (p === "") { out.push(""); continue; }
+    var parts = p.split(" "), line = "";
+    for (var i = 0; i < parts.length; i++) {
+      var next = line ? line + " " + parts[i] : parts[i];
+      if (x.measureText(next).width > maxW && line) { out.push(line); line = parts[i]; }
+      else line = next;
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+function drawResultCard(o) {
+  o = o || {};
+  var W = 1080, H = 1350;
+  var c = document.createElement("canvas"); c.width = W; c.height = H;
+  var x = c.getContext("2d");
+  var acc = o.accent || "#2f6cf0";
+  var g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#0a1221"); g.addColorStop(1, "#16223c");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(255,255,255,0.05)"; x.lineWidth = 2;
+  for (var gx = 0; gx < W; gx += 48) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); }
+  for (var gy = 0; gy < H; gy += 48) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); }
+  var rg = x.createRadialGradient(140, 80, 40, 140, 80, 640);
+  rg.addColorStop(0, _scHexA(acc, 0.5)); rg.addColorStop(1, _scHexA(acc, 0));
+  x.fillStyle = rg; x.fillRect(0, 0, W, 900);
+  x.fillStyle = acc; x.fillRect(0, 0, W, 14);
+
+  var pad = 84;
+  x.fillStyle = acc; _scRound(x, pad, 84, 120, 120, 30); x.fill();
+  x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = _scFont(900, 60);
+  x.fillText(String(o.badge || "🎮"), pad + 60, 84 + 64);
+
+  x.textAlign = "left"; x.textBaseline = "alphabetic";
+  x.fillStyle = "#f7faff"; x.font = _scFont(900, 38);
+  x.fillText(String(o.kicker || "Free web game"), pad + 152, 136);
+  x.fillStyle = "#a6b6cc"; x.font = _scFont(500, 24);
+  x.fillText("CHEMTECH WEB TOOLS · " + String(o.gameTitle || ""), pad + 152, 182);
+
+  var y = 300;
+  if (o.label) {
+    x.font = _scFont(700, 30);
+    var lw = Math.min(W - pad * 2, x.measureText(String(o.label)).width + 48);
+    x.fillStyle = _scHexA(acc, 0.28); _scRound(x, pad, y - 46, lw, 62, 31); x.fill();
+    x.fillStyle = _scLighten(acc); x.fillText(String(o.label), pad + 24, y - 2);
+    y += 94;
+  }
+  var hs = o.headlineSize || 86, lines = [];
+  for (;;) {
+    lines = _scWrap(x, o.headline || "", hs, W - pad * 2);
+    if ((lines.length <= 3) || hs <= 46) break;
+    hs -= 4;
+  }
+  x.fillStyle = "#ffffff"; x.font = _scFont(900, hs);
+  for (var i = 0; i < Math.min(lines.length, 3); i++) { x.fillText(lines[i], pad, y + hs - 8); y += Math.round(hs * 1.16); }
+  y += 22; x.fillStyle = acc; x.fillRect(pad, y, 110, 10); y += 56;
+
+  var st = (o.stats || []).slice(0, 4);
+  var gap = 22, bw = (W - pad * 2 - gap) / 2, bh = 150;
+  for (var j = 0; j < st.length; j++) {
+    var col = j % 2, row = Math.floor(j / 2);
+    var bx = pad + col * (bw + gap), by = y + row * (bh + gap);
+    x.fillStyle = "rgba(255,255,255,0.06)"; _scRound(x, bx, by, bw, bh, 26); x.fill();
+    x.strokeStyle = "rgba(255,255,255,0.10)"; x.lineWidth = 2; _scRound(x, bx, by, bw, bh, 26); x.stroke();
+    x.fillStyle = "#9fb1c9"; x.font = _scFont(500, 27);
+    var k = String(st[j][0]), val = String(st[j][1]);
+    while (x.measureText(k).width > bw - 56 && x.font) { x.font = _scFont(500, parseInt(x.font.match(/(\d+)px/)[1], 10) - 2); }
+    x.fillText(k, bx + 28, by + 52);
+    var vs = 44; x.font = _scFont(900, vs);
+    while (x.measureText(val).width > bw - 56 && vs > 24) { vs -= 2; x.font = _scFont(900, vs); }
+    x.fillStyle = "#f7faff"; x.fillText(val, bx + 28, by + 118);
+  }
+
+  x.strokeStyle = "rgba(255,255,255,0.18)"; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(pad, H - 124); x.lineTo(W - pad, H - 124); x.stroke();
+  x.fillStyle = "#a6b6cc"; x.font = _scFont(500, 30);
+  x.fillText(String(o.link || "Coffee Shop Tycoon"), pad, H - 72);
+  x.textAlign = "right"; x.fillStyle = _scLighten(acc); x.font = _scFont(900, 30);
+  x.fillText("Free · No download", W - pad, H - 72);
+  x.textAlign = "left";
+  return c;
+}
+function shareResultCard(canvas, o) {
+  o = o || {};
+  return new Promise(function (resolve) {
+    try {
+      canvas.toBlob(async function (blob) {
+        if (!blob) { resolve({ ok: false, reason: "no-blob" }); return; }
+        var file = null;
+        try { file = new File([blob], o.fileName || "result-card.png", { type: "image/png" }); } catch (e) {}
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            var shareText = (o.text || "") + (o.url ? "\n" + o.url : "");
+            await navigator.share({ files: [file], title: o.shareTitle || o.gameTitle || "", text: shareText });
+            resolve({ ok: true, how: "share" }); return;
+          } catch (e) {
+            if (e && e.name === "AbortError") { resolve({ ok: false, canceled: true }); return; }
+          }
+        }
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = o.fileName || "result-card.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+          resolve({ ok: true, how: "download" });
+        } catch (e) { resolve({ ok: false, reason: String(e) }); }
+      }, "image/png");
+    } catch (e) { resolve({ ok: false, reason: String(e) }); }
+  });
+}
+
+function cafeShareText(){
+  if(!S) return "";
+  return "'" + cafeNameOf(S) + "' · Coffee Shop Tycoon: US Edition, Day " + S.day + " · " + GRADES[S.grade].name +
+    " · Reputation " + Math.round(S.rep) + " · Lifetime net profit " + won(S.cumProfit) +
+    (S.branches ? " · " + (S.branches + 1) + " locations up and running" : "");
+}
+function shareCafeCard(){
+  if(!S) return;
+  var text = cafeShareText();
+  var c = drawResultCard({
+    accent: "#f59e0b", badge: "☕", kicker: "Free web game · Cafe management sim",
+    gameTitle: "Coffee Shop Tycoon: US Edition",
+    label: "Day " + S.day + " · " + GRADES[S.grade].name,
+    headline: "'" + cafeNameOf(S) + "'" + (S.branches ? " · " + (S.branches + 1) + " locations" : " · open for business"),
+    stats: [["Tier", GRADES[S.grade].name], ["Reputation", String(Math.round(S.rep))], ["Lifetime profit", won(S.cumProfit)], ["Locations", String(S.branches + 1)]],
+    link: SHARE_URL.replace(/^https?:\/\//, "")
+  });
+  shareResultCard(c, { fileName: "coffee-shop-tycoon-result-card.png", gameTitle: "Coffee Shop Tycoon: US Edition", text: text, url: SHARE_URL }).then(function(r){
+    if(r && r.canceled) return;
+    toast(r && r.ok ? (r.how === "share" ? "Result card shared." : "Result card saved.") : "Couldn't create the result card.");
+  });
+}
 </script>
 </body>
 </html>

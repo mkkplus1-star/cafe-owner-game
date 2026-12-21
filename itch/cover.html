@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Liberation Sans', Arial, sans-serif; }
+  html, body { width:630px; height:500px; overflow:hidden; }
+  .wrap { position:relative; width:630px; height:500px; overflow:hidden; color:#fdf6ea;
+    background: radial-gradient(120% 150% at 0% 0%, #4a2f17 0%, #231810 48%, #120c08 100%); }
+  .grid { position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size:32px 32px; }
+  .glow { position:absolute; width:470px; height:470px; left:-170px; top:-220px; border-radius:50%; background: radial-gradient(circle, rgba(245,158,11,.42) 0%, rgba(245,158,11,0) 65%); }
+  .glow2 { position:absolute; width:360px; height:360px; right:-120px; bottom:-170px; border-radius:50%; background: radial-gradient(circle, rgba(251,191,36,.22) 0%, rgba(251,191,36,0) 65%); }
+  .mock { position:absolute; right:-70px; top:176px; width:352px; border-radius:14px; overflow:hidden; transform:rotate(-4deg); border:1px solid rgba(251,191,36,.55); box-shadow:0 24px 60px rgba(0,0,0,.7); background:#17120f; }
+  .mock img { width:100%; display:block; }
+  .badge { position:absolute; right:34px; top:30px; width:126px; height:126px; border-radius:30px; background:linear-gradient(145deg,#f59e0b,#b45309); display:flex; align-items:center; justify-content:center; font-size:58px; transform:rotate(5deg); box-shadow:0 16px 40px rgba(0,0,0,.55); border:2px solid rgba(254,243,199,.55); }
+  .inner { position:relative; padding:30px 40px; height:100%; display:flex; flex-direction:column; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .mark { width:44px; height:44px; border-radius:12px; background:#f59e0b; color:#241206; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; box-shadow:0 8px 24px rgba(245,158,11,.45); }
+  .brand small { display:block; font-size:10px; letter-spacing:.2em; color:#ead7b8; font-weight:700; }
+  .brand strong { font-size:13px; }
+  h1 { margin-top:26px; font-size:56px; line-height:.95; font-weight:900; letter-spacing:-1.4px; text-shadow:0 4px 24px rgba(0,0,0,.55); max-width:400px; }
+  h1 em { font-style:normal; color:#fbbf24; }
+  h1 small { display:block; margin-top:8px; font-size:17px; letter-spacing:.28em; color:#fde68a; font-weight:800; }
+  .sub { margin-top:14px; font-size:15px; color:#f0dfc6; font-weight:700; }
+  .tags { margin-top:16px; display:flex; flex-wrap:wrap; gap:7px; max-width:350px; }
+  .tag { font-size:11.5px; font-weight:700; padding:6px 11px; border-radius:999px; background:rgba(245,158,11,.24); border:1px solid rgba(251,191,36,.65); color:#fff4dc; }
+  .tag.alt { background:rgba(120,90,60,.35); border-color:rgba(214,178,134,.65); color:#f6ead8; }
+  .note { margin-top:14px; font-size:12px; color:#d6c6b0; line-height:1.45; max-width:310px; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid rgba(255,255,255,.2); padding-top:8px; font-size:11.5px; color:#ece2d2; width:100%; }
+  .foot b { color:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+  <div class="badge">☕</div>
+  <div class="mock"><img src="cover-game.png" alt=""></div>
+  <div class="inner">
+    <div class="brand">
+      <div class="mark">☕</div>
+      <div><strong>CHEMTECH WEBTOOLS</strong><small>FREE BROWSER GAME</small></div>
+    </div>
+    <h1>Coffee Shop<br><em>Tycoon</em><small>US EDITION</small></h1>
+    <div class="sub">Run a real-feeling cafe in your browser</div>
+    <div class="tags">
+      <div class="tag">Management sim</div>
+      <div class="tag">Idle</div>
+      <div class="tag alt">28 staff characters</div>
+      <div class="tag alt">Free · No install</div>
+    </div>
+    <div class="note">No-shows, understaffed rushes and payroll — schedules, hours and hourly sales at up to 4× speed.</div>
+    <div class="foot">
+      <span><b>mkkplus1-star.github.io/cafe-owner-game/en/</b></span>
+      <span>Play in browser</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

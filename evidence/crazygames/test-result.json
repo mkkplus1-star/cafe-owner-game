@@ -1,0 +1,128 @@
+{
+ "zip_files": [
+  "index.html"
+ ],
+ "zip_size": 456214,
+ "sdk": {
+  "ok": true,
+  "env": "local",
+  "ready": true,
+  "failed": false
+ },
+ "clean": {
+  "gtagScript": false,
+  "adsense": false,
+  "playgama": false,
+  "adsSlots": 0,
+  "siteFoot": false,
+  "externalLinks": [],
+  "cgScript": true,
+  "overflow": 0
+ },
+ "start_modal": {
+  "modal": true,
+  "desired": false,
+  "sent": false
+ },
+ "after_start": {
+  "prologue": {
+   "modal": true,
+   "desired": false,
+   "sent": false,
+   "txt": "Coffee Shop Tycoon\nA neighborhood cafe, "
+  },
+  "in_game": {
+   "modal": false,
+   "paused": false,
+   "desired": true,
+   "sent": true,
+   "day": 1
+  }
+ },
+ "pause_resume": {
+  "paused": {
+   "paused": true,
+   "desired": false,
+   "sent": false
+  },
+  "resumed": {
+   "paused": false,
+   "desired": true,
+   "sent": true
+  }
+ },
+ "modal_break": {
+  "open": {
+   "modal": true,
+   "desired": false,
+   "sent": false
+  },
+  "closed": {
+   "modal": false,
+   "desired": true,
+   "sent": true
+  }
+ },
+ "rewarded_ad": {
+  "during": {
+   "busy": true,
+   "active": true,
+   "overlay": true,
+   "sent": false,
+   "desired": true,
+   "clockMoved": 0,
+   "rewarded": 0
+  },
+  "after": {
+   "busy": false,
+   "active": false,
+   "sent": true,
+   "desired": true,
+   "rewarded": 1,
+   "count": 1
+  }
+ },
+ "day1_report_no_ad": {
+  "busy": false,
+  "modal": false,
+  "sent": true,
+  "desired": true
+ },
+ "midgame_ad": {
+  "during": {
+   "busy": true,
+   "active": true,
+   "overlay": true,
+   "sent": false,
+   "desired": true
+  },
+  "after": {
+   "busy": false,
+   "sent": true,
+   "desired": true,
+   "modal": false
+  }
+ },
+ "happytime_calls_top_tier": 1,
+ "sdk_local_logs": {
+  "start": 8,
+  "stop": 7,
+  "happytime": 1
+ },
+ "request_hosts": [
+  "127.0.0.1:40857",
+  "fonts.googleapis.com",
+  "fonts.gstatic.com",
+  "sdk.crazygames.com"
+ ],
+ "errors": [],
+ "console_errors": [],
+ "request_failed": [],
+ "mobile": {
+  "desired": true,
+  "sent": true,
+  "modal": false,
+  "overflow": 0
+ },
+ "mobile_errors": []
+}
