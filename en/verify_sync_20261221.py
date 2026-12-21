@@ -15,7 +15,7 @@ Checks (360x800 · 390x844 · 1440x900):
   8. PC 1440: left sticky vertical menu ("Cafe Menu"), 2-col tab grid
 Evidence → en/evidence-20261221/sync-verify.json + screenshots
 """
-import functools, http.server, json, pathlib, socketserver, threading
+import functools, http.server, json, pathlib, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 
 CHROME = "/workspace/.chromelibs/chrome-wrap.sh"
@@ -113,7 +113,7 @@ def run(b, label, vp, mobile):
     errs, perrs = [], []
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: perrs.append(str(e)))
-    pg.goto(f"http://127.0.0.1:{port}/en/index.html", wait_until="load")
+    pg.goto(TARGET_URL, wait_until="load")
     pg.wait_for_timeout(1500)
 
     # --- first-visit modal ---
@@ -185,10 +185,10 @@ def run(b, label, vp, mobile):
     pg.wait_for_timeout(600)
     pg.screenshot(path=str(OUT / f"sync-{label}-04-staff.png"))
 
-    # open a staff schedule editor → autoPause
+    # open a staff schedule editor → autoPause (collapse first if a vacancy dialog already opened it)
     dismiss(pg)
     pg.wait_for_timeout(200)
-    pg.evaluate("() => { setPaused(false); }")
+    pg.evaluate("() => { try { S.staff.forEach(function(st){ schedOpenIds[st.id]=false; }); renderStaff(); } catch(e) {} setPaused(false); }")
     pg.wait_for_timeout(250)
     opened = pg.evaluate("""() => { const b = document.querySelector('#tab-staff .person .schedhead button'); if (!b) return false; b.click(); return true; }""")
     pg.wait_for_timeout(500)
@@ -281,7 +281,7 @@ def run(b, label, vp, mobile):
     errs2, perrs2 = [], []
     pg2.on("console", lambda m: errs2.append(m.text) if m.type == "error" else None)
     pg2.on("pageerror", lambda e: perrs2.append(str(e)))
-    pg2.goto(f"http://127.0.0.1:{port}/en/index.html", wait_until="load")
+    pg2.goto(TARGET_URL, wait_until="load")
     pg2.wait_for_timeout(1200)
     pg2.fill("#cafeNameInput", "Gap Test Cafe") if pg2.query_selector("#cafeNameInput") else None
     pg2.wait_for_timeout(900)
@@ -308,14 +308,20 @@ def run(b, label, vp, mobile):
     ctx2.close()
 
 
-srv, port = serve()
+BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else None
+if BASE:
+    TARGET_URL = BASE + "/en/?live_check=1"
+    srv = None
+else:
+    srv, port = serve()
+    TARGET_URL = f"http://127.0.0.1:{port}/en/index.html"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--no-sandbox", "--disable-gpu"])
     run(b, "m360", {"width": 360, "height": 800}, True)
     run(b, "m390", {"width": 390, "height": 844}, True)
     run(b, "desk1440", {"width": 1440, "height": 900}, False)
     b.close()
-srv.shutdown()
+if srv: srv.shutdown()
 
 ok = all(r["ok"] for r in rows)
 (OUT / "sync-verify.json").write_text(json.dumps({"ok": ok, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -8,7 +8,7 @@ itch.io 계정으로 이 폴더의 파일을 올린다.
 
 | 파일 | itch.io 화면에서 |
 |---|---|
-| `coffee-shop-tycoon-en.zip` (451KB) | Uploads → Game file (Kind of game: **HTML**, "This file will be played in the browser" 체크) |
+| `coffee-shop-tycoon-en.zip` (445KB) | Uploads → Game file (Kind of game: **HTML**, "This file will be played in the browser" 체크) |
 | `cover-630x500.png` (1260×1000) | Cover image |
 | `screenshots/desktop-01-start.png` | Screenshot 1 — 카페 이름 정하기 |
 | `screenshots/desktop-02-gameplay.png` | Screenshot 2 — Operations (게임 플레이) |

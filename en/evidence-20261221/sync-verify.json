@@ -160,7 +160,7 @@
    "detail": {
     "box": {
      "x": 180,
-     "y": 729.060546875
+     "y": 729.0571899414062
     }
    }
   },
@@ -370,7 +370,7 @@
    "detail": {
     "box": {
      "x": 195,
-     "y": 773.0540771484375
+     "y": 773.0565795898438
     }
    }
   },
@@ -580,7 +580,7 @@
    "detail": {
     "box": {
      "x": 720,
-     "y": 829.067626953125
+     "y": 829.0507202148438
     }
    }
   },
@@ -633,7 +633,7 @@
     },
     "res": {
      "paused": true,
-     "toast": "Counter gap alert — time is paused. Adjust the schedule, then hit ▶ Resume.",
+     "toast": "There's a staffing gap today — time is paused. Adjust the schedule, then hit ▶ Resume.",
      "badge": true,
      "tab": "staff"
     }

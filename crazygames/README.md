@@ -27,7 +27,7 @@ still loaded from fonts.googleapis.com (falls back to system fonts offline).
 
 ## Developer Portal status (2026-12-21 13:24 KST, account Burrm / mkkplus1@gmail.com)
 - **Game ID `a973f579-cdb5-4a98-8d28-2157b3760e2e`** — Draft · Basic Launch (created 17/12) · build
-  `44eb1266-48e9-4a69-b855-fe2b40b90813` (our SDK build uploaded 21/12, replacing the old index.html).
+  `207dc0b0-de87-4d11-85ca-71149334570e` (English sync build uploaded 21/12 14:54 KST, replacing the 13:24 build `44eb1266…`).
   Draft settings: engine HTML5, name `Coffee Shop Tycoon: US Edition`, progress save = LocalStorage (APS), mobile ✓,
   orientation BOTH, mute-audio checkbox unchecked (no audio).
 - Preview QA in real CrazyGames environment OK: game ran inside the CrazyGames iframe (name modal → prologue → live sim),
