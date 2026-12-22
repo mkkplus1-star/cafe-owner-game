@@ -39,7 +39,7 @@ JSONLD = (
 HREFLANG = """<link rel="canonical" href="{en}">
 <link rel="alternate" hreflang="en" href="{en}">
 <link rel="alternate" hreflang="ko" href="{ko}">
-<link rel="alternate" hreflang="x-default" href="{en}">""".format(en=URL_EN, ko=URL_KO)
+<link rel="alternate" hreflang="x-default" href="{ko}">""".format(en=URL_EN, ko=URL_KO)
 
 TWITTER = """<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Coffee Shop Tycoon: US Edition">
