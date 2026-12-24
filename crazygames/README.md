@@ -40,7 +40,7 @@ still loaded from fonts.googleapis.com (falls back to system fonts offline).
 ## Listing text to fill in Details (when the pause lifts)
 - Name: `Coffee Shop Tycoon: US Edition`
 - Category: Simulation (management/idle) · Tags: cafe, coffee, tycoon, management, idle, simulation, business, schedule, staff
-- Description: An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Set staff and owner schedules by day, weekday/weekend hours, and hire from 28 staff characters, track hourly sales at up to 4x speed — try running one before you open your own. Free web game.
+- Description: An idle cafe management sim with the real headaches of running a coffee shop: no-shows, understaffed rushes, and payroll. Set staff and owner schedules by day, weekday/weekend hours, and hire from 20 staff characters, track hourly sales at up to 4x speed — try running one before you open your own. Free web game.
 - Controls: Mouse / touch — pick tabs (Operations, Staff, Hire, Stock, Equipment, Manage, Reviews); pause / 1× 2× 4× speed; number inputs for prices, hours, orders; mobile supported.
 - Screenshots: `../en/evidence-local/*.png` (English), plus `../evidence/crazygames/02-gameplay-desktop.png`
 - Covers: `covers/coffee-shop-tycoon-us-edition-*.png`

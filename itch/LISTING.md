@@ -52,7 +52,7 @@ No-shows, understaffed rushes and payroll — run a real-feeling coffee shop bef
 <p><strong>Run the shop day by day</strong></p>
 <ul>
 <li>Set weekday and weekend hours in 30-minute steps, and schedule staff and the owner by day and shift.</li>
-<li>Hire from 28 staff characters with their own experience, speed, friendliness, reliability and wage demands.</li>
+<li>Hire from 20 staff characters with their own experience, speed, friendliness, reliability and wage demands.</li>
 <li>Plan the menu and prices across drinks and baked goods, with daily costs and margins for every item.</li>
 <li>Stock beans (House vs Specialty), equipment and kiosk upgrades; weather and rush hours change traffic.</li>
 <li>Follow US pay rules — $15–$20/hr, tip pool, 1.5× overtime past 40 hours a week.</li>
