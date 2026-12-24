@@ -1,5 +1,20 @@
 # MS 스토어 등록 — 진행 상태 (카페 사장 키우기)
 
+## 2026-12-24 13:4x — **알바 캐릭터 20명 정합 점검 (Submission 5 게시 완료 확인 · MS 목록은 변경 불필요)**
+
+- 파트너 센터(`9PBR1JZN579G`) 개요: `Congrats! Your product is now updated.` · Store presence **Submission 5 (Last modified 12/24/2026)** → 4배속 갱신(Submission 5)이 **인증 통과·게시 완료** 상태. 편집 잠금 없음.
+- 게시된 Store 목록(ko-KR) 전체(displaycatalog `ProductDescription` 1,823자·짧은 설명 123자) 확인 결과 **알바 캐릭터 수 표기는 원래 없음**(`28명`/`20명` 0건, `최대 6명`만 기재) → 고칠 문구 없음, 새 제출(Submission 6) 미진행.
+- 웹·원스토어·itch 문구만 `알바 20명`으로 정정(아래 커밋 참조).
+
+
+## 2026-12-18 14:53 — **Store 목록 갱신 인증 제출 완료 (`인증 중`, Submission 3)**
+
+- 게시본 v1.0.1.0(Submission 2, 12/16) 확인 → 업데이트 시작 → Submission 3 초안(`1152921505702755000`). 패키지는 변경 없음(`cafe-owner-1.0.1.0.msixbundle` Validated·Unchanged).
+- Store 목록(ko-KR): `listing/listing-copy-ko.md` 새 문구 입력 — 짧은 설명·설명(1,814자)·제품 기능 15개·'이 버전의 새로운 기능'.
+- 스크린샷: 기존 3장 삭제 → 새 5장 업로드(업로드 완료 순서: 01-operating, 02-staff, 04-revenue, 03-schedule, 05-real). 업로드 1장당 30초~수분 소요, 완료 전 저장 시 유실 주의.
+- 인증 제출 → **'인증에서 업데이트'** (Submission 3, 12/18/2026).
+- 증빙: `evidence/cafe-in-certification-submission3-2026-12-18-1453.png`
+
 최종 갱신 2026-12-16 17:24 (KST) · 담당: 핸드오프 `🪟-카페-사장-키우기-ms-스토어-v1-0-1-0-업데이트-제출`
 
 ## 2026-12-17 09:5x — **스크린샷 5장 재제작(최신 UI) · Store 목록 문구 갱신 · 파트너 센터는 여전히 차단**

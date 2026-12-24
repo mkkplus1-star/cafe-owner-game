@@ -1,6 +1,6 @@
 # itch.io 업로드 키트 — Coffee Shop Tycoon: US Edition
 
-**라이브: https://mkkplus1-star.itch.io/coffee-shop-tycoon** (2026-12-21 공개, Published)
+**라이브: https://mkkplus1-star.itch.io/coffee-shop-tycoon** (2026-12-21 공개, Published · 2026-12-24 설명·커버 "20 staff characters"로 수정)
 
 itch.io 계정으로 이 폴더의 파일을 올린다.
 
