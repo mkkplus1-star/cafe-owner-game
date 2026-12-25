@@ -517,7 +517,7 @@ def main() -> int:
         ("PWA manifest", 'rel="manifest"' in html),
         ("서비스워커 등록", "navigator.serviceWorker.register" in html),
         ("canonical", "https://mkkplus1-star.github.io/cafe-owner-game/" in html),
-        ("원문 보존(설정 상수)", "var MIN_WAGE = 10320;" in html and "PRICE_BASE = 2850" in html),
+        ("원문 보존(설정 상수)", "var MIN_WAGE = 10700;" in html and "PRICE_BASE = 2850" in html),
         ("원문 보존(저장 키)", 'var SAVE_KEY = "cafeSajangSaveV1";' in html),
         ("원문 보존(등급)", "프랜차이즈 본점" in html and "동네 카페" in html),
     ]

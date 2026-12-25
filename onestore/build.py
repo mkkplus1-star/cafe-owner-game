@@ -490,7 +490,7 @@ checks = [
     ("PWA 배선 제거", "PWA-STORE" not in html and "manifest.webmanifest" not in html),
     ("서비스워커 제거", "serviceWorker.register" not in html),
     ("canonical", "cafe-owner-game/onestore/" in html),
-    ("게임 원문 보존", "var MIN_WAGE = 10320;" in html and "cafeSajangSaveV1" in html),
+    ("게임 원문 보존", "var MIN_WAGE = 10700;" in html and "cafeSajangSaveV1" in html),
 ]
 for name, ok in checks:
     print(("OK   " if ok else "FAIL ") + name)

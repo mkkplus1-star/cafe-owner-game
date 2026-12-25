@@ -14,7 +14,7 @@
   B. 이어하기 후 다음 날 정산이 진행되고 새 정산 항목(laborDayPay·nightPremium·overtimePremium) 생성,
      workerCountHistory 기록 시작, weekendPremium 제거
   C. 2026-12-16 개편 4항목
-     1) MIN_WAGE=10320 · 후보 희망 시급 압축(무경력 10,320~ / 경력 3년+ ~12,200) · 협상 하한
+     1) MIN_WAGE=10700 · 후보 희망 시급 압축(무경력 10,700~ / 경력 3년+ ~12,200) · 협상 하한
      2) 근로자의 날(5/1) 유급휴일 — isLaborDay·유급분 지급·로그
      3) 상시 5인 이상 가산수당 — 최근 7일 일평균 5.0명 기준 · 야간(22~06시)·휴일·연장 각 +50%
      4) 주휴수당 개근 요건 — 결근 주 미지급, 지각은 개근 인정
@@ -125,8 +125,8 @@ with sync_playwright() as p:
       const popped = S.staff.pop();
       out.avg4 = regularWorkerAvg(S); out.fivePlus4 = isFivePlus(S);
       S.staff.push(popped);
-      const pb5 = premiumBreakdown({ wage: 10320, minutes: 60, clockMin: 1320, fivePlus: true, holidayWork: true, weekWorkMinBefore: 40 * 60 + 30 });
-      const pb4 = premiumBreakdown({ wage: 10320, minutes: 60, clockMin: 1320, fivePlus: false, holidayWork: true, weekWorkMinBefore: 40 * 60 + 30 });
+      const pb5 = premiumBreakdown({ wage: 10700, minutes: 60, clockMin: 1320, fivePlus: true, holidayWork: true, weekWorkMinBefore: 40 * 60 + 30 });
+      const pb4 = premiumBreakdown({ wage: 10700, minutes: 60, clockMin: 1320, fivePlus: false, holidayWork: true, weekWorkMinBefore: 40 * 60 + 30 });
       out.pb5 = { base: Math.round(pb5.base), holiday: Math.round(pb5.holiday), night: Math.round(pb5.night), overtime: Math.round(pb5.overtime), total: Math.round(pb5.total) };
       out.pb4 = { base: Math.round(pb4.base), total: Math.round(pb4.total) };
       out.night60 = nightMinutes(1320, 60); out.nightDay = nightMinutes(600, 60);
@@ -175,11 +175,11 @@ with sync_playwright() as p:
         and calc["pb5"]["night"] == round(calc["pb5"]["base"] * 0.5) and calc["pb5"]["overtime"] > 0, calc["pb5"])
     rec("[5인 미만] 가산 없음", calc["pb4"]["total"] == calc["pb4"]["base"], calc["pb4"])
     rec("[야간] 22~06시 구간만 가산", calc["night60"] == 60 and calc["nightDay"] == 0, {"22:00+60": calc["night60"], "10:00+60": calc["nightDay"]})
-    rec("[최저임금] MIN_WAGE = 10,320원", calc["MIN_WAGE"] == 10320, calc["MIN_WAGE"])
-    rec("[시급] 후보 전원 10,320~12,200원", calc["candMin"] >= 10320 and calc["candMax"] <= calc["WAGE_CAP"],
+    rec("[최저임금] MIN_WAGE = 10,700원", calc["MIN_WAGE"] == 10700, calc["MIN_WAGE"])
+    rec("[시급] 후보 전원 10,700~12,200원", calc["candMin"] >= 10700 and calc["candMax"] <= calc["WAGE_CAP"],
         {"min": calc["candMin"], "max": calc["candMax"]})
-    rec("[시급] 경력별 압축(무경력 ~10,460 / 경력 3년+ 11,700~12,200)",
-        calc["byExp"]["0"]["max"] <= 10600 and calc["byExp"]["3"]["min"] >= 11500 and calc["byExp"]["3"]["max"] <= 12200, calc["byExp"])
+    rec("[시급] 경력별 압축(무경력 ~10,750 / 경력 3년+ 11,920~12,200)",
+        calc["byExp"]["0"]["max"] <= 10750 and calc["byExp"]["3"]["min"] >= 11900 and calc["byExp"]["3"]["max"] <= 12200, calc["byExp"])
     rec("[근로자의 날] 5/1 = 유급휴일", calc["laborDate"]["isLaborDay"] and calc["laborDate"]["name"] == "근로자의 날", calc["laborDate"])
     rec("[근로자의 날] 유급분 지급 + 안내 로그", (calc["laborDayPay"] or 0) > 0 and any("근로자의 날" in l for l in calc["laborLog"]),
         {"pay": calc["laborDayPay"], "log": calc["laborLog"][:1]})
@@ -222,14 +222,14 @@ with sync_playwright() as p:
     pg2.click("#tabs button:nth-child(3)")
     pg2.wait_for_timeout(700)
     hire_txt = pg2.evaluate("(document.getElementById('tab-hire').innerText || '')")
-    rec("[면접탭] 최저임금 10,320원 안내", "10,320" in hire_txt, [l for l in hire_txt.split("\n") if "최저임금" in l][:1])
-    rec("[면접탭] 후보 희망 시급 최저임금 이상", pg2.evaluate("Math.min.apply(null, S.candidates.map(c => c.wage))") >= 10320,
+    rec("[면접탭] 최저임금 10,700원 안내", "10,700" in hire_txt, [l for l in hire_txt.split("\n") if "최저임금" in l][:1])
+    rec("[면접탭] 후보 희망 시급 최저임금 이상", pg2.evaluate("Math.min.apply(null, S.candidates.map(c => c.wage))") >= 10700,
         pg2.evaluate("Math.min.apply(null, S.candidates.map(c => c.wage))"))
     pg2.screenshot(path=str(EVID / "upgrade-06-hire-tab-390x844.png"))
     pg2.evaluate("""() => { refreshCandidates(S, Math.random); act('hire', S.candidates[0].id); }""")
     pg2.wait_for_timeout(700)
     neg = pg2.evaluate("(document.getElementById('modalBox').innerText || '')")
-    rec("[협상모달] 최저임금 미만 제시 불가 안내", "10,320" in neg, neg.replace("\n", " ")[:110])
+    rec("[협상모달] 최저임금 미만 제시 불가 안내", "10,700" in neg, neg.replace("\n", " ")[:110])
     pg2.screenshot(path=str(EVID / "upgrade-07-wage-negotiation-390x844.png"))
     rec("[신규] 콘솔 에러 0 · 예외 0", len(errs2) == 0 and len(perrs2) == 0, {"errs": errs2[:2], "perrs": perrs2[:2]})
     ctx2.close()

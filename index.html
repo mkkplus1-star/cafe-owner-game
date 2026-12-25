@@ -611,8 +611,8 @@ select{min-height:42px;padding:8px 10px}
    placement: 'offline_double' | 'hire_refresh' | 'rush_boost'
    일일 제한·쿨다운은 데모/실광고 모두 동일하게 적용됩니다.
    ================================================================ */
-var MIN_WAGE = 10320; /* 2026년 최저임금 시간급. 희망·제시 시급은 이 아래로 내려갈 수 없다 */
-var WAGE_CAP = 12200; /* 베테랑·매니저급 희망 시급 상한(최저임금 근처로 압축) */
+var MIN_WAGE = 10700; /* 2027년 최저임금 시간급(고용노동부 고시 제2026-60호, 월 209시간 2,236,300원). 희망·제시 시급은 이 아래로 내려갈 수 없다 */
+var WAGE_CAP = 12200; /* 베테랑·매니저급 희망 시급 상한(2027년 최저임금 10,700원 근처로 압축) */
 var GAME_MIN_PER_SEC = 6;
 var TICK_MS = 250;
 var START_CASH = 3000000;
@@ -638,23 +638,34 @@ var DOW_NAMES = ["일","월","화","수","목","금","토"];
    최근 7일 일별 실제 근무 인원의 평균(연인원/가동일수)이 5.0 이상이면 적용된다.
    주말 근무 자체는 가산 사유가 아니다(주휴일 근무는 5인 이상일 때 휴일근로 가산). */
 var PREMIUM_RATE = 0.5, FIVE_PLUS_THRESHOLD = 5, WORKER_AVG_DAYS = 7;
-/* 공휴일 달력: 음력 명절은 게임 달력상 고정 날짜로 단순화 (설날 2/16~18, 추석 9/24~26) */
+/* 공휴일 달력: 게임 시작일(Day 1)이 2027-03-01이라 2027년 관공서 공휴일(대체공휴일 포함)을 월-일로 고정해 둔다.
+   2027년: 설날 2/6~8·대체 2/9, 부처님오신날 5/13, 추석 9/14~16, 제헌절 7/17·대체 7/19, 성탄절 12/25·대체 12/27.
+   5/1은 근로기준법상 「근로자의 날」 유급휴일(관공서 공휴일 규정상 명칭은 노동절, 대체 5/3). */
 var HOLIDAYS = {
   "1-1":{name:"신정",type:"holiday"},
-  "2-16":{name:"설날 연휴",type:"seollal",index:1},
-  "2-17":{name:"설날",type:"seollal",index:2,main:true},
-  "2-18":{name:"설날 연휴",type:"seollal",index:3},
+  "2-6":{name:"설날 연휴",type:"seollal",index:1},
+  "2-7":{name:"설날",type:"seollal",index:2,main:true},
+  "2-8":{name:"설날 연휴",type:"seollal",index:3},
+  "2-9":{name:"대체공휴일(설날)",type:"holiday"},
   "3-1":{name:"삼일절",type:"holiday"},
   "5-1":{name:"근로자의 날",type:"labor"},
+  "5-3":{name:"대체공휴일(노동절)",type:"holiday"},
   "5-5":{name:"어린이날",type:"holiday"},
+  "5-13":{name:"부처님오신날",type:"holiday"},
   "6-6":{name:"현충일",type:"holiday"},
+  "7-17":{name:"제헌절",type:"holiday"},
+  "7-19":{name:"대체공휴일(제헌절)",type:"holiday"},
   "8-15":{name:"광복절",type:"holiday"},
-  "9-24":{name:"추석 연휴",type:"chuseok",index:1},
-  "9-25":{name:"추석",type:"chuseok",index:2,main:true},
-  "9-26":{name:"추석 연휴",type:"chuseok",index:3},
+  "8-16":{name:"대체공휴일(광복절)",type:"holiday"},
+  "9-14":{name:"추석 연휴",type:"chuseok",index:1},
+  "9-15":{name:"추석",type:"chuseok",index:2,main:true},
+  "9-16":{name:"추석 연휴",type:"chuseok",index:3},
   "10-3":{name:"개천절",type:"holiday"},
+  "10-4":{name:"대체공휴일(개천절)",type:"holiday"},
   "10-9":{name:"한글날",type:"holiday"},
-  "12-25":{name:"성탄절",type:"holiday"}
+  "10-11":{name:"대체공휴일(한글날)",type:"holiday"},
+  "12-25":{name:"성탄절",type:"holiday"},
+  "12-27":{name:"대체공휴일(성탄절)",type:"holiday"}
 };
 var HELP_DURATION_MIN = 60, HELP_COOLDOWN_MIN = 30, HELP_STAMINA_COST = 20;
 var OWNER_DUTY_RATE = 0.45; /* 사장 상주: 경력 알바보다 빠른 상위권 처리 속도(명/분) */
@@ -665,7 +676,7 @@ var SHIFTS = [
   {id:"mid",   name:"미들", desc:"12~17시"},
   {id:"close", name:"마감", desc:"17시~마감"}
 ];
-var EXP_TIERS = [ /* 희망 시급은 최저임금(10,320원) 근처로 압축: 무경력 10,320~10,600, 경력자 10,800~11,500, 베테랑 12,000 안팎 */
+var EXP_TIERS = [ /* 희망 시급은 최저임금(2027년 10,700원) 근처로 압축: 무경력 10,700~10,750, 경력자 10,950~11,610, 베테랑 11,920~12,000 */
   {id:0,name:"무경력",    stat:[34,52], wageAdd:0},
   {id:1,name:"경력 6개월",stat:[46,64], wageAdd:250},
   {id:2,name:"경력 1년",  stat:[56,76], wageAdd:600},
@@ -1028,7 +1039,8 @@ function migrateStaffChars(S){
     }else{st.charId=ch.id;if(!st.tags)st.tags=ch.tags.slice();}
     if(st.charId)used[st.charId]=true;
     ensureSched(S,st);
-    if(!st.desiredWage)st.desiredWage=st.wage;
+    if(st.wage<MIN_WAGE)st.wage=MIN_WAGE; /* 2027년 최저임금 인상: 구 세이브 시급을 새 법정 하한으로 올린다 */
+    if(!st.desiredWage||st.desiredWage<MIN_WAGE)st.desiredWage=Math.max(st.wage,MIN_WAGE);
     if(!st.startDay)st.startDay=1;
     if(st.firstDayPending===undefined)st.firstDayPending=false;
     if(st.contractFee===undefined)st.contractFee=0;
@@ -4587,7 +4599,7 @@ function statBox(label,c,key){
 }
 function renderHire(){
   var now=absMin(S), freeIn=Math.max(0,Math.ceil(S.candFreeAt-now));
-  var html='<div class="sec-title">알바 면접<small>경력이 높으면 능력치·희망 시급도 높아요. 최저임금 10,320원. 면접하면 숨은 능력치가 보입니다.</small></div>'+
+  var html='<div class="sec-title">알바 면접<small>경력이 높으면 능력치·희망 시급도 높아요. 최저임금 10,700원. 면접하면 숨은 능력치가 보입니다.</small></div>'+
    '<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">면접 후보 '+S.candidates.length+'명</h3>'+
    '<p class="desc" style="margin:2px 0 0">현재 인원 '+S.staff.length+' / '+MAX_STAFF+'명 · 채용 시 계약금(시급×4)과 첫날 교육 기간이 있습니다.</p></div>'+
    '<button class="btn" onclick="act(\'refreshCand\')">'+(freeIn>0?"새 후보 보기<br><span class='tiny mut'>광고 · 무료까지 "+freeIn+"분</span>":"새 후보 보기 (무료)")+'</button></div></div>';
@@ -5506,7 +5518,7 @@ function act(name,a,b){
      '<h2>'+esc(cand.name)+' 시급 협상</h2><div class="msub">'+EXP_TIERS[cand.exp].name+
      (cand.tags&&cand.tags.length?' · '+cand.tags.join(" · "):"")+' · 희망 시급 '+won(cand.wage)+'</div>'+
      '<div class="mbody"><p>제시 시급을 정해 주세요. 계약금은 제시 시급×4이고, 첫 출근은 내일입니다.</p>'+
-     '<p class="small sub">희망보다 낮게 제시하면 인건비는 아끼지만 첫 출근 노쇼와 조기 퇴사 위험이 커져요. 넉넉히 제시하면 충성도가 오르고 노쇼 위험이 줄어요. 최저임금(시간급 10,320원) 미만으로는 제시할 수 없어요.'+(low>=cand.wage?' 이 후보는 희망 시급이 최저임금 수준이라 더 낮출 수 없습니다.':'')+'</p></div>'+
+     '<p class="small sub">희망보다 낮게 제시하면 인건비는 아끼지만 첫 출근 노쇼와 조기 퇴사 위험이 커져요. 넉넉히 제시하면 충성도가 오르고 노쇼 위험이 줄어요. 최저임금(시간급 10,700원) 미만으로는 제시할 수 없어요.'+(low>=cand.wage?' 이 후보는 희망 시급이 최저임금 수준이라 더 낮출 수 없습니다.':'')+'</p></div>'+
      choiceBtns([
        "낮게 제시 · 시급 "+won(low)+" (계약금 "+won(low*4)+")",
        "희망대로 · 시급 "+won(cand.wage)+" (계약금 "+won(cand.wage*4)+")",
